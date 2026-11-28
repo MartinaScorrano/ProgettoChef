@@ -1,13 +1,13 @@
 package it.univaq.gui;
-import java.io.File;
-import it.univaq.business.*;
-import it.univaq.model.*;
+import java.io.IOException;
+
+import it.univaq.business.UserProfileRepository;
+import it.univaq.model.UserProfile;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
-import java.io.IOException;
 /**
  * Classe LogInController utilizzata per la pagina iniziale del sistema.
  * Viene utilizzata dall'utente per iniziare la creazione e la personalizzazione
@@ -53,9 +53,8 @@ private void showAlert(String errore,Alert.AlertType tipo){
 }
 private void uploadWelcome(){
     try {
-        Parent vista=FXMLLoader.load(getClass().getResource("/welcome.fxml"));
+        Parent vista=FXMLLoader.load(getClass().getResource("/welcomeLPO.fxml"));
         textName.getScene().setRoot(vista);
-
         
     } catch (IOException e) {
     }
