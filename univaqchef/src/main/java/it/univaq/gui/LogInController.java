@@ -13,7 +13,7 @@ import javafx.scene.control.TextField;
  * Viene utilizzata dall'utente per iniziare la creazione e la personalizzazione
  * del profilo.
  */
-public class LogInController {
+public class LogInController implements AlertInterface{
     @FXML TextField textName;
     @FXML TextField textSurname;
 private final UserProfileRepository repo=new UserProfileRepository();
@@ -23,7 +23,7 @@ private void verifyAccess(){
     String cognome=textSurname.getText().trim();
 
 if(nome.isEmpty()||cognome.isEmpty()){
-    showAlert("Attenzione: i campi 'nome' e 'cognome' sono obbligatori.Non puoi lasciarli vuoti",Alert.AlertType.WARNING);
+    showAlarm("Errore","Attenzione: i campi 'nome' e 'cognome' sono obbligatori.Non puoi lasciarli vuoti",Alert.AlertType.WARNING);
     return;
 }
 try {
@@ -33,24 +33,18 @@ try {
             uploadWelcome();
         }
         else{
-            showAlert("Il nome o il cognome non corrispondono ad un profilo presente. Registrati per continuare.",Alert.AlertType.ERROR);
+            showAlarm("Errore","Il nome o il cognome non corrispondono ad un profilo presente. Registrati per continuare.",Alert.AlertType.ERROR);
         }
     }
     else{
-            showAlert("Nessun profilo presente. Registrati per continuare.",Alert.AlertType.ERROR);
+            showAlarm("Attenzione","Nessun profilo presente. Registrati per continuare.",Alert.AlertType.ERROR);
         }
 } catch ( IOException e) {
-    showAlert("Impossibile leggere il file del progilo:"+e.getMessage(),Alert.AlertType.ERROR);
+    showAlarm("Errore","Impossibile leggere il file del progilo:"+e.getMessage(),Alert.AlertType.ERROR);
 }
 
 }
 
-private void showAlert(String errore,Alert.AlertType tipo){
-    Alert alert=new Alert(tipo);
-    alert.setHeaderText(null);
-    alert.setContentText(errore);
-    alert.showAndWait();
-}
 private void uploadWelcome(){
     try {
         Parent vista=FXMLLoader.load(getClass().getResource("/welcomeLPO.fxml"));

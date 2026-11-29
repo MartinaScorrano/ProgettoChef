@@ -2,6 +2,7 @@ package it.univaq;
 import it.univaq.business.IngredientRepository;
 import it.univaq.business.Populate;
 import it.univaq.business.RecipeRepository;
+import it.univaq.exceptions.InvalidInputException;
 
 public class Runner {
 
@@ -9,7 +10,10 @@ public class Runner {
 		Populate p=new Populate();
 		RecipeRepository rRepo=new RecipeRepository();
 		IngredientRepository iRepo=new IngredientRepository();
-		p.popola(rRepo,iRepo);
+		try {
+			p.popola(rRepo,iRepo);
+		} catch (InvalidInputException e) {
+		}
 		
 		
 	}

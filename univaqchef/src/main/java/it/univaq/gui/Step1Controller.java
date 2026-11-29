@@ -9,7 +9,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 
-public class Step1Controller {
+public class Step1Controller implements AlertInterface{
     @FXML  TextField textName;
     @FXML TextField textSurname;
      @FXML Button buttonAvanti;
@@ -18,7 +18,7 @@ private void step1(){
     String nome=textName.getText().trim();
     String cognome=textSurname.getText().trim();
 if(nome.isEmpty()||cognome.isEmpty()){
-    showAlert("I campi 'nome' e 'cognome' non possono essere vuoti.Procedi a riempirli.",Alert.AlertType.WARNING);
+    showAlarm("Errore","I campi 'nome' e 'cognome' non possono essere vuoti.Procedi a riempirli.",Alert.AlertType.WARNING);
     return;
 }
 try {
@@ -29,11 +29,5 @@ try {
 
 
 }
-private void showAlert(String messaggio,Alert.AlertType tipo) {
-        Alert alert = new Alert(Alert.AlertType.WARNING);
-        alert.setHeaderText(null);
-        alert.setContentText(messaggio);
-        alert.showAndWait();
-    }
     
 }
