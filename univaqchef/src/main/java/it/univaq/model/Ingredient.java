@@ -3,6 +3,8 @@ package it.univaq.model;
 import java.util.Set;
 import java.util.TreeSet;
 
+import it.univaq.exceptions.InvalidInputException;
+
 /**
  * La classe Ingredient viene utilizzata per la creazione di ingredienti
  * necessari nelle liste della spesa e nelle ricette
@@ -112,7 +114,35 @@ public class Ingredient {
         return allergies;
     }
 
+    /**
+     * Metodo setter per il nome dell'ingrediente
+     * 
+     * @param name
+     */
     public void setNameIngredient(String name) {
         this.name = name;
+    }
+
+    /**
+     * Metodo setter per la misura
+     * 
+     * @param measure
+     */
+    public void setMeasure(Measurement measure) {
+        this.measure = measure;
+    }
+
+    /**
+     * Metodo setter usato anche nel costruttore per impedire l'inserimento di
+     * calorie negative
+     * 
+     * @param calories
+     * @throws InvalidInputException
+     */
+    public void setCalories(double calories) throws InvalidInputException {
+        if (calories < 0) {
+            throw new InvalidInputException("Non puoi inserire un numero negativo di calorie");
+        }
+        this.calories = calories;
     }
 }
