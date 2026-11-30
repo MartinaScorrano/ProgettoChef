@@ -240,7 +240,11 @@ public abstract class BaseRecipe {
      * @param tempoCottura il tempo necessario alla cottura
      */
     public void setTimeToBeCooked(int tempoCottura) throws InvalidInputException {
-        if (tempoCottura <= 0) {
+        /**
+         * solo < 0 perchè ci sono delle preparazioni che non hanno tempo
+         * di cottura quindi zero è accettato
+         */
+        if (tempoCottura < 0) {
             throw new InvalidInputException("Il tempo di cottura non puo eseere uguale a zero o minore di 0");
         }
         this.timeToBeCooked = tempoCottura;

@@ -1,8 +1,10 @@
 package it.univaq.model;
+
 import java.util.Set;
 import java.util.TreeSet;
+
 /**
- * La classe Ingredient viene utilizzata per la creazione di ingredienti 
+ * La classe Ingredient viene utilizzata per la creazione di ingredienti
  * necessari nelle liste della spesa e nelle ricette
  */
 public class Ingredient {
@@ -11,86 +13,106 @@ public class Ingredient {
     public double calories;
     public IngredientCategory category;
     public Set<Allergy> allergies;
-/**
- * Metodo costruttore della classe Ingredient
- * @param name il nome dell'ingrediente
- * @param measure il tipo di unità di misura dell'ingrediente
- * @param calories le calorie associate all'ingrediente
- * @param category la categoria associata all'ingrediente
- * @param allergies un set di allergie legate all'ingrediente
- * @return una nuova istanza di Ingredient
- */
-public Ingredient(String name,Measurement measure,double calories,IngredientCategory category){
-this.name=name;
-this.measure=measure;
-this.calories=calories;
-this.category=category;
-this.allergies=new TreeSet<>();
-}
-/**
- * Metodo getter per il nome dell'ingrediente
- * @return il nome dell'ingrediente
- */
-public String getName() { 
-    return name; 
-}
-/**(non-Javadoc)
- * Non sarebbe meglio scriverlo in maniera esplicita,tipo in questo modo:
- * public boolean equals(Object o){
- * if(this==o) return true;
- * if(!(o instanceof Ingredient)) return false;
- * Ingredient i=(Ingredient) o;
- * return this.getName().equals(i.getName())&& this.getCategory().equals(i.getCategory());
- * }
- * 
- */
-@Override
-public boolean equals(Object o) {
-    if (this == o) return true;
-    return o instanceof Ingredient i 
-            && name != null 
-            && name.equalsIgnoreCase(i.name);
-}
 
-@Override
-public int hashCode() {
-    return name != null ? name.toLowerCase().hashCode() : 0;
-}
+    /**
+     * Metodo costruttore della classe Ingredient
+     * 
+     * @param name      il nome dell'ingrediente
+     * @param measure   il tipo di unità di misura dell'ingrediente
+     * @param calories  le calorie associate all'ingrediente
+     * @param category  la categoria associata all'ingrediente
+     * @param allergies un set di allergie legate all'ingrediente
+     * @return una nuova istanza di Ingredient
+     */
+    public Ingredient(String name, Measurement measure, double calories, IngredientCategory category) {
+        this.name = name;
+        this.measure = measure;
+        this.calories = calories;
+        this.category = category;
+        this.allergies = new TreeSet<>();
+    }
 
-@Override 
-public String toString(){
-    return "L'ingrediente "+name+" solitamente espresso in "+measure
-    +" contiene un totale di "+
-    calories+
-    " kcal. Appartiene alla categoria "+category+
-    " e contiene le seguenti allergie: "+allergies;
-}
-/**
- * Metodo getter per le calorie di un ingrediente
- * @return le calorie di un ingrediente
- */
-public double getCalories(){
-    return calories;
-}
-/**
- * Metodo getter per l' unità di misura dell'ingrediente
- * @return l'unità di misura dell'ingrediente
- */
-public Measurement getMeasure(){
-    return measure;
-}
-/**
- * Metodo getter per la categoria dell'ingrediente
- * @return la categoria dell'ingrediente
- */
-public IngredientCategory getCategory(){
-    return category;
-}
-/**
- * Metodo getter per le allergie legate all'ingrediente
- * @return le allergie legate all'ingrediente
- */
-public Set<Allergy> getAllergies(){
-    return allergies;
-}
+    /**
+     * Metodo getter per il nome dell'ingrediente
+     * 
+     * @return il nome dell'ingrediente
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * (non-Javadoc)
+     * Non sarebbe meglio scriverlo in maniera esplicita,tipo in questo modo:
+     * public boolean equals(Object o){
+     * if(this==o) return true;
+     * if(!(o instanceof Ingredient)) return false;
+     * Ingredient i=(Ingredient) o;
+     * return this.getName().equals(i.getName())&&
+     * this.getCategory().equals(i.getCategory());
+     * }
+     * 
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o)
+            return true;
+        return o instanceof Ingredient i
+                && name != null
+                && name.equalsIgnoreCase(i.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return name != null ? name.toLowerCase().hashCode() : 0;
+    }
+
+    @Override
+    public String toString() {
+        return "L'ingrediente " + name + " solitamente espresso in " + measure
+                + " contiene un totale di " +
+                calories +
+                " kcal. Appartiene alla categoria " + category +
+                " e contiene le seguenti allergie: " + allergies;
+    }
+
+    /**
+     * Metodo getter per le calorie di un ingrediente
+     * 
+     * @return le calorie di un ingrediente
+     */
+    public double getCalories() {
+        return calories;
+    }
+
+    /**
+     * Metodo getter per l' unità di misura dell'ingrediente
+     * 
+     * @return l'unità di misura dell'ingrediente
+     */
+    public Measurement getMeasure() {
+        return measure;
+    }
+
+    /**
+     * Metodo getter per la categoria dell'ingrediente
+     * 
+     * @return la categoria dell'ingrediente
+     */
+    public IngredientCategory getCategory() {
+        return category;
+    }
+
+    /**
+     * Metodo getter per le allergie legate all'ingrediente
+     * 
+     * @return le allergie legate all'ingrediente
+     */
+    public Set<Allergy> getAllergies() {
+        return allergies;
+    }
+
+    public void setNameIngredient(String name) {
+        this.name = name;
+    }
 }
