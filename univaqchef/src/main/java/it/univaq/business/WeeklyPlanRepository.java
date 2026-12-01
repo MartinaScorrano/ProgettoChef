@@ -17,20 +17,22 @@ public class WeeklyPlanRepository extends DataModelSalvabile<WeeklyPlan> {
     @Override
     public boolean salva(WeeklyPlan weeklyPlan) {
         if (weeklyPlan == null) {
-            log("Errore:impossibile salvare un piano settimanale inesistente");
+            LoggerService.getInstance().error("Errore:impossibile salvare un piano settimanale inesistente");
             return false;
         }
-        log("Salvataggio in corso del piano settimanale " + weeklyPlan.getStartDate());
+        LoggerService.getInstance()
+                .info("Salvataggio in corso del piano settimanale " + weeklyPlan.getStartDate());
         String nomeFile = weeklyPlan.getStartDate().toString().toLowerCase().replaceAll("\\s+", "_") + ".json";
         File fileOutput = new File(nomeFile);
         try {
             // Scrittura dell'oggetto Java su file JSON tramite Jackson
             objectMapper.writeValue(fileOutput, weeklyPlan);
-            log("Piano settimanale salvato con successo nel file: " + fileOutput.getName());
+            LoggerService.getInstance()
+                    .info("Piano settimanale salvato con successo nel file: " + fileOutput.getName());
             return true;
 
         } catch (IOException e) {
-            log("Errore durante il salvataggio su file: " + e.getMessage());
+            LoggerService.getInstance().error("Errore durante il salvataggio su file: " + e.getMessage());
             return false;
         }
     }
