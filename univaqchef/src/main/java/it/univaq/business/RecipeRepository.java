@@ -22,20 +22,24 @@ public class RecipeRepository extends DataModelSalvabile<List<BaseRecipe>> {
     @Override
     public boolean salva(List<BaseRecipe> ricettario) {
         if (ricettario.isEmpty()) {
-            log("Errore:impossibile salvare una lista vuota di ricette");
+            LoggerService.getInstance()
+                    .error("Errore:impossibile salvare una lista vuota di ricette");
             return false;
         }
-        log("Salvataggio in corso di " + ricettario.size() + " ricette...");
+        LoggerService.getInstance()
+                .info("Salvataggio in corso di " + ricettario.size() + " ricette...");
         File fileOutput = new File("ricettario.json");
 
         try {
             // Jackson converte l'intera List<Recipe> in un file JSON
             objectMapper.writerWithDefaultPrettyPrinter().writeValue(fileOutput, ricettario);
-            log("Ricettario salvato con successo nel file: " + fileOutput.getName());
+            LoggerService.getInstance()
+                    .info("Ricettario salvato con successo nel file: " + fileOutput.getName());
             return true;
 
         } catch (IOException e) {
-            log("Errore durante il salvataggio su file: " + e.getMessage());
+            LoggerService.getInstance()
+                    .error("Errore durante il salvataggio su file: " + e.getMessage());
             return false;
         }
 
