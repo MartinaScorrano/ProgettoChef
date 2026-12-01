@@ -28,19 +28,23 @@ public class UserProfileRepository extends DataModelSalvabile<UserProfile> {
     @Override
     public boolean salva(UserProfile userProfile) {
         if (userProfile == null) {
-            log("Errore:impossibile salvare un profilo utente inesistente");
+            LoggerService.getInstance()
+                    .error("Errore:impossibile salvare un profilo utente inesistente");
             return false;
         }
-        log("Salvataggio in corso del profilo utente di " + userProfile.getName());
+        LoggerService.getInstance()
+                .info("Salvataggio in corso del profilo utente di " + userProfile.getName());
         File fileOutput = new File("profilo_utente.json");
         try {
             // Scrittura dell'oggetto Java su file JSON tramite Jackson
             objectMapper.writeValue(fileOutput, userProfile);
-            log("Profilo utente salvato con successo nel file: " + fileOutput.getName());
+            LoggerService.getInstance()
+                    .info("Profilo utente salvato con successo nel file: " + fileOutput.getName());
             return true;
 
         } catch (IOException e) {
-            log("Errore durante il salvataggio su file: " + e.getMessage());
+            LoggerService.getInstance()
+                    .error("Errore durante il salvataggio su file: " + e.getMessage());
             return false;
         }
     }
