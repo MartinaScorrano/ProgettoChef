@@ -26,10 +26,11 @@ public class Ingredient {
      * @param allergies un set di allergie legate all'ingrediente
      * @return una nuova istanza di Ingredient
      */
-    public Ingredient(String name, Measurement measure, double calories, IngredientCategory category) {
+    public Ingredient(String name, Measurement measure, double calories, IngredientCategory category)
+            throws InvalidInputException {
         this.name = name;
         this.measure = measure;
-        this.calories = calories;
+        setCalories(calories);
         this.category = category;
         this.allergies = new TreeSet<>();
     }

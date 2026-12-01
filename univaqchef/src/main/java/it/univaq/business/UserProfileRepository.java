@@ -2,6 +2,8 @@ package it.univaq.business;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import it.univaq.exceptions.InvalidInputException;
 import it.univaq.model.Allergy;
 import it.univaq.model.Ingredient;
 import it.univaq.model.IngredientCategory;
@@ -56,46 +58,56 @@ public class UserProfileRepository extends DataModelSalvabile<UserProfile> {
             throw new IOException("File del profilo non valido");
         }
 
-    String name = root.path("name").asText();
-    String surname = root.path("surname").asText();
-    int numberOfPeople = root.path("numberOfPeople").asInt();
+        String name = root.path("name").asText();
+        String surname = root.path("surname").asText();
+        int numberOfPeople = root.path("numberOfPeople").asInt();
 
-    List<Allergy> allergies = new ArrayList<>();
+        List<Allergy> allergies = new ArrayList<>();
 
-    for (JsonNode node : root.path("allergies")) {
-        allergies.add(
-            Allergy.valueOf(node.asText())
-        );
-    }
-
-    List<TypeDiet> diets = new ArrayList<>();
-
-    for (JsonNode node : root.path("typeDiet")) {
-        diets.add(TypeDiet.valueOf(node.asText())
-        );
-    }
-
-    List<Ingredient> favorites = new ArrayList<>();
-
-    for (JsonNode node : root.path("sweetTreats")) {
-        Ingredient ingrediente = new Ingredient(node.path("name").asText(), Measurement.valueOf(node.path("measure").asText()), node.path("calories").asDouble(), IngredientCategory.valueOf(node.path("category").asText()));
-    
-
-    for (JsonNode allergy : node.path("allergies")) {
-            ingrediente.allergies.add(Allergy.valueOf(allergy.asText()));
+        for (JsonNode node : root.path("allergies")) {
+            allergies.add(
+                    Allergy.valueOf(node.asText()));
         }
-        favorites.add(ingrediente);
-    }
 
-    
-    // Ricostruisce il profilo utente
-    return new UserProfile(
-        name,
-        surname,
-        allergies,
-        diets,
-        numberOfPeople,
-        favorites
-    );
+        List<TypeDiet> diets = new ArrayList<>();
+
+        for (JsonNode node : root.path("typeDiet")) {
+            diets.add(TypeDiet.valueOf(node.asText()));
+        }
+
+        List<Ingredient> favorites = new ArrayList<>();
+
+        for (JsonNode node : root.path("sweetTreats")) {
+            /**
+             * Questo blocco try catch è stato inserito per gestire l'eccezione
+             * InvalidInputException
+             * la quale parte dalla classe Ingredient in questo modo:
+             * 
+             * setCalories -> public Ingredient (perchè nel costruttore per istanziare il
+             * campo calorie si usa il metodo setter che effettua il controllo) -> chiamata
+             * in questo metodo
+             */
+            try {
+                Ingredient ingrediente = new Ingredient(node.path("name").asText(),
+                        Measurement.valueOf(node.path("measure").asText()), node.path("calories").asDouble(),
+                        IngredientCategory.valueOf(node.path("category").asText()));
+
+                for (JsonNode allergy : node.path("allergies")) {
+                    ingrediente.allergies.add(Allergy.valueOf(allergy.asText()));
+                }
+                favorites.add(ingrediente);
+            } catch (InvalidInputException e) {
+                throw new IOException("Dati ingrediente non validi nel file JSON: " + e.getMessage(), e);
+            }
+        }
+
+        // Ricostruisce il profilo utente
+        return new UserProfile(
+                name,
+                surname,
+                allergies,
+                diets,
+                numberOfPeople,
+                favorites);
     }
 }
