@@ -203,9 +203,10 @@ public abstract class BaseRecipe {
     public double getCalories() {
         double count = 0;
         for (IngredientRecipe ingredient : list) {
-            for (Double quantity : ingredient.getQuantity().keySet()) {
-                count += quantity * ingredient.getCalories();
-            }
+            // for (Double quantity : ingredient.getQuantity().keySet()) {
+            // count += quantity * ingredient.getCalories();
+            // }
+            count += ingredient.getIngredientRecipe().getCalories() * ingredient.getIngredientQuantity();
         }
         return count;
     }
@@ -215,7 +216,7 @@ public abstract class BaseRecipe {
      */
     public Set<Allergy> getAllergens() {
         return list.stream()
-                .flatMap(item -> item.getAllergies().stream())
+                .flatMap(item -> item.getIngredientRecipe().getAllergies().stream())
                 .collect(Collectors.toCollection(
                         () -> EnumSet.noneOf(Allergy.class)));
     }
@@ -294,45 +295,45 @@ public abstract class BaseRecipe {
         this.valutation = valutation;
     }
 
-    /**
-     * Aggiunge un ingrediente; se è già presente somma le quantità
-     *
-     * @param item l'ingrediente con la quantità
-     */
+    // /**
+    // * Aggiunge un ingrediente; se è già presente somma le quantità
+    // *
+    // * @param item l'ingrediente con la quantità
+    // */
 
-    public void addIngredient(IngredientRecipe item) {
-        if (item == null) {
-            throw new IllegalArgumentException("Ingrediente non valido");
-        }
+    // public void addIngredient(IngredientRecipe item) {
+    // if (item == null) {
+    // throw new IllegalArgumentException("Ingrediente non valido");
+    // }
 
-        for (IngredientRecipe existing : list) {
-            if (existing.equals(item)
-                    && existing.getMeasure() == item.getMeasure()) {
+    // for (IngredientRecipe existing : list) {
+    // if (existing.equals(item)
+    // && existing.getMeasure() == item.getMeasure()) {
 
-                for (var entry : item.getQuantity().entrySet()) {
-                    double nuovaQuantita = entry.getKey();
-                    Measurement unita = entry.getValue();
+    // for (var entry : item.getQuantity().entrySet()) {
+    // double nuovaQuantita = entry.getKey();
+    // Measurement unita = entry.getValue();
 
-                    double totale = nuovaQuantita;
+    // double totale = nuovaQuantita;
 
-                    for (var precedente : existing.getQuantity().entrySet()) {
-                        if (precedente.getValue() == unita) {
-                            totale += precedente.getKey();
-                        }
-                    }
+    // for (var precedente : existing.getQuantity().entrySet()) {
+    // if (precedente.getValue() == unita) {
+    // totale += precedente.getKey();
+    // }
+    // }
 
-                    existing.getQuantity().entrySet()
-                            .removeIf(e -> e.getValue() == unita);
+    // existing.getQuantity().entrySet()
+    // .removeIf(e -> e.getValue() == unita);
 
-                    existing.getQuantity().put(totale, unita);
-                }
+    // existing.getQuantity().put(totale, unita);
+    // }
 
-                return;
-            }
-        }
+    // return;
+    // }
+    // }
 
-        list.add(item);
-    }
+    // list.add(item);
+    // }
 
     /**
      * @param ingredient l'ingrediente da rimuovere
@@ -351,7 +352,7 @@ public abstract class BaseRecipe {
         }
 
         for (IngredientRecipe item : list) {
-            if (item.getName().equalsIgnoreCase(ingredient.getName())) {
+            if (item.getIngredientRecipe().getName().equalsIgnoreCase(ingredient.getName())) {
                 return true;
             }
         }
