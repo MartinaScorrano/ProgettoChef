@@ -175,23 +175,33 @@ public abstract class BaseRecipe {
 
     /**
      * Metodo che restituisce il conteggio totale della calorie per la ricetta
-     * scelta.
+     * scelta e le stampa a schermo
      */
     public void getTotalCalories() {
-        double count = 0;
-        for (IngredientRecipe ingredient : list) {
-            count += ingredient.getCalories();
-        }
-        LoggerService.getInstance().info("Questa ricetta contiene un totale di " + count + " kcal");
+        double count = this.getCalories();
+        LoggerService.getInstance().info("Questa ricetta contiene un totale di " +
+                count + " kcal");
     }
 
+    /**
+     * Metodo che restituisce le calorie totali in ogni ricetta
+     * 
+     * Fa un ciclo su gli ingrdienti ddi ogni ricetta (for (IngredientRecipe
+     * ingredient : list))
+     * Dopo di che per ogni ingrediente ne prende la quantità (che è un Double),
+     * la moltiplica per le calorie dello specifico ingrediente e le somma un count
+     * alla fine restituisce count
+     * 
+     * @return
+     */
     public double getCalories() {
         double count = 0;
         for (IngredientRecipe ingredient : list) {
-            count += ingredient.getCalories();
+            for (Double quantity : ingredient.getQuantity().keySet()) {
+                count += quantity * ingredient.getCalories();
+            }
         }
         return count;
-
     }
 
     /**

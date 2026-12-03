@@ -135,7 +135,7 @@ public class Ingredient {
 
     /**
      * Metodo setter usato anche nel costruttore per impedire l'inserimento di
-     * calorie negative
+     * calorie negative, inoltre le calorie sono intese per unità di misura
      * 
      * @param calories
      * @throws InvalidInputException
