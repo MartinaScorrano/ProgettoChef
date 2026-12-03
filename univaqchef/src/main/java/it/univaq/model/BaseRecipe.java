@@ -175,9 +175,15 @@ public abstract class BaseRecipe {
 
     /**
      * Metodo che restituisce il conteggio totale della calorie per la ricetta
-     * scelta e le stampa a schermo
+     * scelta stampandolo a schermo
+     * 
+     * Si è scelto di implementare anche questo metodo per evitare di inserire
+     * il log nel metodo getCalories() e quindi di stampare a schermo ogni volta
+     * che si filtra per calorie
+     * 
+     * La stampa avviene solo se espressamente voluta e richiesta
      */
-    public void getTotalCalories() {
+    public void getTotalCaloriesPrint() {
         double count = this.getCalories();
         LoggerService.getInstance().info("Questa ricetta contiene un totale di " +
                 count + " kcal");
