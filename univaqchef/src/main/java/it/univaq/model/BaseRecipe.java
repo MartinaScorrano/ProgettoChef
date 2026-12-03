@@ -272,7 +272,7 @@ public abstract class BaseRecipe {
      * @throws InvalidInputException
      */
     public void setValutation(int valutation) throws InvalidInputException {
-        if (valutation < 1 || valutation >= 5) {
+        if (valutation < 1 || valutation > 5) {
             throw new InvalidInputException("la valutazione deve essere compresa tra 1 e 5 (inclusi)");
         }
         this.valutation = valutation;
