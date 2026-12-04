@@ -26,7 +26,6 @@ public class ShoppingListService {
             throw new IllegalArgumentException(
                     "Piano o giorno non valido");
         }
-
         ShoppingList shop = new ShoppingList(piano);
         Map<Meal, List<BaseRecipe>> mappa = new TreeMap<>(piano.getPlan().get(day));
         for (List<BaseRecipe> listaRicette : mappa.values()) {
@@ -38,13 +37,10 @@ public class ShoppingListService {
                         ItemToBuy item = new ItemToBuy(ingredientRecipe.getIngredient(), quantita, misura);
                         shop.getShoppingList().add(item);
                     }
-
                 }
             }
-
         }
         return ingredientsTogether(shop);
-
     }
 
     /**
@@ -70,10 +66,8 @@ public class ShoppingListService {
                             ItemToBuy item = new ItemToBuy(ingredientRecipe.getIngredient(), quantita, misura);
                             shop.getShoppingList().add(item);
                         }
-
                     }
                 }
-
             }
         }
         return ingredientsTogether(shop);
@@ -91,7 +85,6 @@ public class ShoppingListService {
             throw new IllegalArgumentException(
                     "Lista non valida");
         }
-
         ShoppingList listaModificata = new ShoppingList(lista.getWeeklyPlan());
         for (ItemToBuy item : lista.getShoppingList()) {
             if (!(listaModificata.getShoppingList().contains(item))) {
@@ -101,11 +94,12 @@ public class ShoppingListService {
                 if (i.getIngredient().equals(item.getIngredient())) {
                     i.quantityToPurchase += item.quantityToPurchase;
                 }
-
             }
-
         }
         return listaModificata;
+    }
+
+    private generateShoppingList(){
 
     }
 
