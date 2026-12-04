@@ -206,7 +206,7 @@ public abstract class BaseRecipe {
             // for (Double quantity : ingredient.getQuantity().keySet()) {
             // count += quantity * ingredient.getCalories();
             // }
-            count += ingredient.getIngredient().getCalories() * ingredient.getIngredientQuantity();
+            count += ingredient.getIngredient().getCalories() * ingredient.getQuantity();
         }
         return count;
     }
