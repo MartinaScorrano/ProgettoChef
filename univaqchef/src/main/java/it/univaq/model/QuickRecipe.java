@@ -14,7 +14,7 @@ import it.univaq.exceptions.InvalidRecipeException;
  * 
  */
 public class QuickRecipe extends BaseRecipe {
-    public static final int MAX_PREPARATION_TIME = 30;
+    public static final int MAX_PREPARATION_TIME = 10;
 
     public int rangePreparationTime;
 

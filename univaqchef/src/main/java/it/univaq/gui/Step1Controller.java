@@ -26,8 +26,6 @@ try {
     buttonAvanti.getScene().setRoot(vista);
 } catch (IOException e) {
 }
-
-
 }
     
 }
