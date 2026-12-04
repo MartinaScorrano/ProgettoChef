@@ -33,7 +33,7 @@ public class IngredientRecipe {
      * 
      * @return
      */
-    public Ingredient getIngredientRecipe() {
+    public Ingredient getIngredient() {
         return this.ingredient;
     }
 
