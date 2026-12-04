@@ -206,7 +206,7 @@ public abstract class BaseRecipe {
             // for (Double quantity : ingredient.getQuantity().keySet()) {
             // count += quantity * ingredient.getCalories();
             // }
-            count += ingredient.getIngredientRecipe().getCalories() * ingredient.getIngredientQuantity();
+            count += ingredient.getIngredient().getCalories() * ingredient.getIngredientQuantity();
         }
         return count;
     }
@@ -216,7 +216,7 @@ public abstract class BaseRecipe {
      */
     public Set<Allergy> getAllergens() {
         return list.stream()
-                .flatMap(item -> item.getIngredientRecipe().getAllergies().stream())
+                .flatMap(item -> item.getIngredient().getAllergies().stream())
                 .collect(Collectors.toCollection(
                         () -> EnumSet.noneOf(Allergy.class)));
     }
@@ -352,7 +352,7 @@ public abstract class BaseRecipe {
         }
 
         for (IngredientRecipe item : list) {
-            if (item.getIngredientRecipe().getName().equalsIgnoreCase(ingredient.getName())) {
+            if (item.getIngredient().getName().equalsIgnoreCase(ingredient.getName())) {
                 return true;
             }
         }
