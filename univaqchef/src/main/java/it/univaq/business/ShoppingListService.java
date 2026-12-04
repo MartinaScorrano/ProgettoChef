@@ -30,12 +30,10 @@ public class ShoppingListService {
         for(List<BaseRecipe> listaRicette:mappa.values()){
             for(BaseRecipe b:listaRicette){
                 for(IngredientRecipe ingredient:b.getListIngredients()){
-                    for(Map.Entry<Double,Measurement> entry:ingredient.quantity.entrySet()){
-                        double quantita=entry.getKey();
-                        Measurement misura=entry.getValue();
-                        ItemToBuy item=new ItemToBuy(ingredient,quantita,misura);
+                        double quantita=ingredient.getQuantity();
+                        Measurement misura=ingredient.getIngredient().getMeasure();
+                        ItemToBuy item=new ItemToBuy(ingredient.getIngredient(),quantita,misura);
                         shop.getShoppingList().add(item);
-                    }
 
                 }
             }
@@ -59,12 +57,11 @@ public ShoppingList generateShoppingListPerWeek(WeeklyPlan piano){
         for(List<BaseRecipe> listaRicette:mappaRicette.values()){
             for(BaseRecipe b:listaRicette){
                 for(IngredientRecipe ingredient:b.getListIngredients()){
-                    for(Map.Entry<Double,Measurement> entry:ingredient.quantity.entrySet()){
-                        double quantita=entry.getKey();
-                        Measurement misura=entry.getValue();
-                        ItemToBuy item=new ItemToBuy(ingredient,quantita,misura);
+                        double quantita=ingredient.getQuantity();
+                        Measurement misura=ingredient.getIngredient().getMeasure();
+                        ItemToBuy item=new ItemToBuy(ingredient.getIngredient(),quantita,misura);
                         shop.getShoppingList().add(item);
-                    }
+                    
 
                 }
             }
