@@ -25,7 +25,7 @@ public class IngredientRecipe {
      */
     public IngredientRecipe(Ingredient ingredient, double quantity) throws InvalidInputException {
         this.ingredient = ingredient;
-        setIngredientRecipeQUantity(quantity);
+        setQuantity(quantity);
     }
 
     /**
@@ -42,7 +42,7 @@ public class IngredientRecipe {
      * 
      * @return
      */
-    public double getIngredientQuantity() {
+    public double getQuantity() {
         return this.quantity;
     }
 
@@ -53,7 +53,7 @@ public class IngredientRecipe {
      * @param quantity
      * @throws InvalidInputException
      */
-    public void setIngredientRecipeQUantity(double quantity) throws InvalidInputException {
+    public void setQuantity(double quantity) throws InvalidInputException {
         if (quantity <= 0) {
             throw new InvalidInputException("Attenzione! Non puoi inserire una quantità nulla o negativa");
         }
