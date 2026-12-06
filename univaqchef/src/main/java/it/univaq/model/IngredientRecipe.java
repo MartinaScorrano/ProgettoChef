@@ -1,8 +1,5 @@
 package it.univaq.model;
 
-import java.util.Map;
-import java.util.TreeMap;
-
 import it.univaq.exceptions.InvalidInputException;
 
 /**
@@ -14,14 +11,12 @@ public class IngredientRecipe {
     public double quantity;
 
     /**
-     * Metodo costruttore della classe IngredientRecipe
+     * Costruttore che istanzia un ingrediente nel contesto di una ricetta
+     * ha un Ingrediente e una quantità
      * 
-     * @param name      il nome dell'ingrediente
-     * @param measure   l'unità di misura dell'ingrediente
-     * @param calories  le calorie dell'ingrediente
-     * @param category  la categoria dell'ingrediente
-     * @param allergies le allergie legate all'ingrediente
-     * @param quantity  la quantità di ingrediente con l'unità di misura
+     * @param ingredient
+     * @param quantity
+     * @throws InvalidInputException
      */
     public IngredientRecipe(Ingredient ingredient, double quantity) throws InvalidInputException {
         this.ingredient = ingredient;
