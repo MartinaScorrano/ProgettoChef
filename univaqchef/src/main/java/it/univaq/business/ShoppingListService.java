@@ -17,8 +17,8 @@ public class ShoppingListService {
     /**
      * ---------- COMMENTO REMINDER PER I TIPI ----------
      * piano.getPlan() -> Map<DayOfWeek, Map<Meal, List<BaseRecipe>>
-     * piano.getPlan().getKey() -> Map<Meal, List<BaseRecipe>> (un DayOfWeek)
-     * piano.getPlan().getKey().values() -> le LISTE delle ricette, per ogni pasto
+     * piano.getPlan().get(day) -> Map<Meal, List<BaseRecipe>> (un DayOfWeek)
+     * piano.getPlan().get(day).values() -> le LISTE delle ricette, per ogni pasto
      * una lista (Collection<List<BaseRecipe>>)
      */
 
@@ -28,6 +28,8 @@ public class ShoppingListService {
      * hanno bisogno
      * di sapere le ricette presenti in un giorno della settimana quindi il codice è
      * stato unificato
+     * 
+     * 
      * 
      * @param piano
      * @param day
@@ -59,22 +61,6 @@ public class ShoppingListService {
          */
         List<BaseRecipe> ricette = recipesOfTheDay(piano, day);
         return generateShoppingList(piano, ricette);
-        // ShoppingList shop = new ShoppingList(piano);
-        // Map<Meal, List<BaseRecipe>> mappa = new TreeMap<>(piano.getPlan().get(day));
-        // for (List<BaseRecipe> listaRicette : mappa.values()) {
-        // for (BaseRecipe b : listaRicette) {
-        // for (IngredientRecipe ingredientRecipe : b.getListIngredients()) {
-        // for (Map.Entry<Double, Measurement> entry : ingredient.quantity.entrySet()) {
-        // double quantita = entry.getKey();
-        // Measurement misura = entry.getValue();
-        // ItemToBuy item = new ItemToBuy(ingredientRecipe.getIngredient(), quantita,
-        // misura);
-        // shop.getShoppingList().add(item);
-        // }
-        // }
-        // }
-        // }
-        // return ingredientsTogether(shop);
     }
 
     /**
@@ -99,56 +85,7 @@ public class ShoppingListService {
             ricette.addAll(recipesOfTheDay(piano, giorno));
         }
         return generateShoppingList(piano, ricette);
-        // ShoppingList shop = new ShoppingList(piano);
-        // for (Map<Meal, List<BaseRecipe>> mappaRicette : piano.getPlan().values()) {
-        // for (List<BaseRecipe> listaRicette : mappaRicette.values()) {
-        // for (BaseRecipe b : listaRicette) {
-        // for (IngredientRecipe ingredientRecipe : b.getListIngredients()) {
-        // for (Map.Entry<Double, Measurement> entry : ingredient.quantity.entrySet()) {
-        // double quantita = entry.getKey();
-        // Measurement misura = entry.getValue();
-        // ItemToBuy item = new ItemToBuy(ingredientRecipe.getIngredient(), quantita,
-        // misura);
-        // shop.getShoppingList().add(item);
-        // }
-        // }
-        // }
-        // }
-        // }
-        // return ingredientsTogether(shop);
     }
-
-    /**
-     * Il metodo IngredientTogheter è stato commentato perchè adesso
-     * generateShopping list oltre a
-     * generare la lista raggruppa anche gli ingredienti con le loro quantità
-     */
-
-    // /**
-    // * Metodo che genera una nuova lista accorpando insieme gli ingredienti
-    // * necessari
-    // *
-    // * @param lista la lista da modificare
-    // * @return la nuova lista modificata
-    // */
-    // public ShoppingList ingredientsTogether(ShoppingList lista) {
-    // if (lista == null) {
-    // throw new IllegalArgumentException(
-    // "Lista non valida");
-    // }
-    // ShoppingList listaModificata = new ShoppingList(lista.getWeeklyPlan());
-    // for (ItemToBuy item : lista.getShoppingList()) {
-    // if (!(listaModificata.getShoppingList().contains(item))) {
-    // listaModificata.getShoppingList().add(item);
-    // }
-    // for (ItemToBuy i : listaModificata.getShoppingList()) {
-    // if (i.getIngredient().equals(item.getIngredient())) {
-    // i.quantityToPurchase += item.quantityToPurchase;
-    // }
-    // }
-    // }
-    // return listaModificata;
-    // }
 
     /**
      * Metodo che genera la lista della spesa e la restituisce, serve per i metodi
