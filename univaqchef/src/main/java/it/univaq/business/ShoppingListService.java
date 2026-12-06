@@ -27,20 +27,34 @@ public class ShoppingListService {
      */
 
     /**
+     * Metodo ausiliario privato della classe per recuperare le ricette di un giorno
+     * sia il metodo generateShoppingListPerDay che generateShoppingListPerWeek
+     * hanno bisogno
+     * di sapere le ricette presenti in un giorno della settimana quindi il codice è
+     * stato unificato
+     * 
+     * @param piano
+     * @param day
+     * @return
+     */
+    private List<BaseRecipe> recipesOfTheDay(WeeklyPlan piano) {
+        List<BaseRecipe> ricette = new ArrayList<>();
+        for (List<BaseRecipe> ricetteDelPasto : piano.getPlan().get(day).values()) {
+            ricette.addAll(ricetteDelPasto);
+        }
+    }
+
+    /**
      * Metodo per generare una lista della spesa giornaliera
      * 
      * @param piano il piano settimanale da cui generare la lista
      * @param day   il giorno della settimana da cui generare la lista
      * @return la lista della spesa giornaliera;
      */
-    public ShoppingList generateShoppingListPerDay(WeeklyPlan piano, DayOfWeek day) {
+    public ShoppingList generateShoppingListPerDay(WeeklyPlan piano,) {
         if (piano == null || day == null) {
             throw new IllegalArgumentException(
                     "Piano o giorno non valido");
-        }
-        List<BaseRecipe> ricette = new ArrayList<>();
-        for (List<BaseRecipe> ricetteDelPasto : piano.getPlan().get(day).values()) {
-            ricette.addAll(ricetteDelPasto);
         }
         return generateShoppingList(piano, ricette);
         // ShoppingList shop = new ShoppingList(piano);
