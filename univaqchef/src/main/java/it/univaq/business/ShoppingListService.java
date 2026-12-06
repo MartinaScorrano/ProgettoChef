@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 import it.univaq.model.BaseRecipe;
+import it.univaq.model.Ingredient;
 import it.univaq.model.IngredientRecipe;
 import it.univaq.model.ItemToBuy;
 import it.univaq.model.Meal;
@@ -99,8 +100,15 @@ public class ShoppingListService {
         return listaModificata;
     }
 
-    private generateShoppingList(){
-
+    private ShoppingList generateShoppingList(WeeklyPlan piano, List<BaseRecipe> ricette){
+        Map<Ingredient, Double> ingredientiListaDellaSpesa = new TreeMap<>();
+        for(BaseRecipe ricetta : ricette){
+            for(IngredientRecipe ingrediente : ricetta.getListIngredients()){
+                ingredientiListaDellaSpesa.put(, null);
+            }
+        }
+        ShoppingList listaDellaSpesa = new ShoppingList(piano);
+        for (Map<Ingredient, Double> ingredientiListaDellaSpesa :  ){}
     }
 
 }
