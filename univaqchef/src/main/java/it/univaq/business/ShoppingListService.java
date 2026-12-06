@@ -5,14 +5,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeMap;
-
 import it.univaq.model.BaseRecipe;
 import it.univaq.model.Ingredient;
 import it.univaq.model.IngredientRecipe;
 import it.univaq.model.ItemToBuy;
-import it.univaq.model.Meal;
-import it.univaq.model.Measurement;
 import it.univaq.model.ShoppingList;
 import it.univaq.model.WeeklyPlan;
 
@@ -37,11 +33,12 @@ public class ShoppingListService {
      * @param day
      * @return
      */
-    private List<BaseRecipe> recipesOfTheDay(WeeklyPlan piano) {
+    private List<BaseRecipe> recipesOfTheDay(WeeklyPlan piano, DayOfWeek day) {
         List<BaseRecipe> ricette = new ArrayList<>();
         for (List<BaseRecipe> ricetteDelPasto : piano.getPlan().get(day).values()) {
             ricette.addAll(ricetteDelPasto);
         }
+        return ricette;
     }
 
     /**
@@ -51,11 +48,16 @@ public class ShoppingListService {
      * @param day   il giorno della settimana da cui generare la lista
      * @return la lista della spesa giornaliera;
      */
-    public ShoppingList generateShoppingListPerDay(WeeklyPlan piano,) {
+    public ShoppingList generateShoppingListPerDay(WeeklyPlan piano, DayOfWeek day) {
         if (piano == null || day == null) {
             throw new IllegalArgumentException(
                     "Piano o giorno non valido");
         }
+        /**
+         * Qui viene chiamato il metodo recipesOfTheDay una sola volta per
+         * calcolare le ricette del giorno specificato
+         */
+        List<BaseRecipe> ricette = recipesOfTheDay(piano, day);
         return generateShoppingList(piano, ricette);
         // ShoppingList shop = new ShoppingList(piano);
         // Map<Meal, List<BaseRecipe>> mappa = new TreeMap<>(piano.getPlan().get(day));
@@ -88,9 +90,15 @@ public class ShoppingListService {
                     "Piano non valido");
         }
         List<BaseRecipe> ricette = new ArrayList<>();
-        for (List<BaseRecipe> ricetteDelPasto : piano.getPlan().get(day).values()) {
-            ricette.addAll(ricetteDelPasto);
+        /**
+         * Qui viene chiamato per ogni giorno della settimana, quindi 7 volte
+         * il metodo recipesOfTheDay per raccogliere tutte le ricette della
+         * settimana
+         */
+        for (DayOfWeek giorno : DayOfWeek.values()) {
+            ricette.addAll(recipesOfTheDay(piano, giorno));
         }
+        return generateShoppingList(piano, ricette);
         // ShoppingList shop = new ShoppingList(piano);
         // for (Map<Meal, List<BaseRecipe>> mappaRicette : piano.getPlan().values()) {
         // for (List<BaseRecipe> listaRicette : mappaRicette.values()) {
