@@ -101,18 +101,54 @@ public class ShoppingListService {
         return listaModificata;
     }
 
-    private ShoppingList generateShoppingList(WeeklyPlan piano, List<BaseRecipe> ricette){
+    /**
+     * Metodo che genera la lista della spesa e la restituisce, serve per i metodi
+     * perWeek e perDay in modo da evitare codice duplicato, i due metodi facevano
+     * la stessa
+     * cosa allora il codice è stato unificato
+     * 
+     * @param piano
+     * @param ricette
+     * @return
+     */
+    private ShoppingList generateShoppingList(WeeklyPlan piano, List<BaseRecipe> ricette) {
+        /**
+         * Gli ingredienti che comporranno la lista della spesa vengono in una
+         * prima istanza raggruppati in una Mappa<Ingredient, Double>
+         */
         Map<Ingredient, Double> ingredientiListaDellaSpesa = new HashMap<>();
-        for(BaseRecipe ricetta : ricette){
-            for(IngredientRecipe voce : ricetta.getListIngredients()){
-                ingredientiListaDellaSpesa.put(, null);
+        /**
+         * Si itera sulla ricette passate come argomento al metodo
+         */
+        for (BaseRecipe ricetta : ricette) {
+            /* Per ogni ingrediente della ricetta */
+            for (IngredientRecipe voce : ricetta.getListIngredients()) {
+                Ingredient ingredient = voce.getIngredient();
+                /*
+                 * Si recupera con il metodo get la quantità relativa a l'ingrediente preso in
+                 * esame
+                 */
+                Double totale = ingredientiListaDellaSpesa.get(ingredient);
+                /**
+                 * Si inserisce nella mappa l'ingrediente e la sua quantità se non presente
+                 * altrimenti se presente
+                 * si somma la quantità che gia c'era con quella in aggiunta
+                 */
+                ingredientiListaDellaSpesa.put(ingredient,
+                        (totale == null ? voce.getQuantity() : totale + voce.getQuantity()));
             }
         }
+        /* Si crea la lista della spesa da restituire */
         ShoppingList listaDellaSpesa = new ShoppingList(piano);
-        for (Map.Entry<Ingredient, Double> entry : ingredientiListaDellaSpesa.entrySet()  ){
+        /*
+         * Si itera sulle entry della mappa per trasformare ogni coppia chiave-valore in
+         * un ItemToBUy e aggiungerlo
+         */
+        for (Map.Entry<Ingredient, Double> entry : ingredientiListaDellaSpesa.entrySet()) {
             ItemToBuy itemDaAggiungere = new ItemToBuy(entry.getKey(), entry.getValue(), entry.getKey().getMeasure());
             listaDellaSpesa.getShoppingList().add(itemDaAggiungere);
         }
+        // return della lista
         return listaDellaSpesa;
     }
 
