@@ -1,7 +1,7 @@
 package it.univaq.gui;
 import java.io.IOException;
 
-import it.univaq..DataInitializable;
+import it.univaq.DataInitializable;
 import it.univaq.model.UserProfile;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -25,48 +25,25 @@ public class ViewDispatcher {
 
 	private ViewDispatcher() {
 	}
-/**
- * Metodo per visionare la pagina di log in per l'utente
- * @param stage lo stage della pagina
- * @throws ViewException
- */
-	public void logInView(Stage stage) throws ViewException {
-		this.stage = stage;
-		Parent loginView = loadView("logIn").getView();
-		Scene scene = new Scene(logInView);
-		stage.setScene(scene);
-		stage.show();
+	public static ViewDispatcher getInstance() {
+		return instance;
 	}
-    /**
-     * Metodo per visionare la pagina di registrazione per l'utente
-     * @param stage
-     * @throws ViewException
-     */
-    public void registrationView(Stage stage) throws ViewException{
-        this.stage=stage;
-        Parent registrationView=loadView("registration").getView();
-        Scene scene=new Scene(registrationView);
-        stage.setScene(scene);
-        stage.show();
+	public void start(Stage stage){
+		this.stage=stage;
+		stage.setTitle("UnivaqChef");
+		renderStartView("welcome",null);
+	}
 
-    }
+
 
 	public void loggedIn(UserProfile utente) {
 		try {
-			View<UserProfile> layoutView = loadView("welcomeLPO");
-			// Inizializza l'utente nel controllore.
-			// Utilizzato per la visualizzazione dei menu a seconda se e' docente o studente
-			DataInitializable<UserProfile> layoutController = layoutView.getController();
-			layoutController.initializeData(utente);
+			View<UserProfile> layoutView = loadView("layout");
+			layoutView.getController().initializeData(utente);
+		layout = (BorderPane) layoutView.getView();
+		renderView("welcomeLPO", utente);
 
-			layout = (BorderPane) layoutView.getView();
-			renderView("home", utente);
-			Scene scene = new Scene(layout);
-			// Utilizzato per non rendere selezionabile una riga in una tabella.
-			// Chiaramente in questo modo e' possibile configurare/modificare degli stili
-			// comuni a tutta la scena
-			scene.getStylesheets().add(getClass().getResource(RESOURCE_BASE + "styles.css").toExternalForm());
-			stage.setScene(scene);
+		stage.setScene(new Scene(layout));
 		} catch (ViewException e) {
 			renderError(e);
 		}
@@ -74,9 +51,8 @@ public class ViewDispatcher {
 
 	public void logout() {
 		try {
-			Parent loginView = loadView("login").getView();
-			Scene scene = new Scene(loginView);
-			stage.setScene(scene);
+			layout = null;
+		renderStartView("welcome", null);
 		} catch (ViewException e) {
 			renderError(e);
 		}
@@ -85,8 +61,7 @@ public class ViewDispatcher {
 	public <T> void renderView(String viewName, T data) {
 		try {
 			View<T> view = loadView(viewName);
-			DataInitializable<T> controller = view.getController();
-			controller.initializeData(data);
+			view.getController().initializeData(data);
 			layout.setCenter(view.getView());
 		} catch (ViewException e) {
 			renderError(e);
@@ -95,9 +70,11 @@ public class ViewDispatcher {
     public <T> void renderStartView(String viewName,T data){
         try {
             View<T> view=loadView(viewName);
+			view.getController().initializeData(data);
+			stage.setScene(new Scene(view.getView()));
+			stage.show();
 
-            
-        } catch (ViewException e) {
+             } catch (ViewException e) {
             renderError(e);
         }
     }
@@ -107,9 +84,6 @@ public class ViewDispatcher {
 		System.exit(1);
 	}
 
-	public static ViewDispatcher getInstance() {
-		return instance;
-	}
 
 	private <T> View<T> loadView(String viewName) throws ViewException {
 		try {
