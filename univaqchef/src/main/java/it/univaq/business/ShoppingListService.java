@@ -1,28 +1,59 @@
 package it.univaq.business;
 
 import java.time.DayOfWeek;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeMap;
-
 import it.univaq.model.BaseRecipe;
+import it.univaq.model.Ingredient;
 import it.univaq.model.IngredientRecipe;
 import it.univaq.model.ItemToBuy;
-import it.univaq.model.Meal;
-import it.univaq.model.Measurement;
 import it.univaq.model.ShoppingList;
 import it.univaq.model.WeeklyPlan;
+
 public class ShoppingListService {
+
+    /**
+     * ---------- COMMENTO REMINDER PER I TIPI ----------
+     * piano.getPlan() -> Map<DayOfWeek, Map<Meal, List<BaseRecipe>>
+     * piano.getPlan().get(day) -> Map<Meal, List<BaseRecipe>> (un DayOfWeek)
+     * piano.getPlan().get(day).values() -> le LISTE delle ricette, per ogni pasto
+     * una lista (Collection<List<BaseRecipe>>)
+     */
+
+    /**
+     * Metodo ausiliario privato della classe per recuperare le ricette di un giorno
+     * sia il metodo generateShoppingListPerDay che generateShoppingListPerWeek
+     * hanno bisogno
+     * di sapere le ricette presenti in un giorno della settimana quindi il codice è
+     * stato unificato
+     * 
+     * 
+     * 
+     * @param piano
+     * @param day
+     * @return
+     */
+    private List<BaseRecipe> recipesOfTheDay(WeeklyPlan piano, DayOfWeek day) {
+        List<BaseRecipe> ricette = new ArrayList<>();
+        for (List<BaseRecipe> ricetteDelPasto : piano.getPlan().get(day).values()) {
+            ricette.addAll(ricetteDelPasto);
+        }
+        return ricette;
+    }
+
     /**
      * Metodo per generare una lista della spesa giornaliera
-     * @param piano il piano settimanale da cui generare la lista 
-     * @param day il giorno della settimana da cui generare la lista
+     * 
+     * @param piano il piano settimanale da cui generare la lista
+     * @param day   il giorno della settimana da cui generare la lista
      * @return la lista della spesa giornaliera;
      */
-    public ShoppingList generateShoppingListPerDay(WeeklyPlan piano,DayOfWeek day) {
-         if (piano == null || day == null) {
+    public ShoppingList generateShoppingListPerDay(WeeklyPlan piano, DayOfWeek day) {
+        if (piano == null || day == null) {
             throw new IllegalArgumentException(
-                "Piano o giorno non valido");
+                    "Piano o giorno non valido");
         }
 
         ShoppingList shop = new ShoppingList(piano);
@@ -30,10 +61,12 @@ public class ShoppingListService {
         for(List<BaseRecipe> listaRicette:mappa.values()){
             for(BaseRecipe b:listaRicette){
                 for(IngredientRecipe ingredient:b.getListIngredients()){
-                        double quantita=ingredient.getQuantity();
-                        Measurement misura=ingredient.getIngredient().getMeasure();
-                        ItemToBuy item=new ItemToBuy(ingredient.getIngredient(),quantita,misura);
+                    for(Map.Entry<Double,Measurement> entry:ingredient.quantity.entrySet()){
+                        double quantita=entry.getKey();
+                        Measurement misura=entry.getValue();
+                        ItemToBuy item=new ItemToBuy(ingredient,quantita,misura);
                         shop.getShoppingList().add(item);
+                    }
 
                 }
             }
@@ -50,18 +83,19 @@ public class ShoppingListService {
 public ShoppingList generateShoppingListPerWeek(WeeklyPlan piano){
      if (piano == null) {
             throw new IllegalArgumentException(
-                "Piano non valido");
+                    "Piano non valido");
         }
     ShoppingList shop = new ShoppingList(piano);
         for(Map<Meal,List<BaseRecipe>> mappaRicette:piano.getPlan().values()){
         for(List<BaseRecipe> listaRicette:mappaRicette.values()){
             for(BaseRecipe b:listaRicette){
                 for(IngredientRecipe ingredient:b.getListIngredients()){
-                        double quantita=ingredient.getQuantity();
-                        Measurement misura=ingredient.getIngredient().getMeasure();
-                        ItemToBuy item=new ItemToBuy(ingredient.getIngredient(),quantita,misura);
+                    for(Map.Entry<Double,Measurement> entry:ingredient.quantity.entrySet()){
+                        double quantita=entry.getKey();
+                        Measurement misura=entry.getValue();
+                        ItemToBuy item=new ItemToBuy(ingredient,quantita,misura);
                         shop.getShoppingList().add(item);
-                    
+                    }
 
                 }
             }
