@@ -1,8 +1,11 @@
 package it.univaq.business;
 import java.time.DayOfWeek;
+import java.util.List;
+import java.util.Map;
 
 import it.univaq.model.BaseRecipe;
 import it.univaq.model.Meal;
+import it.univaq.model.UserProfile;
 import it.univaq.model.WeeklyPlan;
 /**
  * Classe WeeklyPlan utilizzata per la gestione di tutti i servizi legati 
@@ -67,6 +70,25 @@ public class WeeklyPlanService {
         }
 
         return piano.getRecipes(day, meal).size();
+    }
+    /**
+     * Metodo per verificare se in un piano settimanale sono state aggiunte erroneamente ricette che contengono
+     * allergeni che l'utente aveva specificato nel suo piano. Lancia un avvertimento ma permette comunque un inserimento.
+     * @param plan il piano settimanale
+     * @param user il profilo utente specificato
+     */
+    public void isPlanSafe(WeeklyPlan plan,UserProfile user){
+        for(Map.Entry<DayOfWeek,Map<Meal,List<BaseRecipe>>> entry:plan.getPlan().entrySet()){
+            for(Map.Entry<Meal,List<BaseRecipe>> meal:entry.getValue().entrySet()){
+                for(BaseRecipe recipe:meal.getValue()){
+                    if(recipe.getAllergens().contains(user.getAllergies())){
+                        System.out.println("ATTENZIONE: sembra che nel tuo piano ci sia una ricetta che contiene degli allergeni pericolosi in base al tuo piano. Controlla la ricetta: "+
+                            recipe.getTitle()+ " del pasto: "+meal.getKey()+ " del giorno: "+ entry.getKey());
+                    }
+                }
+
+            }
+        }
     }
 
 }

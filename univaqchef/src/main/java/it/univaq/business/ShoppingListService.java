@@ -29,41 +29,42 @@ public class ShoppingListService {
      * hanno bisogno
      * di sapere le ricette presenti in un giorno della settimana quindi il codice è
      * stato unificato
-     * @param piano
-     * @param day
+     * @param plan il piano specificato 
+     * @param day il giorno di cui si vogliono conoscere le ricette
      * @return
      */
-    private List<BaseRecipe> recipesOfTheDay(WeeklyPlan piano, DayOfWeek day) {
-        List<BaseRecipe> ricette = new ArrayList<>();
-        for (List<BaseRecipe> ricetteDelPasto : piano.getPlan().get(day).values()) {
-            ricette.addAll(ricetteDelPasto);
+    private List<BaseRecipe> recipesOfTheDay(WeeklyPlan plan, DayOfWeek day) {
+        List<BaseRecipe> recipe = new ArrayList<>();
+        for (List<BaseRecipe> recipeOfTheMeal : plan.getPlan().get(day).values()) {
+            recipe.addAll(recipeOfTheMeal);
         }
-        return ricette;
+        return recipe;
     }
 
     /**
-     * Metodo per generare una lista della spesa giornaliera
+     * Metodo per generare una lista della spesa giornaliera o pr un certo numero di giorni
+     * specificati dall'utente(max 6 giorni)
      * 
-     * @param piano il piano settimanale da cui generare la lista
-     * @param day   il giorno della settimana da cui generare la lista
+     * @param plan il piano settimanale da cui generare la lista
+     * @param day   la lista dei giorni da cui viene generata la lista
      * @return la lista della spesa giornaliera;
      */
-    public ShoppingList generateShoppingListPerDays(WeeklyPlan piano, List<DayOfWeek> days) {
-        if (piano == null || days == null) {
+    public ShoppingList generateShoppingListPerDays(WeeklyPlan plan, List<DayOfWeek> days) {
+        if (plan == null || days == null) {
             throw new IllegalArgumentException(
                     "Piano o giorno non valido");
         }
-        ShoppingList shop=new ShoppingList(piano);
+        ShoppingList shop=new ShoppingList(plan);
         if(days.size()>6){
-            generateShoppingListPerWeek(piano);
+            generateShoppingListPerWeek(plan);
         }
         else{
-            List<BaseRecipe> ricette=new ArrayList<>();
+            List<BaseRecipe> recipes=new ArrayList<>();
         for(DayOfWeek day:days){
-            ricette.addAll(recipesOfTheDay(piano,day));
+            recipes.addAll(recipesOfTheDay(plan,day));
         }
-        for(BaseRecipe ricetta:ricette){
-        for(IngredientRecipe ingredient:ricetta.getListIngredients()){
+        for(BaseRecipe recipe:recipes){
+        for(IngredientRecipe ingredient:recipe.getListIngredients()){
             Ingredient i=ingredient.getIngredient();
             double quantity=ingredient.getQuantity();
             Measurement m=ingredient.getIngredient().getMeasure();
@@ -77,19 +78,19 @@ public class ShoppingListService {
 
 /**
  * Metodo per la generazione di liste della spesa per l'intera settimana del piano
- * @param piano il piano settimanale scelto da cui generare la lista 
+ * @param plan il piano settimanale scelto da cui generare la lista 
  * @return la lista della spesa per l'intera settimana
  */
-public ShoppingList generateShoppingListPerWeek(WeeklyPlan piano){
-     if (piano == null) {
+public ShoppingList generateShoppingListPerWeek(WeeklyPlan plan){
+     if (plan == null) {
             throw new IllegalArgumentException(
                     "Piano non valido");
         }
-    ShoppingList shop = new ShoppingList(piano);
-    Set<DayOfWeek> daysInAWeek=piano.getPlan().keySet();
+    ShoppingList shop = new ShoppingList(plan);
+    Set<DayOfWeek> daysInAWeek=plan.getPlan().keySet();
     List<BaseRecipe> recipes=new ArrayList<>();
     for(DayOfWeek day:daysInAWeek){
-        recipes.addAll(recipesOfTheDay(piano,day));
+        recipes.addAll(recipesOfTheDay(plan,day));
 }
 for(BaseRecipe recipe:recipes){
         for(IngredientRecipe ingredient:recipe.getListIngredients()){
@@ -104,21 +105,21 @@ for(BaseRecipe recipe:recipes){
     
 /**
  * Metodo che genera una nuova lista accorpando insieme gli ingredienti necessari
- * @param lista la lista da modificare
+ * @param list la lista da modificare
  * @return la nuova lista modificata
  */
-public ShoppingList ingredientsTogether(ShoppingList lista){
-    if (lista == null) {
+public ShoppingList ingredientsTogether(ShoppingList list){
+    if (list == null) {
             throw new IllegalArgumentException(
                 "Lista non valida");
     } 
     
-    ShoppingList listaModificata=new ShoppingList(lista.getWeeklyPlan());
-    for(ItemToBuy item:lista.getShoppingList()){
-        if(!(listaModificata.getShoppingList().contains(item))){
-            listaModificata.getShoppingList().add(item);
+    ShoppingList listModified=new ShoppingList(list.getWeeklyPlan());
+    for(ItemToBuy item:list.getShoppingList()){
+        if(!(listModified.getShoppingList().contains(item))){
+            listModified.getShoppingList().add(item);
         }
-        for(ItemToBuy i:listaModificata.getShoppingList()){
+        for(ItemToBuy i:listModified.getShoppingList()){
             if(i.getIngredient().equals(item.getIngredient())){
                 i.quantityToPurchase+=item.quantityToPurchase;
             }
@@ -126,7 +127,7 @@ public ShoppingList ingredientsTogether(ShoppingList lista){
         }
         
     }
-    return listaModificata;
+    return listModified;
    
         }
 
