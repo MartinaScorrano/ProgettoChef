@@ -1,6 +1,7 @@
 package it.univaq.business;
 
 import java.time.DayOfWeek;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -101,14 +102,18 @@ public class ShoppingListService {
     }
 
     private ShoppingList generateShoppingList(WeeklyPlan piano, List<BaseRecipe> ricette){
-        Map<Ingredient, Double> ingredientiListaDellaSpesa = new TreeMap<>();
+        Map<Ingredient, Double> ingredientiListaDellaSpesa = new HashMap<>();
         for(BaseRecipe ricetta : ricette){
-            for(IngredientRecipe ingrediente : ricetta.getListIngredients()){
+            for(IngredientRecipe voce : ricetta.getListIngredients()){
                 ingredientiListaDellaSpesa.put(, null);
             }
         }
         ShoppingList listaDellaSpesa = new ShoppingList(piano);
-        for (Map<Ingredient, Double> ingredientiListaDellaSpesa :  ){}
+        for (Map.Entry<Ingredient, Double> entry : ingredientiListaDellaSpesa.entrySet()  ){
+            ItemToBuy itemDaAggiungere = new ItemToBuy(entry.getKey(), entry.getValue(), entry.getKey().getMeasure());
+            listaDellaSpesa.getShoppingList().add(itemDaAggiungere);
+        }
+        return listaDellaSpesa;
     }
 
 }
