@@ -1,7 +1,6 @@
 package it.univaq.gui;
 import java.io.IOException;
 
-import it.univaq.DataInitializable;
 import it.univaq.model.UserProfile;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;

@@ -1,11 +1,11 @@
 package it.univaq.model;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-import java.time.DayOfWeek;
 import java.util.Set;
-import java.util.EnumMap;
-import java.util.ArrayList;
 /**
  * Classe WeeklyPlan utilizzata per la creazione di piani settimanali
  */
@@ -23,7 +23,7 @@ public class WeeklyPlan  {
 
     if (startDate.getDayOfWeek() != DayOfWeek.MONDAY) {
         throw new IllegalArgumentException(
-            "Il piano deve iniziare di lunedì."
+            "Il piano deve iniziare da lunedì."
         );
     }
 
