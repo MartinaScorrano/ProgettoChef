@@ -301,17 +301,16 @@ public abstract class BaseRecipe {
  * @return true se è possibli aggiungere l'ingrediente,false altrimenti
  * @throws InvalidInputException per l'input non valido
  */
-    public boolean addIngredient(Ingredient ingredient,double quantity)throws InvalidInputException{
-        if(ingredient==null){
+    public boolean addIngredient(Ingredient ingredient, double quantity) throws InvalidInputException{
+        if (ingredient==null){
             return false;
          }
-        if(containsIngredient(ingredient)){
+        if (containsIngredient(ingredient)){
             return false;
         }
-        IngredientRecipe newIngredient=new IngredientRecipe(ingredient,quantity);
+        IngredientRecipe newIngredient = new IngredientRecipe(ingredient,quantity);
         list.add(newIngredient);
         return true;
-
     }
 /**
  * Metodo che permette la rimozione di un ingrediente dalla lista relativa alla ricetta
