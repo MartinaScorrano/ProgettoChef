@@ -294,39 +294,35 @@ public abstract class BaseRecipe {
         }
         this.valutation = valutation;
     }
-
-    /**
-     * Aggiunge un ingrediente; se è già presente somma le quantità
-     *
-    * @param item l'ingrediente con la quantità 
-    */
-
-    public void addIngredient(IngredientRecipe item) throws InvalidInputException {
-    if (item == null) {
-    throw new IllegalArgumentException("Ingrediente non valido"); }
-
-    for (IngredientRecipe existing : list) {
-         if (existing.getIngredient().equals(item.getIngredient())) {
-            double totale = existing.getQuantity() + item.getQuantity();
-
-            existing.setQuantity(totale);
-            return;
-        }
-    }
-    list.add(item);
-    }
-
-
-    /**
-     * @param ingredient l'ingrediente da rimuovere
-     * @return true se era presente
-     */
-    public boolean removeIngredient(Ingredient ingredient) {
-        if (ingredient == null) {
+/**
+ * Metodo per l'aggiunta di un ingrediente alla lista di una ricetta
+ * @param ingredient l'ingrediente da aggiungere
+ * @param quantity la quantità relativa all'ingrediente
+ * @return true se è possibli aggiungere l'ingrediente,false altrimenti
+ * @throws InvalidInputException per l'input non valido
+ */
+    public boolean addIngredient(Ingredient ingredient, double quantity) throws InvalidInputException{
+        if (ingredient==null){
+            return false;
+         }
+        if (containsIngredient(ingredient)){
             return false;
         }
-        return list.removeIf(item -> item.equals(ingredient));
+        IngredientRecipe newIngredient = new IngredientRecipe(ingredient,quantity);
+        list.add(newIngredient);
+        return true;
     }
+/**
+ * Metodo che permette la rimozione di un ingrediente dalla lista relativa alla ricetta
+ * @param ingredient l'ingrediente da rimuovere
+ * @return true se l'ingrediente viene rimosso correttamente,false altrimenti
+ */
+
+public boolean removeIngredient(Ingredient ingredient){
+    if(ingredient==null) return false;
+     return list.removeIf(item->item.getIngredient().equals(ingredient));
+    
+}
 
     public boolean containsIngredient(Ingredient ingredient) {
         if (ingredient == null) {

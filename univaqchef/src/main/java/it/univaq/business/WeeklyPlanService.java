@@ -3,6 +3,7 @@ import java.time.DayOfWeek;
 import java.util.List;
 import java.util.Map;
 
+import it.univaq.model.Allergy;
 import it.univaq.model.BaseRecipe;
 import it.univaq.model.Meal;
 import it.univaq.model.UserProfile;
@@ -81,14 +82,18 @@ public class WeeklyPlanService {
         for(Map.Entry<DayOfWeek,Map<Meal,List<BaseRecipe>>> entry:plan.getPlan().entrySet()){
             for(Map.Entry<Meal,List<BaseRecipe>> meal:entry.getValue().entrySet()){
                 for(BaseRecipe recipe:meal.getValue()){
-                    if(recipe.getAllergens().contains(user.getAllergies())){
-                        System.out.println("ATTENZIONE: sembra che nel tuo piano ci sia una ricetta che contiene degli allergeni pericolosi in base al tuo piano. Controlla la ricetta: "+
+                    for(Allergy a:recipe.getAllergens()){
+                        if(user.getAllergies().contains(a)){
+                            System.out.println("ATTENZIONE: sembra che nel tuo piano ci sia una ricetta che contiene degli allergeni pericolosi in base al tuo piano. Controlla la ricetta: "+
                             recipe.getTitle()+ " del pasto: "+meal.getKey()+ " del giorno: "+ entry.getKey());
+                        }
+                        
                     }
                 }
 
             }
         }
     }
+public void is
 
 }
