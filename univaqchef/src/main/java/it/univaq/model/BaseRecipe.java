@@ -295,45 +295,27 @@ public abstract class BaseRecipe {
         this.valutation = valutation;
     }
 
-    // /**
-    // * Aggiunge un ingrediente; se è già presente somma le quantità
-    // *
-    // * @param item l'ingrediente con la quantità
-    // */
+    /**
+     * Aggiunge un ingrediente; se è già presente somma le quantità
+     *
+    * @param item l'ingrediente con la quantità 
+    */
 
-    // public void addIngredient(IngredientRecipe item) {
-    // if (item == null) {
-    // throw new IllegalArgumentException("Ingrediente non valido");
-    // }
+    public void addIngredient(IngredientRecipe item) throws InvalidInputException {
+    if (item == null) {
+    throw new IllegalArgumentException("Ingrediente non valido"); }
 
-    // for (IngredientRecipe existing : list) {
-    // if (existing.equals(item)
-    // && existing.getMeasure() == item.getMeasure()) {
+    for (IngredientRecipe existing : list) {
+         if (existing.getIngredient().equals(item.getIngredient())) {
+            double totale = existing.getQuantity() + item.getQuantity();
 
-    // for (var entry : item.getQuantity().entrySet()) {
-    // double nuovaQuantita = entry.getKey();
-    // Measurement unita = entry.getValue();
+            existing.setQuantity(totale);
+            return;
+        }
+    }
+    list.add(item);
+    }
 
-    // double totale = nuovaQuantita;
-
-    // for (var precedente : existing.getQuantity().entrySet()) {
-    // if (precedente.getValue() == unita) {
-    // totale += precedente.getKey();
-    // }
-    // }
-
-    // existing.getQuantity().entrySet()
-    // .removeIf(e -> e.getValue() == unita);
-
-    // existing.getQuantity().put(totale, unita);
-    // }
-
-    // return;
-    // }
-    // }
-
-    // list.add(item);
-    // }
 
     /**
      * @param ingredient l'ingrediente da rimuovere
