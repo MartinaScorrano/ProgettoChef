@@ -10,12 +10,11 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <ImageView fitHeight="997.0" fitWidth="1785.0" layoutX="-146.0" layoutY="-109.0" pickOnBounds="true" preserveRatio="true" style="-fx-opacity: 0.7;">
          <image>
-            <Image url="@Gemini_Generated_Image_ysw9koysw9koysw9.jpeg" />
+            <Image url="@../../../../../../../../Downloads/Gemini_Generated_Image_5c4hso5c4hso5c4h.jpeg" />
          </image>
       </ImageView>
       <MenuBar prefHeight="28.0" prefWidth="1509.0">

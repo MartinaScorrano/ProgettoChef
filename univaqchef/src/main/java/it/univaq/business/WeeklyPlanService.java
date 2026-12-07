@@ -94,6 +94,6 @@ public class WeeklyPlanService {
             }
         }
     }
-public void is
+
 
 }

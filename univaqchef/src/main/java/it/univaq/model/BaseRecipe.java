@@ -323,7 +323,6 @@ public boolean removeIngredient(Ingredient ingredient){
      return list.removeIf(item->item.getIngredient().equals(ingredient));
     
 }
-
     public boolean containsIngredient(Ingredient ingredient) {
         if (ingredient == null) {
             return false;
