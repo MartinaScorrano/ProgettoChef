@@ -16,6 +16,7 @@ import it.univaq.model.UserProfile;
  */
 public class RecipeService {
     private final RecipeRepository recipeRepo;
+    private final int MAX_PEOPLE=15;
 
     /**
      * Metodo costruttore della classe RecipeService
@@ -60,9 +61,29 @@ public class RecipeService {
     public void add(BaseRecipe ricetta) {
         recipeRepo.addRecipe(ricetta);
     }
+/**
+ * Metodo che restituisce la lista degli ingredienti con le quantità modificate 
+ * @param recipe la ricetta da modificare
+ * @param user il profilo utente da cui specificare il numero di persone
+ * @return la nuova lista di ingredienti modificata
+ * @throws InvalidInputException per input invalido
+ */
 public List<IngredientRecipe> changeNumberOfPortionsDefault(BaseRecipe recipe,UserProfile user) throws InvalidInputException{
+    return changeNuberOfPortions(recipe,user.getNumberOfPeople());
+}
+/**
+ * Metodo per restituire una lista modificata degli ingredienti
+ * @param recipe la ricetta da modificare
+ * @param number il numero in input da modificare
+ * @return la nuova lista degli ingredienti modificata
+ * @throws InvalidInputException
+ */
+public List<IngredientRecipe> changeNuberOfPortions(BaseRecipe recipe,int number) throws InvalidInputException{
+    if(number>MAX_PEOPLE){
+        throw new InvalidInputException("Purtoppo non gestiamo ristoranti!Hai superato il lmite di porzioni consentito!");
+    }
     List<IngredientRecipe> newList=new ArrayList<>();
-    int count=Math.abs(recipe.getNumberPortions()-user.getNumberOfPeople());
+    int count=Math.abs(recipe.getNumberPortions()-number);
     newList.addAll(recipe.getListIngredients());
     for(IngredientRecipe ingredient:newList){
         if(ingredient.getIngredient().getMeasure().equals(Measurement.CLOVE) || ingredient.getIngredient().getMeasure().equals(Measurement.PIECE)){
@@ -70,18 +91,13 @@ public List<IngredientRecipe> changeNumberOfPortionsDefault(BaseRecipe recipe,Us
             ingredient.setQuantity(x);
         }
        else{double y=ingredient.getQuantity()/recipe.getNumberPortions();
-       double z=y*user.getNumberOfPeople();
+       double z=y*number;
        ingredient.setQuantity(z);
 
     }
-
-    }
+}
     return newList;
 }
 
-
-
-public void changeNuberOfPortions(){
     
-}
 }
