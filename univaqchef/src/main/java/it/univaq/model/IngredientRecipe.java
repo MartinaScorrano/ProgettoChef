@@ -7,8 +7,8 @@ import it.univaq.exceptions.InvalidInputException;
  * appartenente ad una ricetta
  */
 public class IngredientRecipe {
-    public Ingredient ingredient;
-    public double quantity;
+    private final Ingredient ingredient;
+    private double quantity;
 
     /**
      * Costruttore che istanzia un ingrediente nel contesto di una ricetta
@@ -19,7 +19,8 @@ public class IngredientRecipe {
      * @throws InvalidInputException
      */
     public IngredientRecipe(Ingredient ingredient, double quantity) throws InvalidInputException {
-        this.ingredient = ingredient;
+        if (ingredient == null) { throw new InvalidInputException("L'ingrediente non può essere vuoto."); }
+        this.ingredient = ingredient; 
         setQuantity(quantity);
     }
 
