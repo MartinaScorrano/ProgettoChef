@@ -1,9 +1,14 @@
 package it.univaq.business;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import it.univaq.exceptions.ElementNotFoundException;
+import it.univaq.exceptions.InvalidInputException;
 import it.univaq.model.BaseRecipe;
+import it.univaq.model.IngredientRecipe;
+import it.univaq.model.Measurement;
+import it.univaq.model.UserProfile;
 
 /**
  * Classe RecipeService utilizzata al fine di modellare tutti i servizi
@@ -55,4 +60,28 @@ public class RecipeService {
     public void add(BaseRecipe ricetta) {
         recipeRepo.addRecipe(ricetta);
     }
+public List<IngredientRecipe> changeNumberOfPortionsDefault(BaseRecipe recipe,UserProfile user) throws InvalidInputException{
+    List<IngredientRecipe> newList=new ArrayList<>();
+    int count=Math.abs(recipe.getNumberPortions()-user.getNumberOfPeople());
+    newList.addAll(recipe.getListIngredients());
+    for(IngredientRecipe ingredient:newList){
+        if(ingredient.getIngredient().getMeasure().equals(Measurement.CLOVE) || ingredient.getIngredient().getMeasure().equals(Measurement.PIECE)){
+            double x=ingredient.getQuantity()+count;
+            ingredient.setQuantity(x);
+        }
+       else{double y=ingredient.getQuantity()/recipe.getNumberPortions();
+       double z=y*user.getNumberOfPeople();
+       ingredient.setQuantity(z);
+
+    }
+
+    }
+    return newList;
+}
+
+
+
+public void changeNuberOfPortions(){
+    
+}
 }
