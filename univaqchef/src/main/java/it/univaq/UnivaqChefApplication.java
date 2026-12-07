@@ -12,12 +12,9 @@ public class UnivaqChefApplication extends Application {
 
 	@Override
 	public void start(Stage stage) {
-		try {
 			ViewDispatcher viewDispatcher = ViewDispatcher.getInstance();
 			viewDispatcher.start(stage);
-		} catch (ViewException e) {
-			e.printStackTrace();
-		}
+	
 	}
 
 }

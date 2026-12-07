@@ -59,9 +59,9 @@ public class Populate {
         IngredientCategory.MEAT);
         Ingredient i8 = new Ingredient("Petto di pollo", Measurement.GRAMS, 110.20,
         IngredientCategory.MEAT);
-        Ingredient i9 = new Ingredient("Filetto di manzo", Measurement.KILOGRAMS,
+        Ingredient i9 = new Ingredient("Filetto di manzo", Measurement.GRAMS,
         220.6, IngredientCategory.MEAT);
-        Ingredient i10 = new Ingredient("Carne macinata", Measurement.KILOGRAMS,
+        Ingredient i10 = new Ingredient("Carne macinata", Measurement.GRAMS,
         175.6, IngredientCategory.MEAT);
         Ingredient i11 = new Ingredient("Prosciutto cotto", Measurement.GRAMS, 123.6,
         IngredientCategory.MEAT);
@@ -92,10 +92,10 @@ public class Populate {
         Ingredient i20 = new Ingredient("Yogurt greco", Measurement.GRAMS, 97.8,
         IngredientCategory.DAIRY);
         i20.allergies.add(Allergy.DAIRY);
-        Ingredient i21 = new Ingredient("Latte", Measurement.LITERS, 61.2,
+        Ingredient i21 = new Ingredient("Latte", Measurement.MILLILITERS, 61.2,
         IngredientCategory.DRINK);
         i21.allergies.add(Allergy.DAIRY);
-        Ingredient i22 = new Ingredient("Passata di pomodoro", Measurement.LITERS,
+        Ingredient i22 = new Ingredient("Passata di pomodoro", Measurement.MILLILITERS,
         100.8, IngredientCategory.VEGETABLE);
         i22.allergies.add(Allergy.NICKEL);
         Ingredient i23 = new Ingredient("Funghi", Measurement.GRAMS, 30.5,
@@ -114,7 +114,7 @@ public class Populate {
         IngredientCategory.GRAINS_AND_CEREAL);
         i29.allergies.add(Allergy.GLUTEN);
         i29.allergies.add(Allergy.DAIRY);
-        Ingredient i30 = new Ingredient("Pane", Measurement.KILOGRAMS, 330.0,
+        Ingredient i30 = new Ingredient("Pane", Measurement.GRAMS, 330.0,
         IngredientCategory.GRAINS_AND_CEREAL);
         i30.allergies.add(Allergy.GLUTEN);
         Ingredient i31 = new Ingredient("Semola", Measurement.GRAMS, 200.0,
@@ -150,7 +150,7 @@ public class Populate {
         Ingredient i41 = new Ingredient("Miele millefiori", Measurement.TABLESPOON,
         45.9,
         IngredientCategory.SEASONINGS);
-        Ingredient i42 = new Ingredient("Brodo", Measurement.LITERS, 154.9,
+        Ingredient i42 = new Ingredient("Brodo", Measurement.MILLILITERS, 154.9,
         IngredientCategory.DRINK);
         Ingredient i43 = new Ingredient("Castagne", Measurement.GRAMS, 234.5,
         IngredientCategory.VEGETABLE);
@@ -210,7 +210,7 @@ public class Populate {
         Ingredient i66 = new Ingredient("Olio extravergine d'oliva",
         Measurement.TABLESPOON, 884.6,
         IngredientCategory.OILS_AND_FATS);
-        Ingredient i67 = new Ingredient("Acqua", Measurement.LITERS, 0.0,
+        Ingredient i67 = new Ingredient("Acqua", Measurement.MILLILITERS, 0.0,
         IngredientCategory.DRINK);
         Ingredient i68 = new Ingredient("Vino bianco", Measurement.MILLILITERS, 82.4,
         IngredientCategory.DRINK);
@@ -506,11 +506,8 @@ public class Populate {
         "Far bollire la pasta e unire il tutto con il sugo precedentemente preparato.", 10);
         List<PreparationStep> lista23 = new ArrayList(List.of(c61, c62, c63, c64));
         r23.addListSteps(lista23);
-        BaseRecipe r24 = new TraditionalRecipe("Torta di Mele della nonna",
-        "Sofficissima torta casalinga ricca di fette di mele fresche e un tocco di
-        cannella.", 20, 40, 8, 5,
-        Difficulty.MEDIUM, PlateCategory.DESSERT, Region.LOMBARDIA,
-        "Il dolce casalingo per eccellenza, tramandato di generazione in generazione in ogni famiglia italiana.",
+        BaseRecipe r24 = new TraditionalRecipe("Torta di Mele della nonna", "Sofficissima torta casalinga ricca di fette di mele fresche e un tocco di cannella.", 20, 40, 8, 5,
+        Difficulty.MEDIUM, PlateCategory.DESSERT, Region.LOMBARDIA, "Il dolce casalingo per eccellenza, tramandato di generazione in generazione in ogni famiglia italiana.",
         "Moscato d'Asti");
         PreparationStep c65 = new PreparationStep(1,
         "Montare le uova con lo zucchero fino a renderle spumose, poi unire burro fuso, farina, latte e lievito.",
