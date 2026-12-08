@@ -99,6 +99,7 @@ public List<IngredientRecipe> changeNuberOfPortions(BaseRecipe recipe,int number
     return newList;
 }
 
+
 public List<BaseRecipe> filtraggioPerC2(PlateCategory category) {
     FilterCriterion<BaseRecipe> criterio = r -> r.getCategory() == category;
     return recipeRepo.filterRecipe(criterio);
@@ -119,5 +120,9 @@ public List<BaseRecipe> assenzaDiAllergene(Allergy allergen) {
     return recipeRepo.filterRecipe(criterio);
 }
 
+public List<BaseRecipe> filtraggioPerCalorie(double minCalories, double maxCalories) {
+    FilterCriterion<BaseRecipe> criterio = r -> r.getCalories() >= minCalories && r.getCalories() <= maxCalories;
+    return recipeRepo.filterRecipe(criterio);
+}
     
 }
