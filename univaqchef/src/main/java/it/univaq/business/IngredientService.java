@@ -56,4 +56,14 @@ public class IngredientService {
     public void addIngredient(Ingredient ingrediente) {
         ingredientRepo.addIngredient(ingrediente);
     }
+
+    /**
+     * Metodo per il filtraggio per nome dell'ingrediente dall'archivio
+     * 
+     * @param name il nome da cercare
+     */
+
+    public List<Ingredient> filtraggioPerNome(String name) {
+        return ingredientRepo.filterIngredient(i -> i.getName().equals(name));
+        
 }

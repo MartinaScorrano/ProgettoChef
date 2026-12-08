@@ -55,10 +55,10 @@ public class IngredientRepository extends DataModelSalvabile<List<Ingredient>> {
      * 
      * @param criterio il criterio di filtraggio
      * @return la lista degli ingredienti che hanno superato il criterio del
-     *         Predicate
+     *         FilterCriterion
      */
-    public List<Ingredient> filterIngredient(Predicate<Ingredient> criterio) {
-        return ingredienti.stream().filter(criterio).collect(Collectors.toList());
+    public List<Ingredient> filterIngredient(FilterCriterion<Ingredient> criterio) {
+        return ingredienti.stream().filter(i -> criterio.filter(i)).collect(Collectors.toList());
     }
 
     /**
