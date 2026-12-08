@@ -120,7 +120,8 @@ public List<BaseRecipe> assenzaDiAllergene(Allergy allergen) {
     return recipeRepo.filterRecipe(criterio);
 }
 
-public List<BaseRecipe> filtraggioPerCalorie(double minCalories, double maxCalories) {
+public List<BaseRecipe> filtraggioPerCalorie(double minCalories, double maxCalories) throws InvalidInputException {
+    if (minCalories < 0 || maxCalories < 0 || minCalories > maxCalories || !Double.isFinite(minCalories) || !Double.isFinite(maxCalories)) throw new InvalidInputException("input non valido!");
     FilterCriterion<BaseRecipe> criterio = r -> r.getCalories() >= minCalories && r.getCalories() <= maxCalories;
     return recipeRepo.filterRecipe(criterio);
 }
