@@ -52,7 +52,7 @@ public class RecipeRepository extends DataModelSalvabile<List<BaseRecipe>> {
      * @return la lista delle ricette filtrata
      */
     public List<BaseRecipe> filterRecipe(FilterCriterion<BaseRecipe> criterio) {
-        return ricettario.stream().filter(criterio).collect(Collectors.toList());
+        return ricettario.stream().filter(r -> criterio.filter(r)).collect(Collectors.toList());
     }
 
     /**

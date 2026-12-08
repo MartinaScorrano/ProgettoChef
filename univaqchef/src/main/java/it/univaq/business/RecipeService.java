@@ -6,9 +6,13 @@ import java.util.List;
 import it.univaq.exceptions.ElementNotFoundException;
 import it.univaq.exceptions.InvalidInputException;
 import it.univaq.model.BaseRecipe;
+import it.univaq.model.Ingredient;
 import it.univaq.model.IngredientRecipe;
 import it.univaq.model.Measurement;
 import it.univaq.model.UserProfile;
+import it.univaq.model.PlateCategory;
+import it.univaq.model.Difficulty;
+import it.univaq.model.Allergy;
 
 /**
  * Classe RecipeService utilizzata al fine di modellare tutti i servizi
@@ -116,7 +120,7 @@ public List<BaseRecipe> filtraggioPerC2(PlateCategory category) {
  */
 
 public List<BaseRecipe> filtraggioPerDifficulty(Difficulty difficoltà) {
-    FilterCriterion<BaseRecipe> criterio = r -> r.getDifficulty() == difficulty;
+    FilterCriterion<BaseRecipe> criterio = r -> r.getDifficulty() == difficoltà;
     return recipeRepo.filterRecipe(criterio);
 }
 
@@ -126,8 +130,8 @@ public List<BaseRecipe> filtraggioPerDifficulty(Difficulty difficoltà) {
  * @param ingredient per la ricerca della ricetta contenente quell'ingrediente dall'archivio.
  */
 
-public List<BaseRecipe> filtraggioPerIngrediente(IngredientRecipe ingredient) {
-    FilterCriterion<BaseRecipe> criterio = r.getListIngredients().contains(ingredient);
+public List<BaseRecipe> filtraggioPerIngrediente(Ingredient ingredient) {
+    FilterCriterion<BaseRecipe> criterio = r -> r.getListIngredients().contains(ingredient);
     return recipeRepo.filterRecipe(criterio);
 }
 
