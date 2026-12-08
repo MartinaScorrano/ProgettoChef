@@ -64,8 +64,8 @@ public class IngredientService {
      */
 
     public List<Ingredient> filtraggioPerNome(String name) {
-        return ingredientRepo.filterIngredient(i -> i.getName().equals(name));
-        
+    FilterCriterion<Ingredient> criterio = i -> i.getName().equals(name);
+    return ingredientRepo.filterIngredient(criterio);
     }
 
 }
