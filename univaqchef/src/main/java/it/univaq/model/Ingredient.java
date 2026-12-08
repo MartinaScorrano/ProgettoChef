@@ -167,8 +167,13 @@ public class Ingredient {
         this.allergies = new TreeSet<>(allergies);
     }
 
+    // creato un nuovo metodo per Populate visto che ho reso diversi attributi privati e inaccessibli a populate per il compile
 
-
-
+    public void addAllergy(Allergy newAllergen) throws InvalidInputException {
+        if(newAllergen == null) {
+            throw new InvalidInputException("Non è un allergene valido!");
+         }
+        allergies.add(newAllergen);
+    }
 
 }
