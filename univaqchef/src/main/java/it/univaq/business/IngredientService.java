@@ -1,9 +1,14 @@
 package it.univaq.business;
+import it.univaq.business.IngredientRepository;
 
 import java.util.List;
-
+import java.util.Set;
 import it.univaq.exceptions.ElementNotFoundException;
+
 import it.univaq.model.Ingredient;
+import it.univaq.model.IngredientCategory;
+import it.univaq.model.Allergy;
+
 
 /**
  * Classe IngredientService utilizzata per implementare i servizi legati agli
