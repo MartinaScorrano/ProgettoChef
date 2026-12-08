@@ -155,6 +155,12 @@ public List<BaseRecipe> filtraggioPerCalorie(double minCalories, double maxCalor
     return recipeRepo.filterRecipe(criterio);
 }
 
+/**
+ * Metodo per il filtraggio delle ricette per un tempo massimo di preparazione.
+ * 
+ * @param maxTemp per non eccedere il tempo massimo di preparazione.
+ */
+
 public List<BaseRecipe> massimoTempoDiPrep(int maxTemp) throws InvalidInputException {
     if (maxTemp < 0) throw new InvalidInputException("il tempo di preparazione non può essere negativo");
     FilterCriterion<BaseRecipe> criterio = r -> r.getTimePreparation() <= maxTemp;
