@@ -68,4 +68,27 @@ public class IngredientService {
     return ingredientRepo.filterIngredient(criterio);
     }
 
+    /**
+     * Metodo per il filtraggio per categoria degli ingredienti dall'archivio
+     * 
+     * @param category la categoria da cercare
+     */
+
+    public List<Ingredient> filtraggioPerCategoria(IngredientCategory category) {
+        FilterCriterion<Ingredient> criterio = i -> i.getCategory().equals(category);
+        return ingredientRepo.filterIngredient(criterio);
+    }
+
+    /**
+     * Metodo per il filtraggio per allergeni degli ingredienti dall'archivio
+     * 
+     * @param allergies l'insieme di allergeni che gli ingredienti possono contenere
+     */
+
+    public List<Ingredient> filtraggioPerAllergeni(Set<Allergy> allergies) {
+        FilterCriterion<Ingredient> criterio = i -> i.getAllergies().containsAll(allergies);
+        return ingredientRepo.filterIngredient(criterio);
+    }
+
+
 }
