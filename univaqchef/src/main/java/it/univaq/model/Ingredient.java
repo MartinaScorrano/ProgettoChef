@@ -113,7 +113,7 @@ public class Ingredient {
      * @return le allergie legate all'ingrediente
      */
     public Set<Allergy> getAllergies() {
-        return allergies;
+        return Set.copyOf(allergies);
     }
 
     /**
@@ -143,14 +143,28 @@ public class Ingredient {
         this.calories = calories;
     }
 
+    /**
+     * Metodo setter usato anche nel costruttore
+     * 
+     * @param category
+     * @throws InvalidInputException
+     */
+
     public void setCategory(IngredientCategory category) throws InvalidInputException {
         if (category == null) throw new InvalidInputException("Categoria non valida!");
         this.category = category;
     }
 
+    /**
+     * Metodo setter degli allergeni. Restituisce un nuovo insieme per proteggere lo stato interno dell'oggetto
+     * 
+     * @param allergies
+     * @throws INvalidInputException
+     */
+
     public void setAllergies(Set<Allergy> allergies) throws InvalidInputException {
         if (allergies == null || allergies.stream().anyMatch(a -> a == null)) throw new InvalidInputException("Insieme non valido!");
-        this.allergies = new TreeSet<> allergies;
+        this.allergies = new TreeSet<>(allergies);
     }
 
 
