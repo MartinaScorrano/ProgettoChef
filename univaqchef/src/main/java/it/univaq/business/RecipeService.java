@@ -99,29 +99,58 @@ public List<IngredientRecipe> changeNuberOfPortions(BaseRecipe recipe,int number
     return newList;
 }
 
-
+/**
+ * Metodo per il filtraggio delle ricette per categoria.
+ * 
+ * @param category per la ricerca della categoria della ricetta.
+ */
 public List<BaseRecipe> filtraggioPerC2(PlateCategory category) {
     FilterCriterion<BaseRecipe> criterio = r -> r.getCategory() == category;
     return recipeRepo.filterRecipe(criterio);
 }
+
+/**
+ * Metodo per il filtraggio per difficoltà della ricetta.
+ * 
+ * @param difficoltà (enum) per il filtraggio per difficoltà. 
+ */
 
 public List<BaseRecipe> filtraggioPerDifficulty(Difficulty difficoltà) {
     FilterCriterion<BaseRecipe> criterio = r -> r.getDifficulty() == difficulty;
     return recipeRepo.filterRecipe(criterio);
 }
 
+/**
+ * Metodo per il filtraggio per singolo ingrediente.
+ * 
+ * @param ingredient per la ricerca della ricetta contenente quell'ingrediente dall'archivio.
+ */
+
 public List<BaseRecipe> filtraggioPerIngrediente(IngredientRecipe ingredient) {
     FilterCriterion<BaseRecipe> criterio = r.getListIngredients().contains(ingredient);
     return recipeRepo.filterRecipe(criterio);
 }
+
+/**
+ * Metodo per il filtraggio delle ricette che non contengono uno specifico allergene.
+ * 
+ * @param allergen per la ricerca di tutte le ricette che non lo contengono, dall'archivio.
+ */
 
 public List<BaseRecipe> assenzaDiAllergene(Allergy allergen) {
     FilterCriterion<BaseRecipe> criterio = r -> !r.getAllergens().contains(allergen);
     return recipeRepo.filterRecipe(criterio);
 }
 
+/**
+ * Metodo per il filtraggio per intervallo di calorie delle ricette.
+ * 
+ * @param minCalories,maxCalories l'intervallo di ricerca della ricetta dall'archivio.
+ */
+
 public List<BaseRecipe> filtraggioPerCalorie(double minCalories, double maxCalories) throws InvalidInputException {
-    if (minCalories < 0 || maxCalories < 0 || minCalories > maxCalories || !Double.isFinite(minCalories) || !Double.isFinite(maxCalories)) throw new InvalidInputException("input non valido!");
+    if (minCalories < 0 || minCalories > maxCalories || !Double.isFinite(minCalories) || !Double.isFinite(maxCalories)) throw new InvalidInputException("input non valido!");
+    // se il minimo è non negativo e il massimo è negativo, necessariamente il minimo è maggiore del massimo.
     FilterCriterion<BaseRecipe> criterio = r -> r.getCalories() >= minCalories && r.getCalories() <= maxCalories;
     return recipeRepo.filterRecipe(criterio);
 }
