@@ -154,5 +154,11 @@ public List<BaseRecipe> filtraggioPerCalorie(double minCalories, double maxCalor
     FilterCriterion<BaseRecipe> criterio = r -> r.getCalories() >= minCalories && r.getCalories() <= maxCalories;
     return recipeRepo.filterRecipe(criterio);
 }
+
+public List<BaseRecipe> massimoTempoDiPrep(int maxTemp) throws InvalidInputException {
+    if (maxTemp < 0) throw new InvalidInputException("il tempo di preparazione non può essere negativo");
+    FilterCriterion<BaseRecipe> criterio = r -> r.getTimePreparation() <= maxTemp;
+    return recipeRepo.filterRecipe(criterio);
+}
     
 }
