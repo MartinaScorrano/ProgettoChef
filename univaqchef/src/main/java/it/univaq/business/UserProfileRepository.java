@@ -97,7 +97,7 @@ public class UserProfileRepository extends DataModelSalvabile<UserProfile> {
                         IngredientCategory.valueOf(node.path("category").asText()));
 
                 for (JsonNode allergy : node.path("allergies")) {
-                    ingrediente.allergies.add(Allergy.valueOf(allergy.asText()));
+                    ingrediente.addAllergy(Allergy.valueOf(allergy.asText()));
                 }
                 favorites.add(ingrediente);
             } catch (InvalidInputException e) {

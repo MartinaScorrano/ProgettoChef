@@ -46,7 +46,7 @@ public class Populate {
         Ingredient i2 = new Ingredient("Pasta di semola", Measurement.GRAMS, 350.8,
         IngredientCategory.GRAINS_AND_CEREAL);
         i2.addAllergy(Allergy.GLUTEN);
-        i2..Allergy(Allergy.EGGS);
+        i2.addAllergy(Allergy.EGGS);
         Ingredient i3 = new Ingredient("Riso arborio", Measurement.GRAMS, 330.0,
         IngredientCategory.GRAINS_AND_CEREAL);
         Ingredient i4 = new Ingredient("Petto di pollo", Measurement.GRAMS, 165.4,
