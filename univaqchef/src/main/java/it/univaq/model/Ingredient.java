@@ -10,11 +10,11 @@ import it.univaq.exceptions.InvalidInputException;
  * necessari nelle liste della spesa e nelle ricette
  */
 public class Ingredient {
-    public String name;
-    public Measurement measure;
-    public double calories;
-    public IngredientCategory category;
-    public Set<Allergy> allergies;
+    private String name;
+    private final Measurement measure;
+    private double calories;
+    private IngredientCategory category;
+    private Set<Allergy> allergies;
 
     /**
      * Metodo costruttore della classe Ingredient
@@ -120,18 +120,15 @@ public class Ingredient {
      * 
      * @param name
      */
-    public void setNameIngredient(String name) {
+    public void setNameIngredient(String name) throws InvalidInputException {
+        if (name == null || name.isEmpty() || name.isBlank()) throw new InvalidInputException("inserimento del nome non valido!");
         this.name = name;
     }
 
-    /**
-     * Metodo setter per la misura
-     * 
-     * @param measure
-     */
-    public void setMeasure(Measurement measure) {
-        this.measure = measure;
-    }
+
+
+    // !! ho tolto setMeasure() perché abbiamo deciso di mantenere measure come final, immutabile !!
+
 
     /**
      * Metodo setter usato anche nel costruttore per impedire l'inserimento di
