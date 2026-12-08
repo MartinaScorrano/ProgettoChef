@@ -99,5 +99,25 @@ public List<IngredientRecipe> changeNuberOfPortions(BaseRecipe recipe,int number
     return newList;
 }
 
+public List<BaseRecipe> filtraggioPerC2(PlateCategory category) {
+    FilterCriterion<BaseRecipe> criterio = r -> r.getCategory() == category;
+    return recipeRepo.filterRecipe(criterio);
+}
+
+public List<BaseRecipe> filtraggioPerDifficulty(Difficulty difficoltà) {
+    FilterCriterion<BaseRecipe> criterio = r -> r.getDifficulty() == difficulty;
+    return recipeRepo.filterRecipe(criterio);
+}
+
+public List<BaseRecipe> filtraggioPerIngrediente(IngredientRecipe ingredient) {
+    FilterCriterion<BaseRecipe> criterio = r.getListIngredients().contains(ingredient);
+    return recipeRepo.filterRecipe(criterio);
+}
+
+public List<BaseRecipe> assenzaDiAllergene(Allergy allergen) {
+    FilterCriterion<BaseRecipe> criterio = r -> !r.getAllergens().contains(allergen);
+    return recipeRepo.filterRecipe(criterio);
+}
+
     
 }
