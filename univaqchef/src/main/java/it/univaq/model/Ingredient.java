@@ -28,10 +28,11 @@ public class Ingredient {
      */
     public Ingredient(String name, Measurement measure, double calories, IngredientCategory category)
             throws InvalidInputException {
-        this.name = name;
+        if (measure == null) throw new InvalidInputException("Unità di misura non valida!");
         this.measure = measure;
+        setNameIngredient(name);
         setCalories(calories);
-        this.category = category;
+        setCategory(category);
         this.allergies = new TreeSet<>();
     }
 
@@ -125,8 +126,6 @@ public class Ingredient {
         this.name = name;
     }
 
-
-
     // !! ho tolto setMeasure() perché abbiamo deciso di mantenere measure come final, immutabile !!
 
 
@@ -138,9 +137,24 @@ public class Ingredient {
      * @throws InvalidInputException
      */
     public void setCalories(double calories) throws InvalidInputException {
-        if (calories < 0) {
-            throw new InvalidInputException("Non puoi inserire un numero negativo di calorie");
+        if (calories < 0 || !Double.isFinite(calories)) {
+            throw new InvalidInputException("Non è un numero valido di calorie!");
         }
         this.calories = calories;
     }
+
+    public void setCategory(IngredientCategory category) throws InvalidInputException {
+        if (category == null) throw new InvalidInputException("Categoria non valida!");
+        this.category = category;
+    }
+
+    public void setAllergies(Set<Allergy> allergies) throws InvalidInputException {
+        if (allergies == null || allergies.stream().anyMatch(a -> a == null)) throw new InvalidInputException("Insieme non valido!");
+        this.allergies = new TreeSet<> allergies;
+    }
+
+
+
+
+
 }
