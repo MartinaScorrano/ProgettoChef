@@ -72,6 +72,19 @@ public class WeeklyPlanService {
 
         return piano.getRecipes(day, meal).size();
     }
+
+    /**
+     * Metodo del calcolo complessivo delle calorie per pasto
+     */
+
+    double getCaloriesPerMeal(WeeklyPlan piano, Meal meal, DayOfWeek day) {
+        List<BaseRecipe> risultato = piano.getRecipes(day, meal);
+        double totale = risultato.stream();
+        .mapToDouble(r -> r.getCalories());
+        .sum();
+
+        return totale;
+    }
     /**
      * Metodo per verificare se in un piano settimanale sono state aggiunte erroneamente ricette che contengono
      * allergeni che l'utente aveva specificato nel suo piano. Lancia un avvertimento ma permette comunque un inserimento.
