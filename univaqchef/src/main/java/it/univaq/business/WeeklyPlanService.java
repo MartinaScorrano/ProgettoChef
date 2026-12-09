@@ -2,6 +2,7 @@ package it.univaq.business;
 import java.time.DayOfWeek;
 import java.util.List;
 import java.util.Map;
+import java.util.Array;
 
 import it.univaq.model.Allergy;
 import it.univaq.model.BaseRecipe;
@@ -79,11 +80,24 @@ public class WeeklyPlanService {
 
     double getCaloriesPerMeal(WeeklyPlan piano, Meal meal, DayOfWeek day) {
         List<BaseRecipe> risultato = piano.getRecipes(day, meal);
-        double totale = risultato.stream();
-        .mapToDouble(r -> r.getCalories());
+        double totale = risultato.stream()
+        .mapToDouble(r -> r.getCalories())
         .sum();
 
         return totale;
+    }
+
+    /**
+     * Metodo del calcolo complessivo di ogni pasto per il giorno specificato
+     */
+
+    double getCaloriesPerDay(WeeklyPlan piano, DayOfWeek day) {
+        double totale = Arrays.stream(Meal.values())
+        .mapToDouble(m -> getCaloriesPerMeal(piano, m, day))
+        .sum();
+
+        return totale;
+
     }
     /**
      * Metodo per verificare se in un piano settimanale sono state aggiunte erroneamente ricette che contengono
