@@ -101,6 +101,22 @@ public class WeeklyPlanService {
 
         return totale;
     }
+
+    /**
+     * Metodo per la duplicazione di un piano settimanale
+     */
+
+    public WeeklyPlan duplicateWeeklyPlan(WeeklyPlan piano, LocalDate newStartDate) {
+        WeeklyPlan pianoDuplicato = new WeeklyPlan(newStartDate);
+        for (DayOfWeek day : DayOfWeek.values()) {
+            for (Meal meal : Meal.values()) {
+                for (BaseRecipe recipe: piano.getRecipes(day, meal)) {
+                    pianoDuplicato.addRecipe();
+                }
+            }
+        }
+        return pianoDuplicato;
+    }
     /**
      * Metodo per verificare se in un piano settimanale sono state aggiunte erroneamente ricette che contengono
      * allergeni che l'utente aveva specificato nel suo piano. Lancia un avvertimento ma permette comunque un inserimento.
