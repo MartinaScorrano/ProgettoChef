@@ -75,12 +75,8 @@ public class ViewDispatcher {
 	}
 
 	public void logout() {
-		try {
 			layout = null;
 		renderStartView("welcome", null);
-		} catch (ViewException e) {
-			renderError(e);
-		}
 	}
 
 	public <T> void renderView(String viewName, T data) {
