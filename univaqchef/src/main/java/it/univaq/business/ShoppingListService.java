@@ -55,15 +55,20 @@ public class ShoppingListService {
             throw new IllegalArgumentException(
                     "Piano o giorno non valido");
         }
+
+        if (days == null || days.isEmpty() || days.size() > 6) throw new IllegalArgumentException("lista di giorni non valida");
+
         /**
-         * Qui viene chiamato il metodo recipesOfTheDay una sola volta per
-         * calcolare le ricette del giorno specificato
+         * Qui viene chiamato il metodo recipesOfTheDay una volta per giorno selezionato,
+         * per calcolare le ricette del giorno specificato
          */
-        List<BaseRecipe> newShoppingList = new ArrayList<>();
+        List<BaseRecipe> ricetteTotali = new ArrayList<>();
         for (DayOfWeek day : days) {
         List<BaseRecipe> ricette = recipesOfTheDay(plan, day);
-        newShoppingList.addAll(ricette);
+        ricetteTotali.addAll(ricette);
         }
+
+        return generateShoppingList(plan, ricetteTotali);
 
     }
 
