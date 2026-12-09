@@ -34,6 +34,7 @@ public class Populate {
          * @param ingredientRepo la repository per gli ingredienti
          */
          public static void popola(RecipeRepository recipeRepo, IngredientRepository ingredientRepo)  throws InvalidInputException {
+         }
         // /**
         // * Qui non so se è meglio inserire tutto il metodo popola in un try-catch
         // oppure
@@ -59,9 +60,9 @@ public class Populate {
         IngredientCategory.MEAT);
         Ingredient i8 = new Ingredient("Petto di pollo", Measurement.GRAMS, 110.20,
         IngredientCategory.MEAT);
-        Ingredient i9 = new Ingredient("Filetto di manzo", Measurement.GRAMS,
+        Ingredient i9 = new Ingredient("Filetto di manzo", Measurement.KILOGRAMS,
         220.6, IngredientCategory.MEAT);
-        Ingredient i10 = new Ingredient("Carne macinata", Measurement.GRAMS,
+        Ingredient i10 = new Ingredient("Carne macinata", Measurement.KILOGRAMS,
         175.6, IngredientCategory.MEAT);
         Ingredient i11 = new Ingredient("Prosciutto cotto", Measurement.GRAMS, 123.6,
         IngredientCategory.MEAT);
@@ -91,10 +92,10 @@ public class Populate {
         i19.addAllergy(Allergy.DAIRY);
         Ingredient i20 = new Ingredient("Yogurt greco", Measurement.GRAMS, 97.8,
         IngredientCategory.DAIRY);
-        i20.addAllergy(Allergy.DAIRY);
-        Ingredient i21 = new Ingredient("Latte", Measurement.MILLILITERS, 61.2,
+        i20.allergies.add(Allergy.DAIRY);
+        Ingredient i21 = new Ingredient("Latte", Measurement.LITERS, 61.2,
         IngredientCategory.DRINK);
-        i21.addAllergy(Allergy.DAIRY);
+        i21.allergies.add(Allergy.DAIRY);
         Ingredient i22 = new Ingredient("Passata di pomodoro", Measurement.MILLILITERS,
         100.8, IngredientCategory.VEGETABLE);
         i22.addAllergy(Allergy.NICKEL);
@@ -112,8 +113,8 @@ public class Populate {
         IngredientCategory.VEGETABLE);
         Ingredient i29 = new Ingredient("Piadina", Measurement.GRAMS, 265.7,
         IngredientCategory.GRAINS_AND_CEREAL);
-        i29.addAllergy(Allergy.GLUTEN);
-        i29.addAllergy(Allergy.DAIRY);
+        i29.allergies.add(Allergy.GLUTEN);
+        i29.allergies.add(Allergy.DAIRY);
         Ingredient i30 = new Ingredient("Pane", Measurement.GRAMS, 330.0,
         IngredientCategory.GRAINS_AND_CEREAL);
         i30.addAllergy(Allergy.GLUTEN);
@@ -150,7 +151,7 @@ public class Populate {
         Ingredient i41 = new Ingredient("Miele millefiori", Measurement.TABLESPOON,
         45.9,
         IngredientCategory.SEASONINGS);
-        Ingredient i42 = new Ingredient("Brodo", Measurement.MILLILITERS, 154.9,
+        Ingredient i42 = new Ingredient("Brodo", Measurement.LITERS, 154.9,
         IngredientCategory.DRINK);
         Ingredient i43 = new Ingredient("Castagne", Measurement.GRAMS, 234.5,
         IngredientCategory.VEGETABLE);
@@ -210,7 +211,7 @@ public class Populate {
         Ingredient i66 = new Ingredient("Olio extravergine d'oliva",
         Measurement.TABLESPOON, 884.6,
         IngredientCategory.OILS_AND_FATS);
-        Ingredient i67 = new Ingredient("Acqua", Measurement.MILLILITERS, 0.0,
+        Ingredient i67 = new Ingredient("Acqua", Measurement.LITERS, 0.0,
         IngredientCategory.DRINK);
         Ingredient i68 = new Ingredient("Vino bianco", Measurement.MILLILITERS, 82.4,
         IngredientCategory.DRINK);
@@ -320,55 +321,69 @@ public class Populate {
         PreparationStep c23 = new PreparationStep(4,
         "Impiatta con abbondante formaggio e un filo d'olio a crudo,aggiungendo il pane tostato.", 1);
         List<PreparationStep> lista7 = new ArrayList<>(List.of(c20, c21, c22, c23));
-        r7.addListSteps(lista7);
-        BaseRecipe r8 = new QuickRecipe("Toast al formaggio", "Snack caldo e filante pronto in un attimo.", 2, 3, 1, 3,
-        Difficulty.EASY, PlateCategory.SNACK, 5);
-        PreparationStep c24 = new PreparationStep(1,
-        "Farcisci il pane in cassetta con prosciutto cotto e formaggio a fette.", 2);
-        PreparationStep c25 = new PreparationStep(2, "Metti il toast sulla piastra calda fino a doratura.", 3);
-        List<PreparationStep> lista8 = new ArrayList<>(List.of(c24, c25));
-        r8.addListSteps(lista8);
-        BaseRecipe r9 = new QuickRecipe("Instalata caprese",
-        "Piatto estivo perfetto per quando hai zero voglia di accendere i fornelli",
-        5, 0, 2, 3,
-        Difficulty.EASY, PlateCategory.SIDE_DISH, 3);
-        PreparationStep c26 = new PreparationStep(1, "Taglia a fette regolari i pomodori e la mozzarella.", 4);
-        PreparationStep c27 = new PreparationStep(2,
-        "Alterna le fette su un piatto, guarnisci con foglie di basilico, sale e un filo d'olio d'oliva.", 1);
-        List<PreparationStep> lista9 = new ArrayList<>(List.of(c26, c27));
-        r9.addListSteps(lista9);
-        BaseRecipe r10 = new Recipe("Petto di pollo con insalata", "Leggero, proteico e facilissimo da preparare.", 15,
-        10, 1, 3, Difficulty.MEDIUM, PlateCategory.SECOND_COURSE);
-        PreparationStep c28 = new PreparationStep(1,
-        "Cuoci il petto di pollo su una griglia ben calda con un pizzico di sale e rosmarino.", 10);
-        PreparationStep c29 = new PreparationStep(2,
-        "Servi accompagnato da un contorno di insalata mista condita con olio,limone e un goccio di aceto.", 2);
-        List<PreparationStep> lista10 = new ArrayList<>(List.of(c28, c29));
-        r10.addListSteps(lista10);
-        BaseRecipe r11 = new Recipe("Pancake soffici", "Deliziosi pancake dorati perfetti per la colazione.", 10, 5, 2,
-        5, Difficulty.EASY, PlateCategory.DESSERT);
-        PreparationStep c30 = new PreparationStep(1,
-        "In una ciotola unisci farina, uova, latte e un pizzico di lievito, mescolando fino ad ottenere una pastella liscia.",
-        7);
-        PreparationStep c31 = new PreparationStep(2,
-        "Cuoci un mestolo di pastella alla volta su una padella antiaderente calda fino a doratura su entrambi i lati.",
-        4);
-        PreparationStep c32 = new PreparationStep(3,
-        "Impiatta decorandoli con frutta a piacere,sciroppo d'acero o marmellate a tuo piacimento.", 1);
-        List<PreparationStep> lista11 = new ArrayList<>(List.of(c30, c31, c32));
-        r11.addListSteps(lista11);
-        BaseRecipe r12 = new TraditionalRecipe("Bruschetta rustica",
-        "Pane cafone abbrustolito con pomodorini freschi, aglio e basilico.", 8, 3,
-        2, 3, Difficulty.EASY,
-        PlateCategory.APPETIZER, Region.TOSCANA,
-        "Antico piatto povero della tradizione contadina per recuperare il pane raffermo.", "Chianti giovane");
-        PreparationStep c33 = new PreparationStep(1,
-        "Taglia il pane a fette e abbrustoliscilo sulla griglia o in forno.", 3);
-        PreparationStep c34 = new PreparationStep(2, "Taglia i pomodorini e condiscili con sale,olio e basilico.", 2);
-        PreparationStep c35 = new PreparationStep(3,
-        "Strofina dell'aglio sulle bruschette e guarniscile con i pomodori precedentemente conditi.", 3);
-        List<PreparationStep> lista12 = new ArrayList<>(List.of(c33, c34, c35));
-        r12.addListSteps(lista12);
+         r7.addListSteps(lista7);
+         BaseRecipe r8 = new QuickRecipe("Toast al formaggio", "Snack caldo e filante
+         pronto in un attimo.", 2, 3, 1, 3,
+         Difficulty.EASY, PlateCategory.SNACK, 5);
+         PreparationStep c24 = new PreparationStep(1,
+         "Farcisci il pane in cassetta con prosciutto cotto e formaggio a fette.", 2);
+         PreparationStep c25 = new PreparationStep(2, "Metti il toast sulla piastra
+         calda fino a doratura.", 3);
+         List<PreparationStep> lista8 = new ArrayList<>(List.of(c24, c25));
+         r8.addListSteps(lista8);
+         BaseRecipe r9 = new QuickRecipe("Instalata caprese",
+         "Piatto estivo perfetto per quando hai zero voglia di accendere i fornelli",
+         5, 0, 2, 3,
+         Difficulty.EASY, PlateCategory.SIDE_DISH, 3);
+         PreparationStep c26 = new PreparationStep(1, "Taglia a fette regolari i
+         pomodori e la mozzarella.", 4);
+         PreparationStep c27 = new PreparationStep(2,
+         "Alterna le fette su un piatto, guarnisci con foglie di basilico, sale e un
+         filo d'olio d'oliva.", 1);
+         List<PreparationStep> lista9 = new ArrayList<>(List.of(c26, c27));
+         r9.addListSteps(lista9);
+         BaseRecipe r10 = new Recipe("Petto di pollo con insalata", "Leggero, proteico
+         e facilissimo da preparare.", 15,
+         10, 1, 3, Difficulty.MEDIUM, PlateCategory.SECOND_COURSE);
+         PreparationStep c28 = new PreparationStep(1,
+         "Cuoci il petto di pollo su una griglia ben calda con un pizzico di sale e
+         rosmarino.", 10);
+         PreparationStep c29 = new PreparationStep(2,
+         "Servi accompagnato da un contorno di insalata mista condita con olio,limone
+         e un goccio di aceto.", 2);
+         List<PreparationStep> lista10 = new ArrayList<>(List.of(c28, c29));
+         r10.addListSteps(lista10);
+         BaseRecipe r11 = new Recipe("Pancake soffici", "Deliziosi pancake dorati
+         perfetti per la colazione.", 10, 5, 2,
+         5, Difficulty.EASY, PlateCategory.DESSERT);
+         PreparationStep c30 = new PreparationStep(1,
+         "In una ciotola unisci farina, uova, latte e un pizzico di lievito,
+         mescolando fino ad ottenere una pastella liscia.",
+         7);
+         PreparationStep c31 = new PreparationStep(2,
+         "Cuoci un mestolo di pastella alla volta su una padella antiaderente calda
+         fino a doratura su entrambi i lati.",
+         4);
+         PreparationStep c32 = new PreparationStep(3,
+         "Impiatta decorandoli con frutta a piacere,sciroppo d'acero o marmellate a
+         tuo piacimento.", 1);
+         List<PreparationStep> lista11 = new ArrayList<>(List.of(c30, c31, c32));
+         r11.addListSteps(lista11);
+         BaseRecipe r12 = new TraditionalRecipe("Bruschetta rustica",
+         "Pane cafone abbrustolito con pomodorini freschi, aglio e basilico.", 8, 3,
+         2, 3, Difficulty.EASY,
+         PlateCategory.APPETIZER, Region.TOSCANA,
+         "Antico piatto povero della tradizione contadina per recuperare il pane
+         raffermo.", "Chianti giovane");
+         PreparationStep c33 = new PreparationStep(1,
+         "Taglia il pane a fette e abbrustoliscilo sulla griglia o in forno.", 3);
+         PreparationStep c34 = new PreparationStep(2, "Taglia i pomodorini e
+         condiscili con sale,olio e basilico.", 2);
+         PreparationStep c35 = new PreparationStep(3,
+         "Strofina dell'aglio sulle bruschette e guarniscile con i pomodori
+         precedentemente conditi.", 3);
+         List<PreparationStep> lista12 = new ArrayList<>(List.of(c33, c34, c35));
+         r12.addListSteps(lista12);
         BaseRecipe r13 = new QuickRecipe("Smoothie banana e cacao",
         "Uno snack cremoso, energetico e pronto in un lampo", 5, 0, 1, 2,
         Difficulty.EASY, PlateCategory.DRINK,
@@ -506,8 +521,11 @@ public class Populate {
         "Far bollire la pasta e unire il tutto con il sugo precedentemente preparato.", 10);
         List<PreparationStep> lista23 = new ArrayList(List.of(c61, c62, c63, c64));
         r23.addListSteps(lista23);
-        BaseRecipe r24 = new TraditionalRecipe("Torta di Mele della nonna", "Sofficissima torta casalinga ricca di fette di mele fresche e un tocco di cannella.", 20, 40, 8, 5,
-        Difficulty.MEDIUM, PlateCategory.DESSERT, Region.LOMBARDIA, "Il dolce casalingo per eccellenza, tramandato di generazione in generazione in ogni famiglia italiana.",
+        BaseRecipe r24 = new TraditionalRecipe("Torta di Mele della nonna",
+        "Sofficissima torta casalinga ricca di fette di mele fresche e un tocco di
+        cannella.", 20, 40, 8, 5,
+        Difficulty.MEDIUM, PlateCategory.DESSERT, Region.LOMBARDIA,
+        "Il dolce casalingo per eccellenza, tramandato di generazione in generazione in ogni famiglia italiana.",
         "Moscato d'Asti");
         PreparationStep c65 = new PreparationStep(1,
         "Montare le uova con lo zucchero fino a renderle spumose, poi unire burro fuso, farina, latte e lievito.",
@@ -528,12 +546,14 @@ public class Populate {
         "Piatto simbolo della cucina campana e mediterranea, famoso in tutto il mondo per la sua ricchezza di sapori.",
         "Aglianico del Vulture o Chianti Classico");
         PreparationStep c69 = new PreparationStep(1,
-        "Tagliare le melanzane a fette, spurgarle con il sale se necessario, e friggerle o grigliarle fino a doratura.",
+        "Tagliare le melanzane a fette, spurgarle con il sale se necessario, e
+         friggerle o grigliarle fino a doratura.",
         25);
         PreparationStep c70 = new PreparationStep(2,
         "Preparare un ricco sughetto di pomodoro fresco con aglio e basilico.", 20);
         PreparationStep c71 = new PreparationStep(3,
-        "Assemblare la parmigiana in una teglia alternando strati di melanzane, salsa, mozzarella filante e abbondante Parmigiano, poi infornare.",
+        "Assemblare la parmigiana in una teglia alternando strati di melanzane,
+        salsa, mozzarella filante e abbondante Parmigiano, poi infornare.",
         40);
         List<PreparationStep> lista25 = new ArrayList(List.of(c69, c70, c71));
         r25.addListSteps(lista25);
@@ -542,8 +562,8 @@ public class Populate {
         r16, r17, r18, r19, r20, r21,
         r22, r23, r24, r25));
 
-        // Inserisce le ricette nella repository in memoria
-        for (BaseRecipe ricetta : ricettario) {
+         Inserisce le ricette nella repository in memoria
+         for (BaseRecipe ricetta : ricettario) {
         recipeRepo.addRecipe(ricetta);
         }
 

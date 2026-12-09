@@ -27,10 +27,33 @@ public class ViewDispatcher {
 	public static ViewDispatcher getInstance() {
 		return instance;
 	}
-	public void start(Stage stage){
+	public void start(Stage stage) throws ViewException{
 		this.stage=stage;
-		stage.setTitle("UnivaqChef");
-		renderStartView("welcome",null);
+		Parent welcomeView=loadView("welcome").getView();
+		Scene scene=new Scene(welcomeView);
+		stage.setScene(scene);
+		stage.show();
+
+	}
+	public void showAccessView(Stage stage){
+		try {
+			Parent accessView=loadView("logIn").getView();
+			stage.getScene().setRoot(accessView);
+			
+		} catch (ViewException e) {
+			renderError(e);
+		}
+
+	}
+	public void showRegistrationView(Stage stage){
+		try {
+			Parent registrationView=loadView("registration").getView();
+			stage.getScene().setRoot(registrationView);
+			
+		} catch (ViewException e) {
+			renderError(e);
+		}
+
 	}
 
 
@@ -41,6 +64,9 @@ public class ViewDispatcher {
 			layoutView.getController().initializeData(utente);
 		layout = (BorderPane) layoutView.getView();
 		renderView("welcomeLPO", utente);
+		if (getClass().getResource(RESOURCE_BASE + "styles.css") != null) {
+				scene.getStylesheets().add(getClass().getResource(RESOURCE_BASE + "styles.css").toExternalForm());
+			}
 
 		stage.setScene(new Scene(layout));
 		} catch (ViewException e) {
