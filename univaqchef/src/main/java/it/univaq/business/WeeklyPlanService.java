@@ -2,7 +2,8 @@ package it.univaq.business;
 import java.time.DayOfWeek;
 import java.util.List;
 import java.util.Map;
-import java.util.Array;
+import java.util.Arrays;
+import java.time.LocalDate;
 
 import it.univaq.model.Allergy;
 import it.univaq.model.BaseRecipe;
@@ -111,7 +112,7 @@ public class WeeklyPlanService {
         for (DayOfWeek day : DayOfWeek.values()) {
             for (Meal meal : Meal.values()) {
                 for (BaseRecipe recipe: piano.getRecipes(day, meal)) {
-                    pianoDuplicato.addRecipe();
+                    pianoDuplicato.addRecipe(day, meal, recipe);
                 }
             }
         }
