@@ -318,9 +318,9 @@ public abstract class BaseRecipe {
  * @return true se l'ingrediente viene rimosso correttamente,false altrimenti
  */
 
-public boolean removeIngredient(Ingredient ingredient){
+public boolean removeIngredient(Ingredient ingredient) {
     if(ingredient==null) return false;
-     return list.removeIf(item->item.getIngredient().equals(ingredient));
+     return list.removeIf(item -> item.getIngredient().equals(ingredient));
     
 }
     public boolean containsIngredient(Ingredient ingredient) {

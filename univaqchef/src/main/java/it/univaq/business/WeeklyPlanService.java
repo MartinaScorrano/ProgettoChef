@@ -2,6 +2,8 @@ package it.univaq.business;
 import java.time.DayOfWeek;
 import java.util.List;
 import java.util.Map;
+import java.util.Arrays;
+import java.time.LocalDate;
 
 import it.univaq.model.Allergy;
 import it.univaq.model.BaseRecipe;
@@ -71,6 +73,50 @@ public class WeeklyPlanService {
         }
 
         return piano.getRecipes(day, meal).size();
+    }
+
+    /**
+     * Metodo del calcolo complessivo delle calorie per pasto
+     */
+
+    public double getCaloriesPerMeal(WeeklyPlan piano, Meal meal, DayOfWeek day) throws IllegalArgumentException {
+
+        if (piano == null || meal == null || day == null) throw new IllegalArgumentException("Parametri non validi");
+        List<BaseRecipe> risultato = piano.getRecipes(day, meal);
+        double totale = risultato.stream()
+        .mapToDouble(r -> r.getCalories())
+        .sum();
+
+        return totale;
+    }
+
+    /**
+     * Metodo del calcolo complessivo di ogni pasto per il giorno specificato
+     */
+
+    public double getCaloriesPerDay(WeeklyPlan piano, DayOfWeek day) throws IllegalArgumentException {
+         if (piano == null || day == null) throw new IllegalArgumentException("Parametri non validi");
+        double totale = Arrays.stream(Meal.values())
+        .mapToDouble(m -> getCaloriesPerMeal(piano, m, day))
+        .sum();
+
+        return totale;
+    }
+
+    /**
+     * Metodo per la duplicazione di un piano settimanale
+     */
+
+    public WeeklyPlan duplicateWeeklyPlan(WeeklyPlan piano, LocalDate newStartDate) {
+        WeeklyPlan pianoDuplicato = new WeeklyPlan(newStartDate);
+        for (DayOfWeek day : DayOfWeek.values()) {
+            for (Meal meal : Meal.values()) {
+                for (BaseRecipe recipe: piano.getRecipes(day, meal)) {
+                    pianoDuplicato.addRecipe(day, meal, recipe);
+                }
+            }
+        }
+        return pianoDuplicato;
     }
     /**
      * Metodo per verificare se in un piano settimanale sono state aggiunte erroneamente ricette che contengono

@@ -4,6 +4,7 @@ import java.time.DayOfWeek;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Set;
 import java.util.Map;
 
 import it.univaq.model.BaseRecipe;
@@ -46,20 +47,29 @@ public class ShoppingListService {
      * specificati dall'utente(max 6 giorni)
      * 
      * @param plan il piano settimanale da cui generare la lista
-     * @param day   la lista dei giorni da cui viene generata la lista
+     * @param days  la lista dei giorni da cui viene generata la lista
      * @return la lista della spesa giornaliera;
      */
-    public ShoppingList generateShoppingListPerDays(WeeklyPlan plan, DayOfWeek day) {
-        if (plan == null || day == null) {
+    public ShoppingList generateShoppingListPerDays(WeeklyPlan plan, Set<DayOfWeek> days) {
+        if (plan == null || days == null) {
             throw new IllegalArgumentException(
                     "Piano o giorno non valido");
         }
+
+        if (days == null || days.isEmpty() || days.size() > 6) throw new IllegalArgumentException("lista di giorni non valida");
+
         /**
-         * Qui viene chiamato il metodo recipesOfTheDay una sola volta per
-         * calcolare le ricette del giorno specificato
+         * Qui viene chiamato il metodo recipesOfTheDay una volta per giorno selezionato,
+         * per calcolare le ricette del giorno specificato
          */
+        List<BaseRecipe> ricetteTotali = new ArrayList<>();
+        for (DayOfWeek day : days) {
         List<BaseRecipe> ricette = recipesOfTheDay(plan, day);
-        return generateShoppingList(plan, ricette);
+        ricetteTotali.addAll(ricette);
+        }
+
+        return generateShoppingList(plan, ricetteTotali);
+
     }
 
 /**
@@ -116,5 +126,20 @@ private ShoppingList generateShoppingList(WeeklyPlan plan, List<BaseRecipe> reci
         // return della lista
         return list;
     }
+
+    /**
+     * Metodo per il raggruppamento degli ingredienti da comprare per categoria
+     */
+
+    public Map<IngredientCategory, List<ItemToBuy>> groupByCategory(ShoppingList lista) {
+        List<ItemToBuy> items = lista.getShoppingList();
+        Map<IngredientCategory, List<ItemToBuy>> gruppo = items.stream()
+        .collect(Collectors.groupingBy(i -> i.getIngredient().getCategory()));
+
+        return gruppo;
+    }
+
+    
+
 }
 

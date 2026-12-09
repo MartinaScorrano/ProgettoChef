@@ -8,8 +8,8 @@ import java.util.List;
  * contenente gli ItemToBuy
  */
 public class ShoppingList {
-    public List<ItemToBuy> shoppingList;
-    public WeeklyPlan choosenPlan;
+    private List<ItemToBuy> shoppingList;
+    private WeeklyPlan choosenPlan;
 
     /**
      * Metodo costruttore della classe ShoppingList

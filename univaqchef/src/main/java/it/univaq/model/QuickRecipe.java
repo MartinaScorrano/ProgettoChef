@@ -16,7 +16,7 @@ import it.univaq.exceptions.InvalidRecipeException;
 public class QuickRecipe extends BaseRecipe {
     public static final int MAX_PREPARATION_TIME = 30;
 
-    public int rangePreparationTime;
+    private int rangePreparationTime;
 
     /**
      * Metodo costruttore della classe QuickRecipe
@@ -42,9 +42,18 @@ public class QuickRecipe extends BaseRecipe {
             int time) throws InvalidInputException {
         super(title, description, timePreparation, timeToBeCooked, numberPortions, valutation, difficulty,
                 category);
-        this.rangePreparationTime = time;
         maxDuration(timePreparation);
         setTime(time);
+    }
+
+    /**
+     * @Override del metodo ereditato da BaseRecipe setTimePreparation
+     */
+
+    @Override
+    public void setTimePreparation(int tempoPreparazione) throws InvalidInputException {
+        if(tempoPreparazione > MAX_PREPARATION_TIME) throw new InvalidInputException("Il tempo di preparazione non può sforare i 30 minuti!");
+        super.setTimePreparation(tempoPreparazione);
     }
 
     /**
@@ -83,6 +92,7 @@ public class QuickRecipe extends BaseRecipe {
             return Optional.empty();
         }
         return candidates.stream()
+                .filter(c -> c != null)
                 .filter(c -> !c.equals(ingredient))
                 .filter(c -> !containsIngredient(c))
                 .filter(c -> c.getCategory() == ingredient.getCategory())

@@ -6,9 +6,13 @@ import java.util.List;
 import it.univaq.exceptions.ElementNotFoundException;
 import it.univaq.exceptions.InvalidInputException;
 import it.univaq.model.BaseRecipe;
+import it.univaq.model.Ingredient;
 import it.univaq.model.IngredientRecipe;
 import it.univaq.model.Measurement;
 import it.univaq.model.UserProfile;
+import it.univaq.model.PlateCategory;
+import it.univaq.model.Difficulty;
+import it.univaq.model.Allergy;
 
 /**
  * Classe RecipeService utilizzata al fine di modellare tutti i servizi
@@ -99,5 +103,72 @@ public List<IngredientRecipe> changeNuberOfPortions(BaseRecipe recipe,int number
     return newList;
 }
 
+/**
+ * Metodo per il filtraggio delle ricette per categoria.
+ * 
+ * @param category per la ricerca della categoria della ricetta.
+ */
+public List<BaseRecipe> filtraggioPerC2(PlateCategory category) {
+    FilterCriterion<BaseRecipe> criterio = r -> r.getCategory() == category;
+    return recipeRepo.filterRecipe(criterio);
+}
+
+/**
+ * Metodo per il filtraggio per difficoltà della ricetta.
+ * 
+ * @param difficoltà (enum) per il filtraggio per difficoltà. 
+ */
+
+public List<BaseRecipe> filtraggioPerDifficulty(Difficulty difficoltà) {
+    FilterCriterion<BaseRecipe> criterio = r -> r.getDifficulty() == difficoltà;
+    return recipeRepo.filterRecipe(criterio);
+}
+
+/**
+ * Metodo per il filtraggio per singolo ingrediente.
+ * 
+ * @param ingredient per la ricerca della ricetta contenente quell'ingrediente dall'archivio.
+ */
+
+public List<BaseRecipe> filtraggioPerIngrediente(Ingredient ingredient) {
+    FilterCriterion<BaseRecipe> criterio = r -> r.getListIngredients().contains(ingredient);
+    return recipeRepo.filterRecipe(criterio);
+}
+
+/**
+ * Metodo per il filtraggio delle ricette che non contengono uno specifico allergene.
+ * 
+ * @param allergen per la ricerca di tutte le ricette che non lo contengono, dall'archivio.
+ */
+
+public List<BaseRecipe> assenzaDiAllergene(Allergy allergen) {
+    FilterCriterion<BaseRecipe> criterio = r -> !r.getAllergens().contains(allergen);
+    return recipeRepo.filterRecipe(criterio);
+}
+
+/**
+ * Metodo per il filtraggio per intervallo di calorie delle ricette.
+ * 
+ * @param minCalories,maxCalories l'intervallo di ricerca della ricetta dall'archivio.
+ */
+
+public List<BaseRecipe> filtraggioPerCalorie(double minCalories, double maxCalories) throws InvalidInputException {
+    if (minCalories < 0 || minCalories > maxCalories || !Double.isFinite(minCalories) || !Double.isFinite(maxCalories)) throw new InvalidInputException("input non valido!");
+    // se il minimo è non negativo e il massimo è negativo, necessariamente il minimo è maggiore del massimo.
+    FilterCriterion<BaseRecipe> criterio = r -> r.getCalories() >= minCalories && r.getCalories() <= maxCalories;
+    return recipeRepo.filterRecipe(criterio);
+}
+
+/**
+ * Metodo per il filtraggio delle ricette per un tempo massimo di preparazione.
+ * 
+ * @param maxTemp per non eccedere il tempo massimo di preparazione.
+ */
+
+public List<BaseRecipe> massimoTempoDiPrep(int maxTemp) throws InvalidInputException {
+    if (maxTemp <= 0) throw new InvalidInputException("il tempo di preparazione non può essere uguale a 0 negativo");
+    FilterCriterion<BaseRecipe> criterio = r -> r.getTimePreparation() <= maxTemp;
+    return recipeRepo.filterRecipe(criterio);
+}
     
 }

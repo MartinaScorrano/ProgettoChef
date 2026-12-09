@@ -10,11 +10,11 @@ import it.univaq.exceptions.InvalidInputException;
  * necessari nelle liste della spesa e nelle ricette
  */
 public class Ingredient {
-    public String name;
-    public Measurement measure;
-    public double calories;
-    public IngredientCategory category;
-    public Set<Allergy> allergies;
+    private String name;
+    private final Measurement measure;
+    private double calories;
+    private IngredientCategory category;
+    private Set<Allergy> allergies;
 
     /**
      * Metodo costruttore della classe Ingredient
@@ -28,10 +28,11 @@ public class Ingredient {
      */
     public Ingredient(String name, Measurement measure, double calories, IngredientCategory category)
             throws InvalidInputException {
-        this.name = name;
+        if (measure == null) throw new InvalidInputException("Unità di misura non valida!");
         this.measure = measure;
+        setNameIngredient(name);
         setCalories(calories);
-        this.category = category;
+        setCategory(category);
         this.allergies = new TreeSet<>();
     }
 
@@ -112,7 +113,7 @@ public class Ingredient {
      * @return le allergie legate all'ingrediente
      */
     public Set<Allergy> getAllergies() {
-        return allergies;
+        return Set.copyOf(allergies);
     }
 
     /**
@@ -120,18 +121,13 @@ public class Ingredient {
      * 
      * @param name
      */
-    public void setNameIngredient(String name) {
+    public void setNameIngredient(String name) throws InvalidInputException {
+        if (name == null || name.isEmpty() || name.isBlank()) throw new InvalidInputException("inserimento del nome non valido!");
         this.name = name;
     }
 
-    /**
-     * Metodo setter per la misura
-     * 
-     * @param measure
-     */
-    public void setMeasure(Measurement measure) {
-        this.measure = measure;
-    }
+    // !! ho tolto setMeasure() perché abbiamo deciso di mantenere measure come final, immutabile !!
+
 
     /**
      * Metodo setter usato anche nel costruttore per impedire l'inserimento di
@@ -141,9 +137,43 @@ public class Ingredient {
      * @throws InvalidInputException
      */
     public void setCalories(double calories) throws InvalidInputException {
-        if (calories < 0) {
-            throw new InvalidInputException("Non puoi inserire un numero negativo di calorie");
+        if (calories < 0 || !Double.isFinite(calories)) {
+            throw new InvalidInputException("Non è un numero valido di calorie!");
         }
         this.calories = calories;
     }
+
+    /**
+     * Metodo setter usato anche nel costruttore
+     * 
+     * @param category
+     * @throws InvalidInputException
+     */
+
+    public void setCategory(IngredientCategory category) throws InvalidInputException {
+        if (category == null) throw new InvalidInputException("Categoria non valida!");
+        this.category = category;
+    }
+
+    /**
+     * Metodo setter degli allergeni. Restituisce un nuovo insieme per proteggere lo stato interno dell'oggetto
+     * 
+     * @param allergies
+     * @throws INvalidInputException
+     */
+
+    public void setAllergies(Set<Allergy> allergies) throws InvalidInputException {
+        if (allergies == null || allergies.stream().anyMatch(a -> a == null)) throw new InvalidInputException("Insieme non valido!");
+        this.allergies = new TreeSet<>(allergies);
+    }
+
+    // creato un nuovo metodo per Populate visto che ho reso diversi attributi privati e inaccessibli a populate per il compile
+
+    public void addAllergy(Allergy newAllergen) throws InvalidInputException {
+        if(newAllergen == null) {
+            throw new InvalidInputException("Non è un allergene valido!");
+         }
+        allergies.add(newAllergen);
+    }
+
 }
