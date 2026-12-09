@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import it.univaq.model.BaseRecipe;
 import it.univaq.model.Ingredient;
@@ -13,6 +14,7 @@ import it.univaq.model.IngredientRecipe;
 import it.univaq.model.ItemToBuy;
 import it.univaq.model.ShoppingList;
 import it.univaq.model.WeeklyPlan;
+import it.univaq.model.IngredientCategory;
 
 public class ShoppingListService {
 
@@ -139,7 +141,7 @@ private ShoppingList generateShoppingList(WeeklyPlan plan, List<BaseRecipe> reci
         return gruppo;
     }
 
-    
+
 
 }
 

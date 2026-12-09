@@ -51,4 +51,19 @@ public double getQuantityToPurchase(){
     return quantityToPurchase;
 }
 
+/**
+ * Metodo "getter" dello stato purchased/non-purchased dell'elemento da acquistare
+ */
+
+public boolean isPurchased() {
+    return this.purchased;
+}
+
+/**
+ * Metodo setter per impostare lo stato dell'acquisto
+ */
+public void setPurchased(boolean purchased) {
+    this.purchased = purchased;
+}
+
 }

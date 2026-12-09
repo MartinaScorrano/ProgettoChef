@@ -1,4 +1,7 @@
 package it.univaq.model;
+import java.io.FileWriter;
+import java.io.IOException;
+import it.univaq.model.Exportable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -7,7 +10,7 @@ import java.util.List;
  * Classe ShoppingList utilizzata per modellare la lista della spesa
  * contenente gli ItemToBuy
  */
-public class ShoppingList {
+public class ShoppingList implements Exportable {
     private List<ItemToBuy> shoppingList;
     private WeeklyPlan choosenPlan;
 
@@ -69,6 +72,17 @@ public class ShoppingList {
             return false;
         ShoppingList shop = (ShoppingList) obj;
         return this.shoppingList.equals(shop.getShoppingList());
+    }
+
+
+    @Override
+    public void export(String filePath) throws IOException {
+        try (FileWriter writer = new FileWriter(filePath)) {
+            for (ItemToBuy item: shoppingList) {
+                writer.write(item.isPurchased() + " - " + item.getIngredient().getName() + " " + item.getQuantityToPurchase() + " " + item.getIngredient().getMeasure() + "\n");
+            }
+
+        }
     }
 
 }
