@@ -78,7 +78,9 @@ public class WeeklyPlanService {
      * Metodo del calcolo complessivo delle calorie per pasto
      */
 
-    double getCaloriesPerMeal(WeeklyPlan piano, Meal meal, DayOfWeek day) {
+    public double getCaloriesPerMeal(WeeklyPlan piano, Meal meal, DayOfWeek day) throws IllegalArgumentException {
+
+        if (piano == null || meal == null || day == null) throw new IllegalArgumentException("Parametri non validi");
         List<BaseRecipe> risultato = piano.getRecipes(day, meal);
         double totale = risultato.stream()
         .mapToDouble(r -> r.getCalories())
@@ -91,13 +93,13 @@ public class WeeklyPlanService {
      * Metodo del calcolo complessivo di ogni pasto per il giorno specificato
      */
 
-    double getCaloriesPerDay(WeeklyPlan piano, DayOfWeek day) {
+    public double getCaloriesPerDay(WeeklyPlan piano, DayOfWeek day) throws IllegalArgumentException {
+         if (piano == null || day == null) throw new IllegalArgumentException("Parametri non validi");
         double totale = Arrays.stream(Meal.values())
         .mapToDouble(m -> getCaloriesPerMeal(piano, m, day))
         .sum();
 
         return totale;
-
     }
     /**
      * Metodo per verificare se in un piano settimanale sono state aggiunte erroneamente ricette che contengono
