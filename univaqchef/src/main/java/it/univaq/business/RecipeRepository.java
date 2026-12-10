@@ -72,10 +72,12 @@ public class RecipeRepository extends DataModelSalvabile<List<BaseRecipe>> {
      *                                  nell'archivio
      */
     public void deleteRecipe(BaseRecipe recipeToDelete) throws ElementNotFoundException,InvalidInputException{
-        if(!cookBook.remove(recipeToDelete)){
-            throw new ElementNotFoundException()
+        if(recipeToDelete==null){
+            throw new InvalidInputException("La ricetta da eliminare non può essere vuoto","recipe");
         }
-        return false;
+        if(!(cookBook.remove(recipeToDelete))){
+            throw new ElementNotFoundException("La ricetta: "+ recipeToDelete.getTitle()+" non è stata trovata");
+        }
     }
 
     /**

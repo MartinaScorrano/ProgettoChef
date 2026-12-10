@@ -121,7 +121,7 @@ public class UserProfileService {
     * @return il profilo oppure null
     *         se non è ancora stato creato
     */
-    public UserProfile loadProfile() throws IOException,LoadErrorException {
+    public UserProfile loadProfile() throws IOException,LoadErrorException,ElementNotFoundException {
     return userRepo.load();
     }
     

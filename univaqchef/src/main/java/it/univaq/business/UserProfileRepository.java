@@ -43,7 +43,7 @@ public class UserProfileRepository extends DataModelSalvabile<UserProfile> {
         }
     }
 
-    public UserProfile load() throws ElementNotFoundException,LoadErrorException {
+    public UserProfile load() throws ElementNotFoundException,LoadErrorException,IOException {
         File file = new File("profilo_utente.json");
 
         if (!file.exists()) {
@@ -64,8 +64,7 @@ public class UserProfileRepository extends DataModelSalvabile<UserProfile> {
         List<Allergy> allergies = new ArrayList<>();
 
         for (JsonNode node : root.path("allergies")) {
-            allergies.add(
-                    Allergy.valueOf(node.asText()));
+            allergies.add(Allergy.valueOf(node.asText()));
         }
 
         List<TypeDiet> diets = new ArrayList<>();
@@ -77,36 +76,23 @@ public class UserProfileRepository extends DataModelSalvabile<UserProfile> {
         List<Ingredient> favorites = new ArrayList<>();
 
         for (JsonNode node : root.path("sweetTreats")) {
-            /**
-             * Questo blocco try catch è stato inserito per gestire l'eccezione
-             * InvalidInputException
-             * la quale parte dalla classe Ingredient in questo modo:
-             * 
-             * setCalories -> public Ingredient (perchè nel costruttore per istanziare il
-             * campo calorie si usa il metodo setter che effettua il controllo) -> chiamata
-             * in questo metodo
-             */
-            try {
-                Ingredient ingrediente = new Ingredient(node.path("name").asText(),
-                        Measurement.valueOf(node.path("measure").asText()), node.path("calories").asDouble(),
-                        IngredientCategory.valueOf(node.path("category").asText()));
+            Ingredient ingrediente = new Ingredient(node.path("name").asText(),
+            Measurement.valueOf(node.path("measure").asText()), node.path("calories").asDouble(),
+            IngredientCategory.valueOf(node.path("category").asText()));
 
-                for (JsonNode allergy : node.path("allergies")) {
-                    ingrediente.addAllergy(Allergy.valueOf(allergy.asText()));
+            for (JsonNode allergy : node.path("allergies")) {
+             ingrediente.addAllergy(Allergy.valueOf(allergy.asText()));
                 }
                 favorites.add(ingrediente);
-            } catch (InvalidInputException e) {
+            }
+            return new UserProfile(name,surname,allergies,diets,numberOfPeople,favorites);
+            } catch (InvalidInputException|IOException|IllegalArgumentException e) {
+                LoggerService.getInstance().error("Errore durante il caricamento del profilo");
                 throw new IOException("Dati ingrediente non validi nel file JSON: " + e.getMessage(), e);
             }
         }
+    }
 
-        // Ricostruisce il profilo utente
-        return new UserProfile(
-                name,
-                surname,
-                allergies,
-                diets,
-                numberOfPeople,
-                favorites);
-        }}}
+       
+        
 

@@ -42,7 +42,7 @@ public class IngredientService {
      * 
      * @param ingrediente l'ingrediente da eliminare
      */
-    public void delete(Ingredient ingredient) throws ElementNotFoundException {
+    public void delete(Ingredient ingredient) throws ElementNotFoundException,InvalidInputException {
         ingredientRepo.deleteIngredient(ingredient);
 
     }

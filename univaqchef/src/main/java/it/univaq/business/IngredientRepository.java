@@ -71,14 +71,15 @@ public class IngredientRepository extends DataModelSalvabile<List<Ingredient>> {
      * @throws ElementNotFoundException se l'ingrediente da eliminare non è presente
      *                                  nell'archivio
      */
-    public boolean deleteIngredient(Ingredient ingredientToDelete) throws ElementNotFoundException {
-        if (ingredienti.contains(ingredienteDaEliminare)) {
-            ingredienti.remove(ingredienteDaEliminare);
-            return true;
-
+    public void deleteIngredient(Ingredient ingredientToDelete) throws ElementNotFoundException,InvalidInputException {
+        if(ingredientToDelete==null){
+            throw new InvalidInputException("L'elemento da eliminare non può essere vuoto","ingredient");
         }
-        return false;
+        if(!(ingredients.remove(ingredientToDelete))){
+            throw new ElementNotFoundException("L'ingrediente: "+ingredientToDelete.getName()+" non è stato trovato");
+        }
     }
+        
 
     /**
      * Metodo per l'aggiunta di un ingrediente se non già presente nell'archivio
@@ -95,5 +96,7 @@ public class IngredientRepository extends DataModelSalvabile<List<Ingredient>> {
             throw new DuplicatedElementException("L'ingrediente: "+ingredientToAdd.getName()+ "è già presente");
         }
         ingredients.add(ingredientToAdd);
-        
+    }
 }
+        
+
