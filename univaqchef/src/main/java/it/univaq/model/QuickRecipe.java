@@ -70,9 +70,9 @@ public class QuickRecipe extends BaseRecipe {
      * 
      * @param tempo il tempo a disposizione
      */
-    public void setTime(int tempo) {
+    public void setTime(int tempo) throws InvalidInputException {
         if (tempo <= 0) {
-            throw new IllegalArgumentException("Il tempo dev'essere positivo");
+            throw new InvalidInputException("Il tempo a disposizione deve essere positivo");
         }
         this.rangePreparationTime = tempo;
     }
@@ -103,7 +103,7 @@ public class QuickRecipe extends BaseRecipe {
 
     private void maxDuration(int time) throws InvalidRecipeException {
         if (time <= 0 || time > MAX_PREPARATION_TIME) {
-            throw new InvalidRecipeException("Il tempo di preparazione deve essere compreso tra 1 e 30 minuti");
+            throw new InvalidRecipeException("Il tempo di preparazione deve essere compreso tra 1 e "+ MAX_PREPARATION_TIME+" minuti");
         }
     }
 

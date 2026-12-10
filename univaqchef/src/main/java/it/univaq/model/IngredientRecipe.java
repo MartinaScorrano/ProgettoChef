@@ -51,7 +51,7 @@ public class IngredientRecipe {
      */
     public void setQuantity(double quantity) throws InvalidInputException {
         if (quantity <= 0) {
-            throw new InvalidInputException("Attenzione! Non puoi inserire una quantità nulla o negativa");
+            throw new InvalidInputException("Attenzione! Non puoi inserire una quantità nulla o negativa","quantity");
         }
         this.quantity = quantity;
     }

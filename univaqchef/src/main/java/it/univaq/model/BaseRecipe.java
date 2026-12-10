@@ -226,8 +226,11 @@ public abstract class BaseRecipe {
      * 
      * @param titolo per il titolo della ricetta
      */
-    public void setTitle(String titolo) {
-        this.title = titolo;
+    public void setTitle(String title) throws InvalidInputException{
+        if(title==null || title.isBlank()){
+            throw new InvalidInputException("La ricetta deve contenere il relativo titolo","title");
+        }
+        this.title=title;
     }
 
     /**
@@ -235,8 +238,12 @@ public abstract class BaseRecipe {
      * 
      * @param descrizione la descrizione della ricetta
      */
-    public void setDescription(String descrizione) {
-        this.description = descrizione;
+    public void setDescription(String description) {
+        if(description==null){
+            this.description="";
+
+        }
+        this.description=description;
     }
 
     /**
@@ -246,7 +253,7 @@ public abstract class BaseRecipe {
      */
     public void setTimePreparation(int tempoPreparazione) throws InvalidInputException {
         if (tempoPreparazione <= 0) {
-            throw new InvalidInputException("Il tempo di preparazione non puo essere uguale a zero o minore di 0");
+            throw new InvalidInputException("Il tempo di preparazione non puo essere uguale a zero o minore di 0","timePreparation");
         }
         this.timePreparation = tempoPreparazione;
     }
@@ -261,8 +268,8 @@ public abstract class BaseRecipe {
          * solo < 0 perchè ci sono delle preparazioni che non hanno tempo
          * di cottura quindi zero è accettato
          */
-        if (tempoCottura < 0) {
-            throw new InvalidInputException("Il tempo di cottura non puo eseere uguale a zero o minore di 0");
+        if (tempoCottura <= 0) {
+            throw new InvalidInputException("Il tempo di cottura non puo eseere uguale a zero o minore di 0","timeToBeCooked");
         }
         this.timeToBeCooked = tempoCottura;
     }
@@ -276,7 +283,7 @@ public abstract class BaseRecipe {
      */
     public void setNumberPortions(int numberPortions) throws InvalidInputException {
         if (numberPortions <= 0) {
-            throw new InvalidInputException("Il numero di porzioni deve essere positivo");
+            throw new InvalidInputException("Il numero di porzioni deve essere maggiore di 0","numberPortions");
         }
         this.numberPortions = numberPortions;
     }
@@ -290,7 +297,7 @@ public abstract class BaseRecipe {
      */
     public void setValutation(int valutation) throws InvalidInputException {
         if (valutation < 1 || valutation > 5) {
-            throw new InvalidInputException("la valutazione deve essere compresa tra 1 e 5 (inclusi)");
+            throw new InvalidInputException("La valutazione deve essere compresa tra 1 e 5 (inclusi)","valutation");
         }
         this.valutation = valutation;
     }

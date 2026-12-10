@@ -30,7 +30,7 @@ public class Ingredient {
             throws InvalidInputException {
         if (measure == null) throw new InvalidInputException("Unità di misura non valida!");
         this.measure = measure;
-        setNameIngredient(name);
+        setName(name);
         setCalories(calories);
         setCategory(category);
         this.allergies = new TreeSet<>();
@@ -121,8 +121,8 @@ public class Ingredient {
      * 
      * @param name
      */
-    public void setNameIngredient(String name) throws InvalidInputException {
-        if (name == null || name.isEmpty() || name.isBlank()) throw new InvalidInputException("inserimento del nome non valido!");
+    public void setName(String name) throws InvalidInputException {
+        if (name == null || name.isBlank()) throw new InvalidInputException("Inserimento del nome non valido!","name");
         this.name = name;
     }
 
@@ -138,7 +138,7 @@ public class Ingredient {
      */
     public void setCalories(double calories) throws InvalidInputException {
         if (calories < 0 || !Double.isFinite(calories)) {
-            throw new InvalidInputException("Non è un numero valido di calorie!");
+            throw new InvalidInputException("Non è un numero valido di calorie!","calories");
         }
         this.calories = calories;
     }
@@ -151,7 +151,7 @@ public class Ingredient {
      */
 
     public void setCategory(IngredientCategory category) throws InvalidInputException {
-        if (category == null) throw new InvalidInputException("Categoria non valida!");
+        if (category == null) throw new InvalidInputException("Categoria non valida!","category");
         this.category = category;
     }
 
@@ -171,7 +171,7 @@ public class Ingredient {
 
     public void addAllergy(Allergy newAllergen) throws InvalidInputException {
         if(newAllergen == null) {
-            throw new InvalidInputException("Non è un allergene valido!");
+            throw new InvalidInputException("Non è un allergene valido!","allergy");
          }
         allergies.add(newAllergen);
     }
