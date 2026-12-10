@@ -1,4 +1,5 @@
 package it.univaq.business;
+import it.univaq.exceptions.SaveErrorException;
 
 /**
  * Classe astratta DataModelSalvabile per utilizzata per rappresentare la logica
@@ -15,10 +16,10 @@ public abstract class DataModelSalvabile<T> implements Salvabile<T> {
 
     /* Implementare Log4j per stampare qualsiasi cosa nel programma */
     protected void log(String message) {
-        System.out.println("[LOG]" + message);
+        LoggerService.getInstance().info(message);
     }
 
     @Override
-    public abstract boolean salva(T entity);
+    public abstract void save(T entity) throws SaveErrorException;
 
 }

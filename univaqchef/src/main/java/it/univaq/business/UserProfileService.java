@@ -110,9 +110,9 @@ public class UserProfileService {
         return profile.getSweetTreats().remove(ingredient);
     }
 
-    public boolean saveProfile(UserProfile profile) throws ElementNotFoundException{
+    public void saveProfile(UserProfile profile) throws ElementNotFoundException,SaveErrorException{
         checkProfile(profile);
-        return userRepo.salva(profile);
+        userRepo.save(profile);
     }
     
     /**
@@ -121,8 +121,8 @@ public class UserProfileService {
     * @return il profilo oppure null
     *         se non è ancora stato creato
     */
-    public UserProfile loadProfile() throws IOException {
-    return userRepo.carica();
+    public UserProfile loadProfile() throws IOException,LoadErrorException {
+    return userRepo.load();
     }
     
 

@@ -3,7 +3,7 @@ package it.univaq.business;
 import java.util.ArrayList;
 import java.util.List;
 
-import it.univaq.exceptions.ElementNotFoundException;
+import it.univaq.exceptions.*;
 import it.univaq.exceptions.InvalidInputException;
 import it.univaq.model.BaseRecipe;
 import it.univaq.model.Ingredient;
@@ -48,12 +48,8 @@ public class RecipeService {
      * 
      * @param ricetta la ricetta da eliminare
      */
-    public void delete(BaseRecipe ricetta) {
-        try {
-            recipeRepo.deleteRecipe(ricetta);
-        } catch (ElementNotFoundException e) {
-            System.out.println(e.getMessage());
-        }
+    public void delete(BaseRecipe recipe) throws ElementNotFoundException,InvalidInputException {
+        recipeRepo.deleteRecipe(recipe);
 
     }
 
@@ -62,7 +58,7 @@ public class RecipeService {
      * 
      * @param ricetta la ricetta da aggiungere
      */
-    public void add(BaseRecipe ricetta) {
+    public void add(BaseRecipe ricetta) throws DuplicatedElementException,InvalidInputException{
         recipeRepo.addRecipe(ricetta);
     }
 /**

@@ -8,5 +8,8 @@ public class SaveErrorException extends Exception {
     public SaveErrorException(String message) {
         super(message);
     }
+    public SaveErrorException(String message,Throwable cause){
+        super(message,cause);
+    }
 
 }

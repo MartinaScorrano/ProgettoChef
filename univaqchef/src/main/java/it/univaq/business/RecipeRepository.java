@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import it.univaq.exceptions.ElementNotFoundException;
+import it.univaq.exceptions.*;
 import it.univaq.model.BaseRecipe;
 
 /**
@@ -17,30 +17,28 @@ import it.univaq.model.BaseRecipe;
  */
 public class RecipeRepository extends DataModelSalvabile<List<BaseRecipe>> {
     private final ObjectMapper objectMapper = new ObjectMapper();
-    private final List<BaseRecipe> ricettario = new ArrayList<>();
+    private final List<BaseRecipe> cookBook = new ArrayList<>();
 
     @Override
-    public boolean salva(List<BaseRecipe> ricettario) {
-        if (ricettario.isEmpty()) {
+    public void save(List<BaseRecipe> cookBook) throws SaveErrorException{
+        if(cookBook==null){
+            throw new SaveErrorException("Nessun ricettario da salvare");
+        }
+        if (cookBook.isEmpty()) {
             LoggerService.getInstance()
                     .error("Errore:impossibile salvare una lista vuota di ricette");
-            return false;
         }
-        LoggerService.getInstance()
-                .info("Salvataggio in corso di " + ricettario.size() + " ricette...");
+        LoggerService.getInstance().info("Salvataggio in corso di " + cookBook.size() + " ricette...");
         File fileOutput = new File("ricettario.json");
 
         try {
             // Jackson converte l'intera List<Recipe> in un file JSON
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(fileOutput, ricettario);
-            LoggerService.getInstance()
-                    .info("Ricettario salvato con successo nel file: " + fileOutput.getName());
-            return true;
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(fileOutput, cookBook);
+            LoggerService.getInstance().info("Ricettario salvato con successo nel file: " + fileOutput.getName());
 
         } catch (IOException e) {
-            LoggerService.getInstance()
-                    .error("Errore durante il salvataggio su file: " + e.getMessage());
-            return false;
+            LoggerService.getInstance().error("Errore durante il salvataggio su file: " + e.getMessage());
+            throw new SaveErrorException("Impossibile salvare il ricettario: "+e.getMessage());
         }
 
     }
@@ -51,8 +49,8 @@ public class RecipeRepository extends DataModelSalvabile<List<BaseRecipe>> {
      * @param criterio il criterio da rispettare per il filtraggio
      * @return la lista delle ricette filtrata
      */
-    public List<BaseRecipe> filterRecipe(FilterCriterion<BaseRecipe> criterio) {
-        return ricettario.stream().filter(r -> criterio.filter(r)).collect(Collectors.toList());
+    public List<BaseRecipe> filterRecipe(FilterCriterion<BaseRecipe> criterion) {
+        return cookBook.stream().filter(r -> criterion.filter(r)).collect(Collectors.toList());
     }
 
     /**
@@ -61,7 +59,7 @@ public class RecipeRepository extends DataModelSalvabile<List<BaseRecipe>> {
      * @return l'intera lista delle ricette
      */
     public List<BaseRecipe> getAllRecipe() {
-        return ricettario;
+        return cookBook;
     }
 
     /**
@@ -73,10 +71,9 @@ public class RecipeRepository extends DataModelSalvabile<List<BaseRecipe>> {
      * @throws ElementNotFoundException se la ricetta da eliminare non era presente
      *                                  nell'archivio
      */
-    public boolean deleteRecipe(BaseRecipe ricettaDaEliminare) throws ElementNotFoundException {
-        if (ricettario.contains(ricettaDaEliminare)) {
-            ricettario.remove(ricettaDaEliminare);
-            return true;
+    public void deleteRecipe(BaseRecipe recipeToDelete) throws ElementNotFoundException,InvalidInputException{
+        if(!cookBook.remove(recipeToDelete)){
+            throw new ElementNotFoundException()
         }
         return false;
     }
@@ -88,12 +85,14 @@ public class RecipeRepository extends DataModelSalvabile<List<BaseRecipe>> {
      * @return true se l'aggiunta è andata a buon fine e la ricetta non era
      *         effettivamente già presente,false altrimenti
      */
-    public boolean addRecipe(BaseRecipe ricettaDaAggiungere) {
-        if (!(ricettario.contains(ricettaDaAggiungere))) {
-            ricettario.add(ricettaDaAggiungere);
-            return true;
+    public void addRecipe(BaseRecipe recipeToAdd)throws DuplicatedElementException,InvalidInputException {
+        if(recipeToAdd==null){
+            throw new InvalidInputException("Nessuna ricetta specificata da aggiungere");
         }
-        return false;
+        if (cookBook.contains(recipeToAdd)) {
+            throw new DuplicatedElementException("Esiste già una ricetta: "+recipeToAdd.getTitle()+ " nel ricettario");
+        }
+        cookBook.add(recipeToAdd);
     }
 
 }

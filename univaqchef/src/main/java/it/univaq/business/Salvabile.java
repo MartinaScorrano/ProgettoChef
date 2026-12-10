@@ -21,5 +21,5 @@ public interface Salvabile<T> {
      * Far lanciare un eccezione a questo metodo, il booleano nìe basta non serve,
      * non è abbastanza, implementare SaveErrorException
      */
-    public boolean salva(T entity) throws SaveErrorException;
+    void save(T entity) throws SaveErrorException;
 }

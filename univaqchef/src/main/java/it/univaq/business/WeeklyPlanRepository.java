@@ -6,6 +6,7 @@ import java.io.IOException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import it.univaq.model.WeeklyPlan;
+import it.univaq.exceptions.*;
 
 /**
  * Classe WeeklyPlanRepository utilizzata per salvare tutti i piani settimanali
@@ -15,25 +16,21 @@ public class WeeklyPlanRepository extends DataModelSalvabile<WeeklyPlan> {
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Override
-    public boolean salva(WeeklyPlan weeklyPlan) {
+    public void save(WeeklyPlan weeklyPlan) throws SaveErrorException{
         if (weeklyPlan == null) {
-            LoggerService.getInstance().error("Errore:impossibile salvare un piano settimanale inesistente");
-            return false;
+            throw new SaveErrorException("Nessun piano settimanale da salvare");
         }
-        LoggerService.getInstance()
-                .info("Salvataggio in corso del piano settimanale " + weeklyPlan.getStartDate());
-        String nomeFile = weeklyPlan.getStartDate().toString().toLowerCase().replaceAll("\\s+", "_") + ".json";
-        File fileOutput = new File(nomeFile);
+        LoggerService.getInstance().info("Salvataggio in corso del piano settimanale " + weeklyPlan.getStartDate());
+        String nameFile = weeklyPlan.getStartDate().toString().toLowerCase().replaceAll("\\s+", "_") + ".json";
+        File fileOutput = new File(nameFile);
         try {
             // Scrittura dell'oggetto Java su file JSON tramite Jackson
             objectMapper.writeValue(fileOutput, weeklyPlan);
-            LoggerService.getInstance()
-                    .info("Piano settimanale salvato con successo nel file: " + fileOutput.getName());
-            return true;
+            LoggerService.getInstance().info("Piano settimanale salvato con successo nel file: " + fileOutput.getName());
 
         } catch (IOException e) {
             LoggerService.getInstance().error("Errore durante il salvataggio su file: " + e.getMessage());
-            return false;
+            throw new SaveErrorException("Impossibile salvare il piano: "+e.getMessage());
         }
     }
 }

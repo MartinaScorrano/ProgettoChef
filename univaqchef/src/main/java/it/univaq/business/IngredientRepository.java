@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import it.univaq.exceptions.ElementNotFoundException;
+import it.univaq.exceptions.*;
 import it.univaq.model.Ingredient;
 
 /**
@@ -18,26 +18,27 @@ import it.univaq.model.Ingredient;
  */
 public class IngredientRepository extends DataModelSalvabile<List<Ingredient>> {
     private final ObjectMapper objectMapper = new ObjectMapper();
-    private final List<Ingredient> ingredienti = new ArrayList<>();
+    private final List<Ingredient> ingredients = new ArrayList<>();
 
     @Override
-    public boolean salva(List<Ingredient> ingredienti) {
-        if (ingredienti.isEmpty()) {
+    public void save(List<Ingredient> ingredients) throws SaveErrorException{
+         if(ingredients==null){
+            throw new SaveErrorException("Nessun ingrediente da salvare");
+        }if (ingredients.isEmpty()) {
             log("Errore:impossibile salvare una lista vuota di ingredienti");
-            return false;
         }
-        log("Salvataggio in corso di " + ingredienti.size() + " ingredienti");
+        log("Salvataggio in corso di " + ingredients.size() + " ingredienti");
         File fileOutput = new File("ingredienti.json");
 
         try {
             // Jackson converte l'intera List<Recipe> in un file JSON
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(fileOutput, ingredienti);
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(fileOutput, ingredients);
             log("Lista degli ingredienti salvata con successo nel file: " + fileOutput.getName());
-            return true;
 
         } catch (IOException e) {
-            log("Errore durante il salvataggio su file: " + e.getMessage());
-            return false;
+            LoggerService.getInstance().error("Errore durante il salvataggio degli ingredienti");
+            throw new SaveErrorException("Impossibile salvare gli ingredienti: "+e.getMessage());
+          
         }
     }
 
@@ -47,7 +48,7 @@ public class IngredientRepository extends DataModelSalvabile<List<Ingredient>> {
      * @return la lista degli ingredienti creati
      */
     public List<Ingredient> getAllIngredient() {
-        return ingredienti;
+        return ingredients;
     }
 
     /**
@@ -57,8 +58,8 @@ public class IngredientRepository extends DataModelSalvabile<List<Ingredient>> {
      * @return la lista degli ingredienti che hanno superato il criterio del
      *         FilterCriterion
      */
-    public List<Ingredient> filterIngredient(FilterCriterion<Ingredient> criterio) {
-        return ingredienti.stream().filter(i -> criterio.filter(i)).collect(Collectors.toList());
+    public List<Ingredient> filterIngredient(FilterCriterion<Ingredient> criterion) {
+        return ingredients.stream().filter(i -> criterion.filter(i)).collect(Collectors.toList());
     }
 
     /**
@@ -70,7 +71,7 @@ public class IngredientRepository extends DataModelSalvabile<List<Ingredient>> {
      * @throws ElementNotFoundException se l'ingrediente da eliminare non è presente
      *                                  nell'archivio
      */
-    public boolean deleteIngredient(Ingredient ingredienteDaEliminare) throws ElementNotFoundException {
+    public boolean deleteIngredient(Ingredient ingredientToDelete) throws ElementNotFoundException {
         if (ingredienti.contains(ingredienteDaEliminare)) {
             ingredienti.remove(ingredienteDaEliminare);
             return true;
@@ -86,11 +87,13 @@ public class IngredientRepository extends DataModelSalvabile<List<Ingredient>> {
      * @return true se l'elemento da aggiungere non era già presente e l'aggiunta è
      *         andata a buon fine,false altrimenti
      */
-    public boolean addIngredient(Ingredient ingredienteDaAggiungere) {
-        if (!(ingredienti.contains(ingredienteDaAggiungere))) {
-            ingredienti.add(ingredienteDaAggiungere);
-            return true;
+    public void addIngredient(Ingredient ingredientToAdd) throws DuplicatedElementException,InvalidInputException{
+        if(ingredientToAdd==null){
+            throw new InvalidInputException("Nessun ingrediente da aggiungere");
         }
-        return false;
-    }
+        if(ingredients.contains(ingredientToAdd)){
+            throw new DuplicatedElementException("L'ingrediente: "+ingredientToAdd.getName()+ "è già presente");
+        }
+        ingredients.add(ingredientToAdd);
+        
 }

@@ -3,7 +3,7 @@ import it.univaq.business.IngredientRepository;
 
 import java.util.List;
 import java.util.Set;
-import it.univaq.exceptions.ElementNotFoundException;
+import it.univaq.exceptions.*;
 
 import it.univaq.model.Ingredient;
 import it.univaq.model.IngredientCategory;
@@ -42,14 +42,8 @@ public class IngredientService {
      * 
      * @param ingrediente l'ingrediente da eliminare
      */
-    public void delete(Ingredient ingrediente) {
-        try {
-            ingredientRepo.deleteIngredient(ingrediente);
-
-        } catch (ElementNotFoundException e) {
-            System.out.println(e.getMessage());
-
-        }
+    public void delete(Ingredient ingredient) throws ElementNotFoundException {
+        ingredientRepo.deleteIngredient(ingredient);
 
     }
 
@@ -58,8 +52,8 @@ public class IngredientService {
      * 
      * @param ingrediente l'ingrediente da aggiungere
      */
-    public void addIngredient(Ingredient ingrediente) {
-        ingredientRepo.addIngredient(ingrediente);
+    public void addIngredient(Ingredient ingredient)throws DuplicatedElementException,InvalidInputException {
+        ingredientRepo.addIngredient(ingredient);
     }
 
     /**

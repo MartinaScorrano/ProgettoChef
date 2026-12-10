@@ -3,7 +3,7 @@ package it.univaq.business;
 import java.util.ArrayList;
 import java.util.List;
 
-import it.univaq.exceptions.InvalidInputException;
+import it.univaq.exceptions.*;
 import it.univaq.model.Allergy;
 import it.univaq.model.Ingredient;
 import it.univaq.model.IngredientCategory;
@@ -26,40 +26,35 @@ public class UserProfileRepository extends DataModelSalvabile<UserProfile> {
     }
 
     @Override
-    public boolean salva(UserProfile userProfile) {
+    public void save(UserProfile userProfile) throws SaveErrorException{
         if (userProfile == null) {
-            LoggerService.getInstance()
-                    .error("Errore:impossibile salvare un profilo utente inesistente");
-            return false;
+            throw new SaveErrorException("Impossibile salvare un profilo utente inesistente");
         }
-        LoggerService.getInstance()
-                .info("Salvataggio in corso del profilo utente di " + userProfile.getName());
+        LoggerService.getInstance().info("Salvataggio in corso del profilo utente di " + userProfile.getName());
         File fileOutput = new File("profilo_utente.json");
         try {
             // Scrittura dell'oggetto Java su file JSON tramite Jackson
             objectMapper.writeValue(fileOutput, userProfile);
-            LoggerService.getInstance()
-                    .info("Profilo utente salvato con successo nel file: " + fileOutput.getName());
-            return true;
+            LoggerService.getInstance().info("Profilo utente salvato con successo nel file: " + fileOutput.getName());
 
         } catch (IOException e) {
-            LoggerService.getInstance()
-                    .error("Errore durante il salvataggio su file: " + e.getMessage());
-            return false;
+            LoggerService.getInstance() .error("Errore durante il salvataggio su file: " + e.getMessage());
+            throw new SaveErrorException("Impossibile salvare il profilo utente: "+e.getMessage());
         }
     }
 
-    public UserProfile carica() throws IOException {
+    public UserProfile load() throws ElementNotFoundException,LoadErrorException {
         File file = new File("profilo_utente.json");
 
         if (!file.exists()) {
-            return null;
+            throw new ElementNotFoundException("Nessun profilo utente esistente");
         }
+        try{
 
         JsonNode root = objectMapper.readTree(file);
 
         if (root == null || !root.isObject()) {
-            throw new IOException("File del profilo non valido");
+            throw new LoadErrorException("File del profilo non valido");
         }
 
         String name = root.path("name").asText();
@@ -113,5 +108,5 @@ public class UserProfileRepository extends DataModelSalvabile<UserProfile> {
                 diets,
                 numberOfPeople,
                 favorites);
-    }
-}
+        }}}
+
