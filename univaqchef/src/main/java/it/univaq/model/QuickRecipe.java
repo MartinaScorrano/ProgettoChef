@@ -14,7 +14,7 @@ import it.univaq.exceptions.InvalidRecipeException;
  * 
  */
 public class QuickRecipe extends BaseRecipe {
-    public static final int MAX_PREPARATION_TIME = 30;
+    public static final int MAX_PREPARATION_TIME = 30; //il valore settato per il tempo massimo di preparazione
 
     private int rangePreparationTime;
 
@@ -46,10 +46,6 @@ public class QuickRecipe extends BaseRecipe {
         setTime(time);
     }
 
-    /**
-     * @Override del metodo ereditato da BaseRecipe setTimePreparation
-     */
-
     @Override
     public void setTimePreparation(int tempoPreparazione) throws InvalidInputException {
         if(tempoPreparazione > MAX_PREPARATION_TIME) throw new InvalidInputException("Il tempo di preparazione non può sforare i 30 minuti!");
@@ -68,13 +64,14 @@ public class QuickRecipe extends BaseRecipe {
     /**
      * Metodo setter del tempo a disposizione dell'utente
      * 
-     * @param tempo il tempo a disposizione
+     * @param time il tempo a disposizione
+     * @throws InvalidInputException se il valore del tempo è <=0
      */
-    public void setTime(int tempo) throws InvalidInputException {
-        if (tempo <= 0) {
+    public void setTime(int time) throws InvalidInputException {
+        if (time <= 0) {
             throw new InvalidInputException("Il tempo a disposizione deve essere positivo");
         }
-        this.rangePreparationTime = tempo;
+        this.rangePreparationTime = time;
     }
 
     /**
@@ -100,7 +97,11 @@ public class QuickRecipe extends BaseRecipe {
                 .filter(c -> ingredient.getAllergies().containsAll(c.getAllergies()))
                 .min(Comparator.comparingDouble(c -> Math.abs(c.getCalories() - ingredient.getCalories())));
     }
-
+/**
+ * Metodo privato per restituire la durata massima della preparazione di una ricetta Quick
+ * @param time il tempo a disposizione dell'utente
+ * @throws InvalidRecipeException se il tempo ma disposizione è <=0 o supera il tempo limite massimo
+ */
     private void maxDuration(int time) throws InvalidRecipeException {
         if (time <= 0 || time > MAX_PREPARATION_TIME) {
             throw new InvalidRecipeException("Il tempo di preparazione deve essere compreso tra 1 e "+ MAX_PREPARATION_TIME+" minuti");

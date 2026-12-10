@@ -24,7 +24,6 @@ public class Ingredient {
      * @param calories  le calorie associate all'ingrediente
      * @param category  la categoria associata all'ingrediente
      * @param allergies un set di allergie legate all'ingrediente
-     * @return una nuova istanza di Ingredient
      */
     public Ingredient(String name, Measurement measure, double calories, IngredientCategory category)
             throws InvalidInputException {
@@ -119,22 +118,17 @@ public class Ingredient {
     /**
      * Metodo setter per il nome dell'ingrediente
      * 
-     * @param name
+     * @param name il nome dell'ingrediente
      */
     public void setName(String name) throws InvalidInputException {
         if (name == null || name.isBlank()) throw new InvalidInputException("Inserimento del nome non valido!","name");
         this.name = name;
     }
-
-    // !! ho tolto setMeasure() perché abbiamo deciso di mantenere measure come final, immutabile !!
-
-
     /**
-     * Metodo setter usato anche nel costruttore per impedire l'inserimento di
-     * calorie negative, inoltre le calorie sono intese per unità di misura
+     * Metodo setter per l'inserimento di calorie 
      * 
-     * @param calories
-     * @throws InvalidInputException
+     * @param calories le calorie associate all'ingrediente
+     * @throws InvalidInputException se le calorie sono <0
      */
     public void setCalories(double calories) throws InvalidInputException {
         if (calories < 0 || !Double.isFinite(calories)) {
@@ -144,10 +138,10 @@ public class Ingredient {
     }
 
     /**
-     * Metodo setter usato anche nel costruttore
+     * Metodo setter per la categoria dell'ingrediente
      * 
-     * @param category
-     * @throws InvalidInputException
+     * @param category la categoria dell'ingrediente
+     * @throws InvalidInputException se la categoria è vuota
      */
 
     public void setCategory(IngredientCategory category) throws InvalidInputException {
@@ -156,10 +150,10 @@ public class Ingredient {
     }
 
     /**
-     * Metodo setter degli allergeni. Restituisce un nuovo insieme per proteggere lo stato interno dell'oggetto
+     * Metodo setter degli allergeni
      * 
-     * @param allergies
-     * @throws INvalidInputException
+     * @param allergies le allergie legate all'ingrediente
+     * @throws InvalidInputException se le allergie in input sono non valide
      */
 
     public void setAllergies(Set<Allergy> allergies) throws InvalidInputException {

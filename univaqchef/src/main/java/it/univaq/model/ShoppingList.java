@@ -19,7 +19,6 @@ public class ShoppingList implements Exportable {
      * 
      * @param choosenPlan il piano settimanale scelto da cui generare una lista
      *                    della spesa
-     * @return una nuova istanza di ShoppingList
      */
     public ShoppingList(WeeklyPlan choosenPlan) {
         this.choosenPlan = choosenPlan;
@@ -34,6 +33,10 @@ public class ShoppingList implements Exportable {
     public List<ItemToBuy> getShoppingList() {
         return shoppingList;
     }
+    /**
+     * Metodo per aggiungere un Item alla lista della spesa
+     * @param itemToBuy l'item da aggiungere
+     */
 
     public void addItemToBuy(ItemToBuy itemToBuy) {
         shoppingList.add(itemToBuy);
@@ -54,8 +57,8 @@ public class ShoppingList implements Exportable {
      * @param piano il piano settimanale scelto da cui generare una lista della
      *              spesa
      */
-    public void setWeeklyPlan(WeeklyPlan piano) {
-        this.choosenPlan = piano;
+    public void setWeeklyPlan(WeeklyPlan plan) {
+        this.choosenPlan = plan;
     }
 
     @Override

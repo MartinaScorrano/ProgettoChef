@@ -2,7 +2,7 @@ package it.univaq.model;
 /**
  * Classe ItemoToBuy utilizzata per modellare l'elemento da acquistare 
  * per una ricetta e in generale modella ciò che occorre comprare 
- * all'interno di una shoppingList
+ * all'interno di una ShoppingList
  */
 public class ItemToBuy {
     public Ingredient ingredient;
@@ -13,7 +13,6 @@ public class ItemToBuy {
  * Metodo costruttore della classe ItemToBuy
  * @param ingredient l'ingrediente da acquistare
  * @param quantityToPurchase la quantità da acquistare
- * @return una nuova istanza di ItemToBuy
  */
 public ItemToBuy(Ingredient ingredient,double quantityToPurchase,Measurement measure){
     this.ingredient=ingredient;
@@ -52,15 +51,16 @@ public double getQuantityToPurchase(){
 }
 
 /**
- * Metodo "getter" dello stato purchased/non-purchased dell'elemento da acquistare
+ * Metodo getter per lo stato dell'ingrediente(se acquistato o non acquistato)
+ * @return lo stato dell'ingrediente(true se acquistato o false se non acquistato)
  */
-
 public boolean isPurchased() {
     return this.purchased;
 }
 
 /**
  * Metodo setter per impostare lo stato dell'acquisto
+ * @param purchased lo stato dell'ingrediente
  */
 public void setPurchased(boolean purchased) {
     this.purchased = purchased;

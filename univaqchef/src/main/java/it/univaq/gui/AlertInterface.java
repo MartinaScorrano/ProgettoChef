@@ -13,10 +13,10 @@ public interface AlertInterface {
      * @param titolo l'header text del messaggio
      * @param tipo il tipo di messaggio
      */
-    default void showAlarm(String messaggio,String titolo,Alert.AlertType tipo){
-         Alert alert=new Alert(tipo);
-          alert.setHeaderText(titolo);
-          alert.setContentText(messaggio);
+    default void showAlarm(String message,String title,Alert.AlertType type){
+         Alert alert=new Alert(type);
+          alert.setHeaderText(title);
+          alert.setContentText(message);
           alert.showAndWait();
 }
 

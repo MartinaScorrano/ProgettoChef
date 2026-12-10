@@ -32,7 +32,7 @@ public class TraditionalRecipe extends BaseRecipe {
      * @param originRegion    la regione d'origine della ricetta
      * @param historyNotes    alcune note storiche legate alla ricetta
      * @param suggestedWine   il vino suggerito come accompagnamento alla ricetta
-     * @return una istanza di TraditionalRecipe
+     * @throws InvalidInputException se almeno uno dei valori passati al costruttore non è valido
      */
     public TraditionalRecipe(String title, String description, int timePreparation,
             int timeToBeCooked, int numberPortions, int valutation, Difficulty difficulty, PlateCategory category,
@@ -75,28 +75,28 @@ public class TraditionalRecipe extends BaseRecipe {
     /**
      * Metodo setter per la regione d'origine
      * 
-     * @param regioneOrigine la regione d'origine del piatto
+     * @param region la regione d'origine del piatto
      */
-    public void setOriginRegion(Region regioneOrigine) {
-        this.originRegion = regioneOrigine;
+    public void setOriginRegion(Region region) {
+        this.originRegion = region;
     }
 
     /**
      * Metodo setter per le nozioni storiche
      * 
-     * @param nozioniStoriche le nozioni storiche sul piatto tradizionale
+     * @param notions le nozioni storiche sul piatto tradizionale
      */
-    public void setHistoryNotes(String nozioniStoriche) {
-        this.historyNotes = nozioniStoriche;
+    public void setHistoryNotes(String notions) {
+        this.historyNotes = notions;
     }
 
     /**
      * Metodo setter per il vino suggerito
      * 
-     * @param vino il vino di accompagnamento suggerito
+     * @param wine il vino di accompagnamento suggerito
      */
-    public void setSuggestedWine(String vino) {
-        this.suggestedWine = vino;
+    public void setSuggestedWine(String wine) {
+        this.suggestedWine = wine;
     }
 
 }

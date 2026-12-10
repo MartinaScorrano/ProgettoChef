@@ -10,14 +10,14 @@ import it.univaq.business.LoggerService;
 import it.univaq.exceptions.InvalidInputException;
 
 /**
- * la classe BaseRecipe è una classe astratta utilizzata per indicare una
+ * La classe BaseRecipe è una classe astratta utilizzata per indicare una
  * ricetta base.
  */
 public abstract class BaseRecipe {
     private String title, description;
     private List<IngredientRecipe> list;
     private int timePreparation, timeToBeCooked, numberPortions, valutation;
-    private Difficulty difficulty;
+    private final Difficulty difficulty;
     private PlateCategory category;
     private List<PreparationStep> steps;
 
@@ -37,13 +37,12 @@ public abstract class BaseRecipe {
      * @param difficulty      la difficoltà della ricetta
      * @param category        la categoria di appartenenza del piatto da realizzare
      * @param steps           gli step da seguire per la preparazione della ricetta
-     * @return una nuova istanza di BaseRecipe
      */
     public BaseRecipe(String title, String description, int timePreparation,
             int timeToBeCooked, int numberPortions, int valutation, Difficulty difficulty, PlateCategory category)
             throws InvalidInputException {
-        this.title = title;
-        this.description = description;
+        setTitle(title);
+        setDescription(description);
         this.list = new ArrayList<>();
         /**
          * Il cosruttore usa i metodi setter con i controlli per assicurarsi
@@ -53,7 +52,7 @@ public abstract class BaseRecipe {
         setTimeToBeCooked(timeToBeCooked);
         setNumberPortions(numberPortions);
         setValutation(valutation);
-        this.difficulty = difficulty;
+        this.difficulty=difficulty;
         this.category = category;
         this.steps = new ArrayList<>();
     }
@@ -176,13 +175,11 @@ public abstract class BaseRecipe {
     /**
      * Metodo che restituisce il conteggio totale della calorie per la ricetta
      * scelta stampandolo a schermo
-     * 
-     * Si è scelto di implementare anche questo metodo per evitare di inserire
-     * il log nel metodo getCalories() e quindi di stampare a schermo ogni volta
-     * che si filtra per calorie
-     * 
-     * La stampa avviene solo se espressamente voluta e richiesta
      */
+    //Si è scelto di implementare anche questo metodo per evitare di inserire
+    //il log nel metodo getCalories() e quindi di stampare a schermo ogni volta
+    // che si filtra per calorie
+    //La stampa avviene solo se espressamente voluta e richiesta
     public void getTotalCaloriesPrint() {
         double count = this.getCalories();
         LoggerService.getInstance().info("Questa ricetta contiene un totale di " +
@@ -212,6 +209,7 @@ public abstract class BaseRecipe {
     }
 
     /**
+     * Metodo per restituire l'insieme di allergeni legate alla ricetta
      * @return l'insieme degli allergeni di tutti gli ingredienti
      */
     public Set<Allergy> getAllergens() {
@@ -224,7 +222,8 @@ public abstract class BaseRecipe {
     /**
      * Metodo setter per il titolo della ricetta
      * 
-     * @param titolo per il titolo della ricetta
+     * @param title per il titolo della ricetta
+     * @throws InvalidInputException se l'input immesso è vuoto
      */
     public void setTitle(String title) throws InvalidInputException{
         if(title==null || title.isBlank()){
@@ -236,7 +235,7 @@ public abstract class BaseRecipe {
     /**
      * Metodo setter per la descrizione della ricetta
      * 
-     * @param descrizione la descrizione della ricetta
+     * @param description la descrizione della ricetta
      */
     public void setDescription(String description) {
         if(description==null){
@@ -249,29 +248,31 @@ public abstract class BaseRecipe {
     /**
      * Metodo setter per il tempo necessario alla preparazione della ricetta.
      * 
-     * @param tempoPreparazione il tempo necessario alla preparazione
+     * @param timePreparation il tempo necessario alla preparazione
+     * @throws InvalidInputException se il temmpo è <=0
      */
-    public void setTimePreparation(int tempoPreparazione) throws InvalidInputException {
-        if (tempoPreparazione <= 0) {
+    public void setTimePreparation(int timePreparation) throws InvalidInputException {
+        if (timePreparation <= 0) {
             throw new InvalidInputException("Il tempo di preparazione non puo essere uguale a zero o minore di 0","timePreparation");
         }
-        this.timePreparation = tempoPreparazione;
+        this.timePreparation = timePreparation;
     }
 
     /**
      * Metodo setter per il tempo necessario alla cottura del cibo.
      * 
-     * @param tempoCottura il tempo necessario alla cottura
+     * @param timeToBeCooked il tempo necessario alla cottura
+     * @throws InvalidInputException se il tempo di cottura è <=0
      */
-    public void setTimeToBeCooked(int tempoCottura) throws InvalidInputException {
+    public void setTimeToBeCooked(int timeToBeCooked) throws InvalidInputException {
         /**
          * solo < 0 perchè ci sono delle preparazioni che non hanno tempo
          * di cottura quindi zero è accettato
          */
-        if (tempoCottura <= 0) {
+        if (timeToBeCooked <= 0) {
             throw new InvalidInputException("Il tempo di cottura non puo eseere uguale a zero o minore di 0","timeToBeCooked");
         }
-        this.timeToBeCooked = tempoCottura;
+        this.timeToBeCooked = timeToBeCooked;
     }
 
     /**
@@ -279,7 +280,7 @@ public abstract class BaseRecipe {
      * sia positivo
      * 
      * @param numberPortions
-     * @throws InvalidInputException
+     * @throws InvalidInputException se il numero è <=0
      */
     public void setNumberPortions(int numberPortions) throws InvalidInputException {
         if (numberPortions <= 0) {
@@ -293,7 +294,7 @@ public abstract class BaseRecipe {
      * e 5
      * 
      * @param valutation
-     * @throws InvalidInputException
+     * @throws InvalidInputException se il numero non è compreso tra 1 e 5
      */
     public void setValutation(int valutation) throws InvalidInputException {
         if (valutation < 1 || valutation > 5) {
@@ -346,7 +347,7 @@ public boolean removeIngredient(Ingredient ingredient) {
     /**
      * Metodo che aggiunge un passo di preparazione
      * 
-     * @param step
+     * @param step lo step da aggiungere
      */
     public void addStep(PreparationStep step) {
         if (step == null) {
@@ -358,7 +359,7 @@ public boolean removeIngredient(Ingredient ingredient) {
     /**
      * Metodo che aggiunge un'intera lista di step di preparazione
      * 
-     * @param newSteps
+     * @param newSteps il nuovo step da aggiungere
      */
     public void addListSteps(List<PreparationStep> newSteps) {
         if (newSteps == null) {
@@ -372,8 +373,8 @@ public boolean removeIngredient(Ingredient ingredient) {
     /**
      * Metodo che rimuove uno step di preparazione
      * 
-     * @param step
-     * @return
+     * @param step lo step da rimuovere
+     * @return true se è stato rimosso correttamente,false altrimenti
      */
     public boolean removeStep(PreparationStep step) {
         if (step == null) {

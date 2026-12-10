@@ -19,6 +19,7 @@ public class Recipe extends BaseRecipe {
      * @param difficulty      la difficoltà della ricetta
      * @param category        la categoria di piatto associato alla ricetta
      * @param steps           gli step di preparazione della ricetta
+     * @throws InvalidInputException se almeno uno dei valori passati al costruttore non è valido
      */
     public Recipe(String title, String description, int timePreparation, int timeToBeCooked, int numberPortions,
             int valutation,

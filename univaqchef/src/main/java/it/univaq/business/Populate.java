@@ -3,7 +3,7 @@ package it.univaq.business;
 import java.util.ArrayList;
 import java.util.List;
 
-import it.univaq.exceptions.InvalidInputException;
+import it.univaq.exceptions.*;
 import it.univaq.model.Allergy;
 import it.univaq.model.BaseRecipe;
 import it.univaq.model.Difficulty;
@@ -29,12 +29,12 @@ import it.univaq.model.TraditionalRecipe;
 public class Populate {
 
         /**
-         * Metodo per popolare il sistema
+         * Metodo per popolare il sistema con degli esempi
          * 
          * @param recipeRepo     la repository per le ricette
          * @param ingredientRepo la repository per gli ingredienti
          */
-         public static void popola(RecipeRepository recipeRepo, IngredientRepository ingredientRepo)  throws InvalidInputException {
+         public static void popola(RecipeRepository recipeRepo, IngredientRepository ingredientRepo)  throws InvalidInputException,DuplicatedElementException,SaveErrorException {
          
         // /**
         // * Qui non so se è meglio inserire tutto il metodo popola in un try-catch
@@ -654,7 +654,7 @@ addIngredientRecipe(r22, i61, 1);   // sale, pizzico
         5, Difficulty.MEDIUM, PlateCategory.SECOND_COURSE, Region.CAMPANIA,
         "Piatto simbolo della cucina campana e mediterranea, famoso in tutto il mondo per la sua ricchezza di sapori.",
         "Aglianico del Vulture o Chianti Classico");
-        add(r25, i26, 900); // melanzane, g
+        addIngredientRecipe(r25, i26, 900); // melanzane, g
         addIngredientRecipe(r25, i22, 0.6); // passata di pomodoro, l
         addIngredientRecipe(r25, i28, 1);   // aglio, spicchio
         addIngredientRecipe(r25, i63, 1);   // basilico, q.b.addIngredientRecipe(r25, i14, 250); // mozzarella, g
@@ -683,6 +683,14 @@ addIngredientRecipe(r22, i61, 1);   // sale, pizzico
         recipeRepo.save(ricettario);
         
         }
+/**
+ * Metodo privato ausiliario per la creazione dell'IngredientRecipe relativo ai singoli Ingredient in modo che
+ * ci sia la distinzione tra l'ingrediente che continua a vivere autonomamente nel programma e l'ingrediente nella ricetta
+ * @param recipe la ricetta specificata
+ * @param ingredient l'ingrediente specificato
+ * @param quantity la quantità specificata
+ * @throws InvalidInputException se l'input dato dall'utente è errato
+ */
 private static void addIngredientRecipe(BaseRecipe recipe,Ingredient ingredient,double quantity) throws InvalidInputException{
         recipe.getListIngredients().add(new IngredientRecipe(ingredient,quantity));
  

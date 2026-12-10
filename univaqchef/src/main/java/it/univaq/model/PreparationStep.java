@@ -56,7 +56,8 @@ public int getTime(){
 }
 /**
  * Metodo setter per la descrizione nello step
- * @param descrizione la descrizione dello step
+ * @param description la descrizione dello step
+ * @throws InvalidInputException se il valore passato è vuoto
  */
 public void setDescription(String description) throws InvalidInputException{
     if(description==null||description.isBlank()){
@@ -66,7 +67,8 @@ public void setDescription(String description) throws InvalidInputException{
 }
 /**
  * Metodo setter per il numero d'ordine dello step
- * @param ordine il numero d'ordine dello step
+ * @param order il numero d'ordine dello step
+ * @throws InvalidInputException se il valore dell'ordine è <=o
  */
 public void setOrderNumber(int order) throws InvalidInputException{
     if(order<=0){
@@ -77,10 +79,11 @@ this.orderNumber=order;
 }
 /**
  * Metodo setter per il tempo impiegato per lo step
- * @param tempo il tempo da impiegare
+ * @param time il tempo da impiegare per la realizzazione dello step
+ * @throws InvalidInputException se il valore del tempo è <=0
  */
 public void setTime(int time) throws InvalidInputException{
-    if(time<0){
+    if(time<=0){
         throw new InvalidInputException("Il tempo dello step non può essere negativo","time");
     }
     this.time=time;

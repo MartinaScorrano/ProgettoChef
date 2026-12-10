@@ -11,12 +11,11 @@ public class IngredientRecipe {
     private double quantity;
 
     /**
-     * Costruttore che istanzia un ingrediente nel contesto di una ricetta
-     * ha un Ingrediente e una quantità
+     * Costruttore della classe IngredientRecipe
      * 
-     * @param ingredient
-     * @param quantity
-     * @throws InvalidInputException
+     * @param ingredient l'ingrediente associato alla ricetta
+     * @param quantity la quantità dell'ingrediente
+     * @throws InvalidInputException se gli input sono vuoti
      */
     public IngredientRecipe(Ingredient ingredient, double quantity) throws InvalidInputException {
         if (ingredient == null) { throw new InvalidInputException("L'ingrediente non può essere vuoto."); }
@@ -27,7 +26,7 @@ public class IngredientRecipe {
     /**
      * Getter per l'ingrediente nel contesto di una ricetta
      * 
-     * @return
+     * @return l'ingrediente della ricetta
      */
     public Ingredient getIngredient() {
         return this.ingredient;
@@ -36,7 +35,7 @@ public class IngredientRecipe {
     /**
      * Getter per la quantità relativa ad un ingrediente relativo ad una ricetta
      * 
-     * @return
+     * @return la quantità dell'ingrediente
      */
     public double getQuantity() {
         return this.quantity;
@@ -44,10 +43,9 @@ public class IngredientRecipe {
 
     /**
      * Metodo setter che setta la quantità di un ingrediente nel contesto
-     * di una ricetta, usato anche nel costruttore
-     * 
-     * @param quantity
-     * @throws InvalidInputException
+     * di una ricetta
+     * @param quantity la quantità dell'ingrediente
+     * @throws InvalidInputException se la quantità è vuota
      */
     public void setQuantity(double quantity) throws InvalidInputException {
         if (quantity <= 0) {

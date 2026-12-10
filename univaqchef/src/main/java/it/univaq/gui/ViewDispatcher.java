@@ -5,8 +5,10 @@ import it.univaq.model.UserProfile;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import it.univaq.business.LoggerService;
 
 /**
  * Classe ViewDispatcher che si occupa di gestire la navigazione nel sistema
@@ -101,8 +103,12 @@ public class ViewDispatcher {
     }
 
 	public void renderError(Exception e) {
-		e.printStackTrace();
-		System.exit(1);
+		LoggerService.getInstance().error("Errore nel cambio di schermata");
+		Alert alert=new Alert(Alert.AlertType.ERROR);
+		alert.setHeaderText("Errore");
+		alert.setContentText("Impossibile completare l'operazione");
+		alert.showAndWait();
+
 	}
 
 

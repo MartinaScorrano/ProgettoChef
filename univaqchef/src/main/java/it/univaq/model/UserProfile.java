@@ -1,6 +1,7 @@
 package it.univaq.model;
 
 import java.util.List;
+import it.univaq.exceptions.InvalidInputException;
 
 /**
  * Classe UserProfile utilizzata per la creazione del profilo utente
@@ -12,6 +13,7 @@ public class UserProfile {
     public List<TypeDiet> typeDiet;
     public int numberOfPeople;
     public List<Ingredient> sweetTreats;
+    private static final int MAX_PEOPLE=15;
 
     /**
      * Metodo costruttore della classe UserProfile
@@ -25,15 +27,15 @@ public class UserProfile {
      *                       il numbero di persone predefinito)
      * @param sweetTreats    la lista degli ingredienti particolarmente amati
      *                       dall'utente
-     * @return una nuova istanza di UserProfile
+     * @throws InvalidInputExcdeption se almeno uno dei valori nel costruttore è non valido
      */
     public UserProfile(String name, String surname, List<Allergy> allergies, List<TypeDiet> typeDiet,
-            int numberOfPeople, List<Ingredient> sweetTreats) {
-        this.name = name;
-        this.surname = surname;
+            int numberOfPeople, List<Ingredient> sweetTreats)throws InvalidInputException {
+        setName(name);
+        setSurname(surname);
         this.allergies = allergies;
         this.typeDiet = typeDiet;
-        this.numberOfPeople = numberOfPeople;
+        setNumberOfPeople(numberOfPeople);
         this.sweetTreats = sweetTreats;
     }
 
@@ -115,29 +117,45 @@ public class UserProfile {
     /**
      * Metodo setter per il nome dell'utente
      * 
-     * @param nome il nome dell'utente
+     * @param name il nome dell'utente
+     * @throws InvalidInputException se il nome è vuoto
      */
-    public void setName(String nome) {
-        this.name = nome;
+    public void setName(String name) throws InvalidInputException{
+        if(name==null || name.isBlank()){
+            throw new InvalidInputException("Il nome non può essere vuoto","name");
+        }
+        this.name=name;
     }
 
     /**
      * Metoo setter per il cognome dell'utente
      * 
-     * @param cognome il cognome dell'utente
+     * @param surname il cognome dell'utente
+     * @throws InvalidInputException se il cognome è vuoto
      */
-    public void setSurname(String cognome) {
-        this.surname = cognome;
+    public void setSurname(String surname) throws InvalidInputException{
+        if(surname==null||surname.isBlank()){
+            throw new InvalidInputException("Il cognome non può essere vuoto","surname");
+        }
+        this.surname=surname;
+        
     }
 
     /**
      * Metodo setter per il numero di persone
      * 
-     * @param numero il numero di persone che compongono il nucleo familiare
+     * @param number il numero di persone che compongono il nucleo familiare
      *               dell'utente
+     * @throws InvalidInputException se il numero è <=0 oppure supera il valore massimo settato
      */
-    public void setNumberOfPeople(int numero) {
-        this.numberOfPeople = numero;
+    public void setNumberOfPeople(int number) throws InvalidInputException{
+        if(number<=0){
+            throw new InvalidInputException("Il numero di persone deve essere positivo","numberOfPeople");
+        }
+        if(number>MAX_PEOPLE){
+            throw new InvalidInputException("Mi dispiace ma il ricettario non è progettato per sfamare così tanti invitati! Vi conviene andare al ristorante!","numberOfPeople");
+        }
+        this.numberOfPeople=number;
     }
 
 }
