@@ -1,22 +1,23 @@
 package it.univaq.model;
+import it.univaq.exceptions.InvalidInputException;
 /**
  * Classe PreparationStep utilizzata per la creazione degli step di 
  * preparazione legati alle ricette
  */
 public class PreparationStep {
-    public int orderNumber;
-    public String description;
-    public int time;
+    private int orderNumber;
+    private String description;
+    private int time;
 /**
  * Metodo costruttore della classe PreparationSteo
  * @param orderNumber il numero d'ordine associato allo step
  * @param description la descrizione dei passi da seguire in quello step
  * @param time il tempo necessario al completamento della task nello step
  */
-public PreparationStep(int orderNumber,String description,int time){
-    this.orderNumber=orderNumber;
-    this.description=description;
-    this.time=time;
+public PreparationStep(int orderNumber,String description,int time) throws InvalidInputException{
+    setOrderNumber(orderNumber);
+    setDescription(description);
+    setTime(time);
 }
 @Override
 public String toString(){
@@ -57,22 +58,32 @@ public int getTime(){
  * Metodo setter per la descrizione nello step
  * @param descrizione la descrizione dello step
  */
-public void setDescritpio(String descrizione){
-    this.description=descrizione;
+public void setDescription(String description) throws InvalidInputException{
+    if(description==null||description.isBlank()){
+        throw new InvalidInputException("La descrizione dello step non può essere vuota","description");
+    }
+    this.description=description;
 }
 /**
  * Metodo setter per il numero d'ordine dello step
  * @param ordine il numero d'ordine dello step
  */
-public void setOrderNumber(int ordine){
-    this.orderNumber=ordine;
+public void setOrderNumber(int order) throws InvalidInputException{
+    if(order<=0){
+        throw new InvalidInputException("Il numero dell'ordine deve essere maggiore di 0","orderNumber");
+        
+}
+this.orderNumber=order;
 }
 /**
  * Metodo setter per il tempo impiegato per lo step
  * @param tempo il tempo da impiegare
  */
-public void setTime(int tempo){
-    this.time=tempo;
+public void setTime(int time) throws InvalidInputException{
+    if(time<0){
+        throw new InvalidInputException("Il tempo dello step non può essere negativo","time");
+    }
+    this.time=time;
 }
 }
 

@@ -6,6 +6,8 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import it.univaq.exceptions.*;
+import java.time.LocalDate;
 /**
  * Classe WeeklyPlan utilizzata per la creazione di piani settimanali
  */
@@ -14,26 +16,23 @@ public class WeeklyPlan  {
     private final Map<DayOfWeek, Map<Meal, List<BaseRecipe>>> plan;
     private Set<Allergy> allergies;
 
-    public WeeklyPlan(LocalDate startDate) {
-         if (startDate == null) {
-        throw new IllegalArgumentException(
-            "Data di inizio non valida."
-        );
+   public WeeklyPlan(LocalDate startDate) throws InvalidInputException{
+    if(startDate==null){
+        throw new InvalidInputException("La data di inzio del piano non può essere nulla","startDate");
     }
-
-    if (startDate.getDayOfWeek() != DayOfWeek.MONDAY) {
-        throw new IllegalArgumentException(
-            "Il piano deve iniziare da lunedì."
-        );
+    if(startDate.getDayOfWeek()!=DayOfWeek.MONDAY){
+        throw new InvalidInputException("Il paino deve inziare dal lunedì","startDate");
     }
-
+    if(!(startDate.equals(LocalDate.now()))){
+        throw new InvalidInputException("Il piano non può iniziare da una data passata","startDate");
+    }
     this.startDate = startDate;
     this.plan = new EnumMap<>(DayOfWeek.class);
 
     solEmptyPlan();
     }
 
-    private void solEmptyPlan() {
+    private void solEmptyPlan()throws InvalidInputException {
         for (DayOfWeek day : DayOfWeek.values()) {
             Map<Meal, List<BaseRecipe>> mealMap = new EnumMap<>(Meal.class);
             for (Meal meal : Meal.values()) {

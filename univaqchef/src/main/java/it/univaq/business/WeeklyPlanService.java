@@ -10,6 +10,7 @@ import it.univaq.model.BaseRecipe;
 import it.univaq.model.Meal;
 import it.univaq.model.UserProfile;
 import it.univaq.model.WeeklyPlan;
+import it.univaq.exceptions.InvalidInputException;
 /**
  * Classe WeeklyPlan utilizzata per la gestione di tutti i servizi legati 
  * al piano settimanale
@@ -38,11 +39,11 @@ public class WeeklyPlanService {
      *         false se la ricetta non esiste
      *         nella repository.
      */
-    public boolean assignRecipeToPlan(WeeklyPlan piano, BaseRecipe recipe, Meal meal, DayOfWeek day) {
+    public boolean assignRecipeToPlan(WeeklyPlan piano, BaseRecipe recipe, Meal meal, DayOfWeek day) throws InvalidInputException {
 
         if (piano == null || recipe == null || meal == null || day == null) {
 
-            throw new IllegalArgumentException("Parametri non validi");
+            throw new IllegalArgumentException("Piano,ricetta,pasto e giorno non possono essere vuoti");
         }
 
         if (!recipeRepo.getAllRecipe().contains(recipe)) {
@@ -55,9 +56,9 @@ public class WeeklyPlanService {
     /**
      * Rimuove una ricetta dal piano settimanale.
      */
-    public boolean removeRecipeFromWeeklyPlan(WeeklyPlan piano, BaseRecipe recipe, Meal meal, DayOfWeek day) {
+    public boolean removeRecipeFromWeeklyPlan(WeeklyPlan piano, BaseRecipe recipe, Meal meal, DayOfWeek day) throws InvalidInputException{
         if (piano == null || recipe == null || meal == null || day == null) {
-            throw new IllegalArgumentException("Parametri non validi");
+            throw new InvalidInputException("Piano,ricetta,pasto e giorno non possono essere vuoti");
         }
         return piano.removeRecipe(day, meal, recipe);
     }
@@ -66,10 +67,10 @@ public class WeeklyPlanService {
      * Restituisce il numero di ricette
      * assegnate a un determinato pasto.
      */
-    public int countRecipesPerMeal(WeeklyPlan piano, Meal meal, DayOfWeek day) {
+    public int countRecipesPerMeal(WeeklyPlan piano, Meal meal, DayOfWeek day)throws InvalidInputException {
 
         if (piano == null || meal == null || day == null) {
-            throw new IllegalArgumentException("Parametri non validi");
+            throw new InvalidInputException("Piano,ricetta,pasto e giorno non possono essere vuoti");
         }
 
         return piano.getRecipes(day, meal).size();
@@ -107,7 +108,7 @@ public class WeeklyPlanService {
      * Metodo per la duplicazione di un piano settimanale
      */
 
-    public WeeklyPlan duplicateWeeklyPlan(WeeklyPlan piano, LocalDate newStartDate) {
+    public WeeklyPlan duplicateWeeklyPlan(WeeklyPlan piano, LocalDate newStartDate)throws InvalidInputException {
         WeeklyPlan pianoDuplicato = new WeeklyPlan(newStartDate);
         for (DayOfWeek day : DayOfWeek.values()) {
             for (Meal meal : Meal.values()) {
