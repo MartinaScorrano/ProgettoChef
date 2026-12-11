@@ -1,6 +1,7 @@
 package it.univaq.gui;
 import java.io.IOException;
 
+import it.univaq.business.LoggerService;
 import it.univaq.model.UserProfile;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -8,14 +9,13 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
-import it.univaq.business.LoggerService;
 
 /**
  * Classe ViewDispatcher che si occupa di gestire la navigazione nel sistema
  * e il cambio delle schermate(viste) sui file FXML.
  * ViewDispatcher
  */
-public class ViewDispatcher {
+public class ViewDispatcher implements AlertInterface{
     private static final String RESOURCE_BASE = "/viste/";
 	private static final String FXML_SUFFIX = ".fxml";
 
@@ -23,13 +23,19 @@ public class ViewDispatcher {
 
 	private Stage stage;
 	private BorderPane layout;
+	private UserProfile user;
 
 	private ViewDispatcher() {
 	}
 	public static ViewDispatcher getInstance() {
 		return instance;
 	}
-	public void start(Stage stage) throws ViewException{
+	/**
+	 * Metodo per avviare l'applicazione fornendo l'interfaccia di benvenuto
+	 * @param stage lo stage fornito da JavaFx
+	 * @throws ViewException
+	 */
+	public void welcomeView(Stage stage) throws ViewException{
 		this.stage=stage;
 		Parent welcomeView=loadView("welcome").getView();
 		Scene scene=new Scene(welcomeView);
@@ -37,40 +43,45 @@ public class ViewDispatcher {
 		stage.show();
 
 	}
-	public void showAccessView(Stage stage){
-		try {
-			Parent accessView=loadView("logIn").getView();
-			stage.getScene().setRoot(accessView);
-			
-		} catch (ViewException e) {
-			renderError(e);
-		}
-
-	}
+	
 	public void showRegistrationView(Stage stage){
 		try {
-			Parent registrationView=loadView("registration").getView();
-			stage.getScene().setRoot(registrationView);
-			
+			Parent registrationView=loadView("logIn").getView();
+			Scene scene=new Scene(registrationView);
+			stage.setScene(scene);
 		} catch (ViewException e) {
 			renderError(e);
 		}
 
 	}
-
-
-
-	public void loggedIn(UserProfile utente) {
+	public void showAccessView(Stage stage){
 		try {
-			View<UserProfile> layoutView = loadView("layout");
-			layoutView.getController().initializeData(utente);
-		layout = (BorderPane) layoutView.getView();
-		renderView("welcomeLPO", utente);
-		if (getClass().getResource(RESOURCE_BASE + "styles.css") != null) {
-				scene.getStylesheets().add(getClass().getResource(RESOURCE_BASE + "styles.css").toExternalForm());
-			}
+			Parent accessView=loadView("access").getView();
+			Scene scene=new Scene(accessView);
+			stage.setScene(scene);
+		} catch (ViewException e) {
+			renderError(e);
+		}
+	}
 
-		stage.setScene(new Scene(layout));
+
+
+	public void loggedIn(UserProfile user) {
+		this.user=user;
+		try {
+			View<UserProfile> layoutView=loadView("layout");
+			DataInitializable<UserProfile> layoutController=layoutView.getController();
+			layout=(BorderPane) layoutView.getView();
+			renderView("welcomeLPO",user);
+			Scene scene=new Scene(layout);
+			scene.getStylesheets().add(
+                    getClass().getResource(
+                            RESOURCE_BASE + "styles.css"
+                    ).toExternalForm()
+            );
+			stage.setScene(scene);
+			stage.show();
+
 		} catch (ViewException e) {
 			renderError(e);
 		}
@@ -122,5 +133,8 @@ public class ViewDispatcher {
 			throw new ViewException(ex);
 		}
 	}
+public UserProfile getUser(){
+	return user;
+}
 }
     

@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <left>
+      <VBox prefHeight="400.0" prefWidth="297.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Filtra le ricette per:" underline="true">
+               <padding>
+                  <Insets left="5.0" top="5.0" />
+               </padding>
+               <font>
+                  <Font name="Avenir Black Oblique" size="13.0" />
+               </font>
+            </Label>
+            <Label text="Categoria piatto">
+               <graphic>
+                  <ComboBox fx:id="comboCategory" prefHeight="26.0" prefWidth="142.0">
+                     <opaqueInsets>
+                        <Insets left="5.0" />
+                     </opaqueInsets>
+                  </ComboBox>
+               </graphic>
+               <VBox.margin>
+                  <Insets left="10.0" top="20.0" />
+               </VBox.margin>
+            </Label>
+            <Label text="Difficoltà">
+               <graphic>
+                  <ComboBox fx:id="comboDifficulty" prefHeight="26.0" prefWidth="143.0" />
+               </graphic>
+               <VBox.margin>
+                  <Insets left="10.0" top="20.0" />
+               </VBox.margin>
+            </Label>
+            <Label text="Tempo max">
+               <graphic>
+                  <Slider fx:id="sliderTimeMax" blockIncrement="5.0" max="300.0" min="5.0" />
+               </graphic>
+               <VBox.margin>
+                  <Insets left="10.0" top="20.0" />
+               </VBox.margin>
+            </Label>
+            <Label text="Allergeni">
+               <VBox.margin>
+                  <Insets left="10.0" top="20.0" />
+               </VBox.margin>
+               <graphic>
+                  <ListView fx:id="listViewAllergy" prefHeight="107.0" prefWidth="200.0" />
+               </graphic>
+            </Label>
+            <Label text="Ingredienti">
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+               <graphic>
+                  <ListView fx:id="listViewIngredient" prefHeight="116.0" prefWidth="200.0">
+                     <padding>
+                        <Insets top="80.0" />
+                     </padding>
+                  </ListView>
+               </graphic>
+               <padding>
+                  <Insets left="10.0" top="20.0" />
+               </padding>
+            </Label>
+            <Label text="Calorie max">
+               <padding>
+                  <Insets left="10.0" top="20.0" />
+               </padding>
+               <graphic>
+                  <Slider fx:id="sliderMaxCalories" max="4000.0" />
+               </graphic>
+            </Label>
+            <Label text="Calorie min">
+               <graphic>
+                  <Slider fx:id="sliderMinCalories" />
+               </graphic>
+               <padding>
+                  <Insets left="10.0" top="20.0" />
+               </padding>
+            </Label>
+            <Button fx:id="buttonResetFilters" mnemonicParsing="false" text="Reset">
+               <VBox.margin>
+                  <Insets left="10.0" top="50.0" />
+               </VBox.margin>
+            </Button>
+         </children>
+         <opaqueInsets>
+            <Insets left="10.0" />
+         </opaqueInsets>
+      </VBox>
+   </left>
+   <center>
+      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Le ricette">
+               <padding>
+                  <Insets top="40.0" />
+               </padding>
+               <font>
+                  <Font name="Avenir Next Demi Bold" size="13.0" />
+               </font>
+               <graphic>
+                  <TableView fx:id="tableBaseRecipe" prefHeight="200.0" prefWidth="601.0">
+                    <columns>
+                      <TableColumn fx:id="columnTitle" prefWidth="75.0" text="Titolo" />
+                        <TableColumn fx:id="columnDescription" prefWidth="75.0" text="Descrizione" />
+                        <TableColumn fx:id="columnTimePreparation" prefWidth="75.0" text="Minuti preparazione" />
+                        <TableColumn fx:id="columnTimeToBeCooked" prefWidth="75.0" text="Minuti cottura" />
+                        <TableColumn fx:id="columnNumerPortions" prefWidth="75.0" text="Numero porzioni" />
+                        <TableColumn fx:id="columnValutation" prefWidth="75.0" text="Valutazione" />
+                        <TableColumn fx:id="columnDifficulty" prefWidth="75.0" text="Difficoltà" />
+                        <TableColumn fx:id="columnCategory" prefWidth="75.0" text="Categoria" />
+                    </columns>
+                  </TableView>
+               </graphic>
+            </Label>
+            <Label text="Ricette consigliate in base al tuo profilo">
+               <padding>
+                  <Insets top="20.0" />
+               </padding>
+               <font>
+                  <Font name="Avenir Next Demi Bold" size="13.0" />
+               </font>
+               <graphic>
+                  <TableView prefHeight="144.0" prefWidth="301.0">
+                     <columns>
+                        <TableColumn fx:id="columnCustomTitle" prefWidth="75.0" text="Titolo" />
+                        <TableColumn fx:id="columnCustomDescription" prefWidth="75.0" text="Descrizione" />
+                        <TableColumn fx:id="columnCustomValutation" prefWidth="75.0" text="Valutazione" />
+                        <TableColumn fx:id="columnCustonDifficulty" prefWidth="75.0" text="Difficoltà" />
+                     </columns>
+                  </TableView>
+               </graphic>
+            </Label>
+            <Label text="Ricette filtrate">
+               <graphic>
+                  <TableView prefHeight="200.0" prefWidth="151.0">
+                    <columns>
+                        <TableColumn fx:id="columnFilteredTitle" prefWidth="75.0" text="Titolo" />
+                        <TableColumn fx:id="columnFilteredDescription" prefWidth="75.0" text="Descrizione" />
+                    </columns>
+                  </TableView>
+               </graphic>
+               <font>
+                  <Font name="Avenir Next Demi Bold" size="13.0" />
+               </font>
+               <padding>
+                  <Insets top="20.0" />
+               </padding>
+            </Label>
+         </children>
+         <padding>
+            <Insets left="10.0" />
+         </padding>
+      </VBox>
+   </center>
+   <right>
+      <ScrollPane prefHeight="400.0" prefWidth="380.0" BorderPane.alignment="CENTER">
+         <content>
+            <Separator orientation="VERTICAL" />
+         </content>
+      </ScrollPane>
+   </right>
+   <top>
+      <MenuBar BorderPane.alignment="CENTER">
+        <menus>
+          <Menu mnemonicParsing="false" text="Profilo">
+            <items>
+              <MenuItem mnemonicParsing="false" text="Close" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="Ricettario">
+            <items>
+              <MenuItem mnemonicParsing="false" text="Delete" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="I tuoi piani">
+            <items>
+              <MenuItem mnemonicParsing="false" text="About" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
+   </top>
+</BorderPane>

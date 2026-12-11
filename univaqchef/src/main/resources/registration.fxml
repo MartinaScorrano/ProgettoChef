@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <BorderPane fx:id="borderPaneIntroduction" prefHeight="200.0" prefWidth="200.0">
+         <top>
+            <Label text="Creazione profilo" textFill="#c37735" BorderPane.alignment="CENTER">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Label>
+         </top>
+         <bottom>
+            <HBox fx:id="hBoxButton" BorderPane.alignment="CENTER">
+               <children>
+                  <Button fx:id="buttonBackward" mnemonicParsing="false" onAction="#handleBack" text="Indietro" />
+                  <Button fx:id="buttonForward" mnemonicParsing="false" onAction="#handleNext" text="Avanti" />
+               </children>
+            </HBox>
+         </bottom>
+         <center>
+            <StackPane prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+               <children>
+                  <VBox fx:id="step1Pane" alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="30.0" visible="false">
+                     <children>
+                        <Label text="Benvenuto! Compila i seguenti campi per creare il tuo profilo" textFill="#e47200">
+                           <font>
+                              <Font name="Baskerville" size="24.0" />
+                           </font>
+                        </Label>
+                        <Label text="Nome" underline="true">
+                           <graphic>
+                              <TextField fx:id="textName" />
+                           </graphic>
+                        </Label>
+                        <Label text="Cognome" textAlignment="RIGHT" underline="true">
+                           <graphic>
+                              <TextField fx:id="textSurname" />
+                           </graphic>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets top="20.0" />
+                     </padding>
+                  </VBox>
+                  <VBox fx:id="step2Pane" alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="30.0">
+                     <children>
+                        <Label text="Continua la personalizzazione..." textFill="#e47200">
+                           <font>
+                              <Font name="Baskerville" size="24.0" />
+                           </font>
+                        </Label>
+                        <Label text="Tipo di dieta" underline="true">
+                           <graphic>
+                              <ComboBox fx:id="comboDiet" prefWidth="150.0" />
+                           </graphic>
+                        </Label>
+                        <Label text="Allergie" underline="true">
+                           <graphic>
+                              <ComboBox fx:id="comboAllergy" prefWidth="150.0" />
+                           </graphic>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets top="20.0" />
+                     </padding>
+                  </VBox>
+                  <VBox fx:id="step3Pane" alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="30.0" visible="false">
+                     <children>
+                        <Label text="Quasi finito..." textFill="#e47200">
+                           <font>
+                              <Font name="Baskerville" size="24.0" />
+                           </font>
+                        </Label>
+                        <Label text="Numero di persone" underline="true">
+                           <graphic>
+                              <Spinner fx:id="spinnerNPeople" />
+                           </graphic>
+                        </Label>
+                        <Label text="I tuoi preferiti" underline="true" />
+                     </children>
+                     <padding>
+                        <Insets top="20.0" />
+                     </padding>
+                  </VBox>
+               </children>
+            </StackPane>
+         </center>
+      </BorderPane>
+   </children>
+</StackPane>

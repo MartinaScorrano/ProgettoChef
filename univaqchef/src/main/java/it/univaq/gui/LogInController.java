@@ -16,11 +16,12 @@ import javafx.scene.control.TextField;
 public class LogInController implements AlertInterface{
     @FXML TextField textName;
     @FXML TextField textSurname;
+
 private final UserProfileRepository repo=new UserProfileRepository();
 @FXML
 private void verifyAccess(){
-    String nome=textName.getText().trim();
-    String cognome=textSurname.getText().trim();
+    String name=textName.getText().trim();
+    String surname=textSurname.getText().trim();
 
 if(nome.isEmpty()||cognome.isEmpty()){
     showAlarm("Errore","Attenzione: i campi 'nome' e 'cognome' sono obbligatori.Non puoi lasciarli vuoti",Alert.AlertType.WARNING);

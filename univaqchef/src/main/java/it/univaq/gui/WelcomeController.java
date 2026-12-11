@@ -8,24 +8,12 @@ import javafx.scene.control.Button;
 
 
 public class WelcomeController {
-    @FXML private Button buttonAccedi;
-    @FXML private Button buttonRegistrati;
 @FXML
-    private void accedi(){
-        try {
-            Parent vista=FXMLLoader.load(getClass().getResource("/logIn.fxml"));
-            buttonAccedi.getScene().setRoot(vista);
-            
-        } catch (IOException e) {
-
-        }
+    private void access(){
+        ViewDispatcher.getInstance().showAccessView();
 }
 @FXML 
-private void registrati(){
-    try {
-        Parent vista=FXMLLoader.load(getClass().getResource("/registrati.fxml"));
-        buttonRegistrati.getScene().setRoot(vista);
-    } catch (IOException e) {
-    }
+private void registration(){
+    ViewDispatcher.getInstance().showRegistrationView(stage);;
 }
 }
