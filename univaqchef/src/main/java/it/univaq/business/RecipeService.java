@@ -11,8 +11,11 @@ import it.univaq.model.IngredientRecipe;
 import it.univaq.model.Measurement;
 import it.univaq.model.UserProfile;
 import it.univaq.model.PlateCategory;
+import it.univaq.model.IngredientCategory;
 import it.univaq.model.Difficulty;
 import it.univaq.model.Allergy;
+import it.univaq.model.TypeDiet;
+
 
 /**
  * Classe RecipeService utilizzata al fine di modellare tutti i servizi
@@ -21,7 +24,7 @@ import it.univaq.model.Allergy;
 public class RecipeService {
     private final RecipeRepository recipeRepo;
     private final int MAX_PEOPLE=15;
-    private static final double lowCalRecipe;
+    private static final double lowCalRecipe=255.5;
 
     /**
      * Metodo costruttore della classe RecipeService
@@ -232,6 +235,24 @@ public List<BaseRecipe> ricetteRealizzabili(List<Ingredient> ingredientiDisponib
         .allMatch(i -> ingredientiDisponibili.contains(i.getIngredient()));
 
         return presenti;
+    };
+
+    return recipeRepo.filterRecipe(criterio);
+}
+
+/**
+ * Metodo che controlla le ricette a cui manchino degli ingredienti tra quelli già disponibili.
+ * @param ingredientiDisponibili la lista di ingredienti che abbiamo già.
+ * @param maxMancanti il massimo numero di ingredienti mancanti per ricetta.
+ */
+
+public List<BaseRecipe> ricetteConIngredientiMancanti(List<Ingredient> ingredientiDisponibili, int maxMancanti) {
+    FilterCriterion<BaseRecipe> criterio = r -> {
+        long massimo = r.getListIngredients().stream()
+        .filter(i -> !ingredientiDisponibili.contains(i.getIngredient()))
+        .count();
+
+        return massimo <= maxMancanti;
     };
 
     return recipeRepo.filterRecipe(criterio);
