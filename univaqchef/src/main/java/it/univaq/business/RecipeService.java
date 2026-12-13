@@ -21,6 +21,7 @@ import it.univaq.model.Allergy;
 public class RecipeService {
     private final RecipeRepository recipeRepo;
     private final int MAX_PEOPLE=15;
+    private static final double lowCalRecipe;
 
     /**
      * Metodo costruttore della classe RecipeService
@@ -167,11 +168,52 @@ public List<BaseRecipe> massimoTempoDiPrep(int maxTemp) throws InvalidInputExcep
     return recipeRepo.filterRecipe(criterio);
 }
 
+/**
+ * Metodo privato ausiliario per controllare se la dieta dell'utente è compatibile con il suggerimento fornito.
+ * @param recipe per la ricetta da suggerire
+ * @param diet le diete dell'utente
+ */
+
+private boolean isCompatible(BaseRecipe recipe, TypeDiet diet) {
+    switch (diet) {
+        case OMNIVORE:
+            return true;
+        case GLUTEN_FREE:
+           return !recipe.getAllergens().contains(Allergy.GLUTEN);
+        case NO_NICKEL:
+          return !recipe.getAllergens().contains(Allergy.NICKEL);
+        case VEGAN:
+          return recipe.getListIngredients().stream()
+          .noneMatch(r -> r.getIngredient().getCategory() == IngredientCategory.MEAT ||
+                          r.getIngredient().getCategory() == IngredientCategory.SEAFOOD ||
+                          r.getIngredient().getCategory() == IngredientCategory.DAIRY ||
+                          r.getIngredient().getCategory() == IngredientCategory.EGGS);
+        case VEGETARIAN:
+            return recipe.getListIngredients().stream()
+            .noneMatch(r -> r.getIngredient().getCategory() == IngredientCategory.MEAT ||
+                            r.getIngredient().getCategory() == IngredientCategory.SEAFOOD);
+        case LACTOSE_FREE:
+            return !recipe.getAllergens().contains(Allergy.DAIRY);
+        case LOW_CALORIES:
+            return recipe.getCalories() <= lowCalRecipe;
+        default:
+            return false;
+    }
+}
+/**
+ * Metodo per il suggerimento di una ricetta secondo le allergie dell'utente
+ * @param profile il profilo dell'utente da cui specificare le allergie
+ */
+
 public List<BaseRecipe> suggerimentoCompatibile(UserProfile profile) {
    FilterCriterion<BaseRecipe> criterio = r -> {
-   boolean contiene = profile.getAllergies().stream()
+   boolean contiene1 = profile.getAllergies().stream()
    .noneMatch(a -> r.getAllergens().contains(a));
-   return contiene;
+   
+   boolean contiene2 = profile.getTypeDiet().stream()
+   .allMatch(d -> isCompatible(r, d));
+
+   return contiene1 && contiene2;
    };
 
    return recipeRepo.filterRecipe(criterio);
