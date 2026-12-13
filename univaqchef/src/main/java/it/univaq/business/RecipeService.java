@@ -219,5 +219,22 @@ public List<BaseRecipe> suggerimentoCompatibile(UserProfile profile) {
    return recipeRepo.filterRecipe(criterio);
 
 }
+
+/**
+ * Metodo che suggerisce quali ricette si possono realizzare con gli ingredienti 
+ * già disponibili
+ * @param ingredientiDisponbili la lista di ingredienti che abbiamo già.
+ */
+
+public List<BaseRecipe> ricetteRealizzabili(List<Ingredient> ingredientiDisponibili) {
+    FilterCriterion<BaseRecipe> criterio = r -> {
+        boolean presenti = r.getListIngredients().stream()
+        .allMatch(i -> ingredientiDisponibili.contains(i.getIngredient()));
+
+        return presenti;
+    };
+
+    return recipeRepo.filterRecipe(criterio);
+}
     
 }
