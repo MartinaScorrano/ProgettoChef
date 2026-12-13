@@ -44,9 +44,9 @@ public class ViewDispatcher implements AlertInterface{
 
 	}
 	
-	public void showRegistrationView(Stage stage){
+	public void showRegistrationView(){
 		try {
-			Parent registrationView=loadView("logIn").getView();
+			Parent registrationView=loadView("registration").getView();
 			Scene scene=new Scene(registrationView);
 			stage.setScene(scene);
 		} catch (ViewException e) {
@@ -54,9 +54,9 @@ public class ViewDispatcher implements AlertInterface{
 		}
 
 	}
-	public void showAccessView(Stage stage){
+	public void showAccessView(){
 		try {
-			Parent accessView=loadView("access").getView();
+			Parent accessView=loadView("logIn").getView();
 			Scene scene=new Scene(accessView);
 			stage.setScene(scene);
 		} catch (ViewException e) {
