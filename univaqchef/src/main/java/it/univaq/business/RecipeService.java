@@ -127,7 +127,7 @@ public List<BaseRecipe> filtraggioPerDifficulty(Difficulty difficoltà) {
  */
 
 public List<BaseRecipe> filtraggioPerIngrediente(Ingredient ingredient) {
-    FilterCriterion<BaseRecipe> criterio = r -> r.getListIngredients().contains(ingredient);
+    FilterCriterion<BaseRecipe> criterio = r -> r.containsIngredient(ingredient);
     return recipeRepo.filterRecipe(criterio);
 }
 
@@ -165,6 +165,17 @@ public List<BaseRecipe> massimoTempoDiPrep(int maxTemp) throws InvalidInputExcep
     if (maxTemp <= 0) throw new InvalidInputException("il tempo di preparazione non può essere uguale a 0 negativo");
     FilterCriterion<BaseRecipe> criterio = r -> r.getTimePreparation() <= maxTemp;
     return recipeRepo.filterRecipe(criterio);
+}
+
+public List<BaseRecipe> suggerimentoCompatibile(UserProfile profile) {
+   FilterCriterion<BaseRecipe> criterio = r -> {
+   boolean contiene = profile.getAllergies().stream()
+   .noneMatch(a -> r.getAllergens().contains(a));
+   return contiene;
+   };
+
+   return recipeRepo.filterRecipe(criterio);
+
 }
     
 }
