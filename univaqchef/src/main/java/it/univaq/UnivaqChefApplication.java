@@ -16,7 +16,7 @@ public class UnivaqChefApplication extends Application {
 			try {
 			viewDispatcher.welcomeView(stage);
 			} catch (ViewException e) {
-			renderError(ViewException);
+			viewDispatcher.renderError(e);
 			}
 	
 	}

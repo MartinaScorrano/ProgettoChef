@@ -4,6 +4,7 @@ import it.univaq.business.Populate;
 import it.univaq.business.RecipeRepository;
 import it.univaq.exceptions.InvalidInputException;
 import it.univaq.exceptions.DuplicatedElementException;
+import it.univaq.exceptions.SaveErrorException;
 
 public class Runner {
 
@@ -13,7 +14,7 @@ public class Runner {
 		IngredientRepository iRepo=new IngredientRepository();
 		try {
 			p.popola(rRepo,iRepo);
-		} catch (InvalidInputException | DuplicatedElementException e) {
+		} catch (InvalidInputException | DuplicatedElementException | SaveErrorException e) {
 			System.out.println(e.getMessage());
 		}
 		
