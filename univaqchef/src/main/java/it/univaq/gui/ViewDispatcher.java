@@ -35,7 +35,7 @@ public class ViewDispatcher implements AlertInterface{
 	 * @param stage lo stage fornito da JavaFx
 	 * @throws ViewException
 	 */
-	public void welcomeView(Stage stage) throws ViewException{
+	public void welcomeView(Stage stage) throws ViewException {
 		this.stage=stage;
 		Parent welcomeView=loadView("welcome").getView();
 		Scene scene=new Scene(welcomeView);
