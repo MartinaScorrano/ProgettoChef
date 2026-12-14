@@ -30,7 +30,7 @@ if(name.isEmpty()||surname.isEmpty()){
     return;
 }
 try {
-    UserProfile profile=repo.load();
+    UserProfile profile=repo.load(name,surname);
     if(profile!=null){
         if(profile.getName().equalsIgnoreCase(name) && profile.getSurname().equalsIgnoreCase(surname)){
             ViewDispatcher.getInstance().loggedIn(profile);  

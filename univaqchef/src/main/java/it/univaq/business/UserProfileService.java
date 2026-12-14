@@ -3,11 +3,14 @@ package it.univaq.business;
 import java.io.IOException;
 import java.util.ArrayList;
 
+import it.univaq.exceptions.ElementNotFoundException;
+import it.univaq.exceptions.InvalidInputException;
+import it.univaq.exceptions.LoadErrorException;
+import it.univaq.exceptions.SaveErrorException;
 import it.univaq.model.Allergy;
 import it.univaq.model.Ingredient;
 import it.univaq.model.TypeDiet;
 import it.univaq.model.UserProfile;
-import it.univaq.exceptions.*;
 
 /** 
  * Servizio per la gestione del profilo utente.
@@ -121,8 +124,8 @@ public class UserProfileService {
     * @return il profilo oppure null
     *         se non è ancora stato creato
     */
-    public UserProfile loadProfile() throws IOException,LoadErrorException,ElementNotFoundException {
-    return userRepo.load();
+    public UserProfile loadProfile(UserProfile user) throws IOException,LoadErrorException,ElementNotFoundException {
+    return userRepo.load(user.getName(),user.getSurname());
     }
     
 

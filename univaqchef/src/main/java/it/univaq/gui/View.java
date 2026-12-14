@@ -3,10 +3,11 @@ package it.univaq.gui;
 import javafx.scene.Parent;
 
 public class View<T>{
-    private final Parent view;
-	private final DataInitializable<T> controller;
+    private Parent view;
+	private DataInitializable<T> controller;
 
 	public View(Parent view, DataInitializable<T> controller) {
+		super();
 		this.view = view;
 		this.controller = controller;
 	}
@@ -17,6 +18,12 @@ public class View<T>{
 
 	public DataInitializable<T> getController() {
 		return controller;
+	}
+	public void setView(Parent view){
+		this.view=view;
+	}
+	public void setController(DataInitializable<T> controller){
+		this.controller=controller;
 	}
 	
 

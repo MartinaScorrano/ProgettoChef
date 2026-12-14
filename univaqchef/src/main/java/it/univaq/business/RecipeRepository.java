@@ -4,12 +4,14 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import it.univaq.exceptions.*;
+import it.univaq.exceptions.DuplicatedElementException;
+import it.univaq.exceptions.ElementNotFoundException;
+import it.univaq.exceptions.InvalidInputException;
+import it.univaq.exceptions.SaveErrorException;
 import it.univaq.model.BaseRecipe;
 
 /**
@@ -18,6 +20,11 @@ import it.univaq.model.BaseRecipe;
 public class RecipeRepository extends DataModelSalvabile<List<BaseRecipe>> {
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final List<BaseRecipe> cookBook = new ArrayList<>();
+    private static final RecipeRepository instance=new RecipeRepository();
+
+    public static RecipeRepository getInstance(){
+        return instance;
+    }
 
     @Override
     public void save(List<BaseRecipe> cookBook) throws SaveErrorException{

@@ -5,8 +5,8 @@ import java.io.IOException;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import it.univaq.exceptions.SaveErrorException;
 import it.univaq.model.WeeklyPlan;
-import it.univaq.exceptions.*;
 
 /**
  * Classe WeeklyPlanRepository utilizzata per salvare tutti i piani settimanali
@@ -14,6 +14,11 @@ import it.univaq.exceptions.*;
  */
 public class WeeklyPlanRepository extends DataModelSalvabile<WeeklyPlan> {
     private final ObjectMapper objectMapper = new ObjectMapper();
+    private static final WeeklyPlanRepository instance=new WeeklyPlanRepository();
+
+    public static WeeklyPlanRepository getInstance(){
+        return instance;
+    }
 
     @Override
     public void save(WeeklyPlan weeklyPlan) throws SaveErrorException{

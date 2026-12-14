@@ -16,7 +16,7 @@ import javafx.stage.Stage;
  * ViewDispatcher
  */
 public class ViewDispatcher implements AlertInterface{
-    private static final String RESOURCE_BASE = "/viste/";
+    private static final String RESOURCE_BASE = "/";
 	private static final String FXML_SUFFIX = ".fxml";
 
 	private static ViewDispatcher instance = new ViewDispatcher();
@@ -69,16 +69,12 @@ public class ViewDispatcher implements AlertInterface{
 	public void loggedIn(UserProfile user) {
 		this.user=user;
 		try {
-			View<UserProfile> layoutView=loadView("layout");
+			View<UserProfile> layoutView=loadView("layoutPrincipale");
 			DataInitializable<UserProfile> layoutController=layoutView.getController();
+			layoutController.initializeData(user);
 			layout=(BorderPane) layoutView.getView();
 			renderView("welcomeLPO",user);
 			Scene scene=new Scene(layout);
-			scene.getStylesheets().add(
-                    getClass().getResource(
-                            RESOURCE_BASE + "styles.css"
-                    ).toExternalForm()
-            );
 			stage.setScene(scene);
 			stage.show();
 
@@ -89,32 +85,27 @@ public class ViewDispatcher implements AlertInterface{
 
 	public void logout() {
 			layout = null;
-		renderStartView("welcome", null);
+		renderView("welcome", null);
 	}
 
 	public <T> void renderView(String viewName, T data) {
 		try {
 			View<T> view = loadView(viewName);
 			view.getController().initializeData(data);
+			if(layout==null){
+				stage.setScene(new Scene(view.getView()));
+			}
+			else{
 			layout.setCenter(view.getView());
+			}
 		} catch (ViewException e) {
 			renderError(e);
 		}
 	}
-    public <T> void renderStartView(String viewName,T data){
-        try {
-            View<T> view=loadView(viewName);
-			view.getController().initializeData(data);
-			stage.setScene(new Scene(view.getView()));
-			stage.show();
 
-             } catch (ViewException e) {
-            renderError(e);
-        }
-    }
 
 	public void renderError(Exception e) {
-		LoggerService.getInstance().error("Errore nel cambio di schermata");
+		LoggerService.getInstance().error("Errore nel cambio di schermata",e);
 		Alert alert=new Alert(Alert.AlertType.ERROR);
 		alert.setHeaderText("Errore");
 		alert.setContentText("Impossibile completare l'operazione");
@@ -129,7 +120,7 @@ public class ViewDispatcher implements AlertInterface{
 			Parent parent = (Parent) loader.load();
 			return new View<>(parent, loader.getController());
 
-		} catch (IOException ex) {
+		} catch (IOException |IllegalStateException ex) {
 			throw new ViewException(ex);
 		}
 	}
