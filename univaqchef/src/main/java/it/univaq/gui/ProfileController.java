@@ -6,43 +6,51 @@ import it.univaq.model.UserProfile;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.FlowPane;
+import javafx.scene.control.ListView;
 
 
 public class ProfileController implements DataInitializable<UserProfile>{
-    @FXML private Label nameLabel;
-    @FXML private Label surnameLabel;
-    @FXML private FlowPane dietPane;
-    @FXML private FlowPane allergyPane;
-    @FXML private FlowPane sweetTreatsPane;
-    @FXML private Label numerOfPeopleLabel;
-    @FXML private Button modifyProfile;
-    @FXML private Button uploadPlan;
+    @FXML private Label labelName;
+    @FXML private Label labelSurname;
+    @FXML private ListView<String> listTypeDiet;
+    @FXML private ListView<String> listAllergies;
+    @FXML private ListView<String> listSweetTreats;
+    @FXML private Label labelNumberOfPeople;
+    @FXML private Button buttonModifyProfile;
+    @FXML private Button buttonUploadPlan;
 private UserProfile user;
 @Override
 public void initializeData(UserProfile user){
     this.user=user;
-    nameLabel.setText(user.getName());
-    surnameLabel.setText(user.getSurname());
-    numerOfPeopleLabel.setText(String.valueOf(user.getNumberOfPeople()));
-    for(Allergy a:user.getAllergies()){
-        allergyPane.getChildren().add(new Label(a.toString()));
+    labelName.setText(user.getName());
+    labelSurname.setText(user.getSurname());
+    if(user.getTypeDiet().isEmpty()){
+        listTypeDiet.getItems().add("Nessun elemento");
     }
-    for(TypeDiet d:user.getTypeDiet()){
-        dietPane.getChildren().add(new Label(d.toString()));
+    for(TypeDiet t:user.getTypeDiet()){
+        listTypeDiet.getItems().add(t.toString());
+    }
+    if(user.getAllergies().isEmpty()){
+        listAllergies.getItems().add("Nessun elemento");
+    }
+    for(Allergy a :user.getAllergies()){
+        listAllergies.getItems().add(a.toString());
+    }
+    if(user.getSweetTreats().isEmpty()){
+        listSweetTreats.getItems().add("Nessun elemento");
     }
     for(Ingredient i:user.getSweetTreats()){
-        sweetTreatsPane.getChildren().add(new Label(i.getName()));
+        listSweetTreats.getItems().add(i.getName());
     }
-    
-
+    labelNumberOfPeople.setText(String.valueOf(user.getNumberOfPeople()));
 }
 @FXML
 private void modifyProfile(){
-
-} 
-@FXML 
+    UserProfile user=ViewDispatcher.getInstance().getUser();
+    ViewDispatcher.getInstance().renderView("registration",user);
+}
+@FXML
 private void uploadPlan(){
-
+    
 }
 }
