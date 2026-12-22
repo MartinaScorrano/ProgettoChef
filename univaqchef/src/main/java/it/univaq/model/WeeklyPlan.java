@@ -6,8 +6,8 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import it.univaq.exceptions.*;
-import java.time.LocalDate;
+
+import it.univaq.exceptions.InvalidInputException;
 /**
  * Classe WeeklyPlan utilizzata per la creazione di piani settimanali
  */
@@ -15,6 +15,7 @@ public class WeeklyPlan  {
     private final LocalDate startDate;
     private final Map<DayOfWeek, Map<Meal, List<BaseRecipe>>> plan;
     private Set<Allergy> allergies;
+    private static final int MAX_RECIPE=4;
 
    public WeeklyPlan(LocalDate startDate) throws InvalidInputException{
     if(startDate==null){
@@ -46,9 +47,12 @@ public class WeeklyPlan  {
         return startDate;
     }
 
-    public void addRecipe(DayOfWeek day, Meal meal, BaseRecipe recipe) {
+    public void addRecipe(DayOfWeek day, Meal meal, BaseRecipe recipe) throws InvalidInputException{
         if (day == null || meal == null || recipe == null) {
             return;
+        }
+        if(this.getRecipes(day,meal).size()>=MAX_RECIPE){
+            throw new InvalidInputException("Il massimo consentito è di 4 ricette!");
         }
         this.plan.get(day).get(meal).add(recipe);
     }
