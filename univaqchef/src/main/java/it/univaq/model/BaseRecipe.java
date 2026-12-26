@@ -242,8 +242,10 @@ public abstract class BaseRecipe {
             this.description="";
 
         }
-        this.description=description;
+        else{
+            this.description=description;
     }
+}
 
     /**
      * Metodo setter per il tempo necessario alla preparazione della ricetta.

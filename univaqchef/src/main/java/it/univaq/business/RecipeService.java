@@ -3,18 +3,19 @@ package it.univaq.business;
 import java.util.ArrayList;
 import java.util.List;
 
-import it.univaq.exceptions.*;
+import it.univaq.exceptions.DuplicatedElementException;
+import it.univaq.exceptions.ElementNotFoundException;
 import it.univaq.exceptions.InvalidInputException;
+import it.univaq.model.Allergy;
 import it.univaq.model.BaseRecipe;
+import it.univaq.model.Difficulty;
 import it.univaq.model.Ingredient;
+import it.univaq.model.IngredientCategory;
 import it.univaq.model.IngredientRecipe;
 import it.univaq.model.Measurement;
-import it.univaq.model.UserProfile;
 import it.univaq.model.PlateCategory;
-import it.univaq.model.IngredientCategory;
-import it.univaq.model.Difficulty;
-import it.univaq.model.Allergy;
 import it.univaq.model.TypeDiet;
+import it.univaq.model.UserProfile;
 
 
 /**
@@ -84,19 +85,23 @@ public List<IngredientRecipe> changeNumberOfPortionsDefault(BaseRecipe recipe,Us
  */
 public List<IngredientRecipe> changeNuberOfPortions(BaseRecipe recipe,int number) throws InvalidInputException{
     if(number>MAX_PEOPLE){
-        throw new InvalidInputException("Purtoppo non gestiamo ristoranti!Hai superato il lmite di porzioni consentito!");
+        throw new InvalidInputException("Purtoppo non gestiamo ristoranti!Hai superato il limite di porzioni consentito!");
+    }
+    if(number<0){
+        throw new InvalidInputException("Non possono essere accettati numeri negativi");
     }
     List<IngredientRecipe> newList=new ArrayList<>();
-    int count=Math.abs(recipe.getNumberPortions()-number);
-    newList.addAll(recipe.getListIngredients());
-    for(IngredientRecipe ingredient:newList){
+    for(IngredientRecipe ingredient:recipe.getListIngredients()){
         if(ingredient.getIngredient().getMeasure().equals(Measurement.CLOVE) || ingredient.getIngredient().getMeasure().equals(Measurement.PIECE)){
-            double x=ingredient.getQuantity()+count;
-            ingredient.setQuantity(x);
+            double x=ingredient.getQuantity()/recipe.getNumberPortions();
+            double newQuantity=x*number;
+            newQuantity=Math.ceil(newQuantity);
+            newList.add(new IngredientRecipe(ingredient.getIngredient(),newQuantity));
         }
-       else{double y=ingredient.getQuantity()/recipe.getNumberPortions();
+       else{
+        double y=ingredient.getQuantity()/recipe.getNumberPortions();
        double z=y*number;
-       ingredient.setQuantity(z);
+       newList.add(new IngredientRecipe(ingredient.getIngredient(),z));
 
     }
 }

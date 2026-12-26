@@ -22,9 +22,9 @@ public class WeeklyPlan  {
         throw new InvalidInputException("La data di inzio del piano non può essere nulla","startDate");
     }
     if(startDate.getDayOfWeek()!=DayOfWeek.MONDAY){
-        throw new InvalidInputException("Il paino deve inziare dal lunedì","startDate");
+        throw new InvalidInputException("Il piano deve inziare dal lunedì","startDate");
     }
-    if(!(startDate.equals(LocalDate.now()))){
+    if(startDate.isBefore(LocalDate.now())){
         throw new InvalidInputException("Il piano non può iniziare da una data passata","startDate");
     }
     this.startDate = startDate;
