@@ -40,7 +40,7 @@ private void step1(){
             user.setName(name);
             user.setSurname(surname);
         }
-        
+        ViewDispatcher.getInstance().renderView("step2",user);
     } catch (InvalidInputException e) {
         showAlarm(e.getMessage(),"Dati non validi",Alert.AlertType.WARNING);
     }
@@ -48,8 +48,5 @@ private void step1(){
 
 }
 
-@FXML
-private void goForward(){
-    ViewDispatcher.getInstance().renderView("step2",user);
-}
+
 }
