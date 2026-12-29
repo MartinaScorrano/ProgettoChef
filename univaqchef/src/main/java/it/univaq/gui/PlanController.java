@@ -42,6 +42,16 @@ public class PlanController implements DataInitializable<UserProfile>,AlertInter
     @FXML private Label curiosity,wine;
     @FXML private DatePicker dateOfPlan;
     @FXML private Spinner<Integer> numberOfPortions;
+    @FXML private Label mondaylabel;
+    @FXML private Label tuesdayLabel;
+    @FXML private Label wednesdayLabel;
+    @FXML private Label thursdayLabel;
+    @FXML private Label fridayLabel;
+    @FXML private Label saturdayLabel;
+    @FXML private Label sundayLabel;
+    @FXML private Label mondayBreakfastLabel;
+    @FXML private Label mondayLunchLabel;
+
     private UserProfile user;
     private RecipeRepository repo=RecipeRepository.getInstance();
     private BaseRecipe selectedRecipe;
