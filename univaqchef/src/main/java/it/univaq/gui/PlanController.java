@@ -1,16 +1,31 @@
 package it.univaq.gui;
+import it.univaq.business.RecipeRepository;
+import it.univaq.business.RecipeService;
+import it.univaq.exceptions.*;
+import it.univaq.model.BaseRecipe;
+import it.univaq.model.IngredientRecipe;
+import it.univaq.model.PlateCategory;
+import it.univaq.model.PreparationStep;
+import it.univaq.model.TraditionalRecipe;
+import it.univaq.model.UserProfile;
+import it.univaq.model.WeeklyPlan;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import it.univaq.model.Meal;
+import java.util.List;
+
 import java.time.DayOfWeek;
 
-import it.univaq.business.RecipeRepository;
-import it.univaq.model.BaseRecipe;
-import it.univaq.model.Meal;
-import it.univaq.model.PlateCategory;
-import it.univaq.model.UserProfile;
-import javafx.fxml.FXML;
-import javafx.scene.control.ListView;
+import it.univaq.business.WeeklyPlanRepository;
+import javafx.scene.control.Spinner;
+import javafx.scene.control.SpinnerValueFactory;
+import javafx.scene.control.TextArea;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
-public class PlanController implements DataInitializable<UserProfile>{
+public class PlanController implements DataInitializable<UserProfile>,AlertInterface{
     @FXML private ListView<String> listAppetizers;
     @FXML private ListView<String> listFirstCourse;
     @FXML private ListView<String> listSecondCourse;
@@ -19,8 +34,17 @@ public class PlanController implements DataInitializable<UserProfile>{
     @FXML private ListView<String> listDrink;
     @FXML private ListView<String> listSnack;
     @FXML private GridPane grid;
+    @FXML private TextArea textIngredient;
+    @FXML private TextArea textStep;
+    @FXML private Label textTitle;
+    @FXML private Label curiosity,wine;
+    @FXML private DatePicker dateOfPlan;
+    @FXML private Spinner<Integer> numberOfPortions;
     private UserProfile user;
     private RecipeRepository repo=RecipeRepository.getInstance();
+    private BaseRecipe selectedRecipe;
+    private RecipeService service=new RecipeService(repo);
+    private WeeklyPlan plan;
 @Override
 public void initializeData(UserProfile user){
     this.user=user;
@@ -48,11 +72,91 @@ public void initializeData(UserProfile user){
             listSnack.getItems().add(recipe.getTitle());
         }
     }
+    numberOfPortions.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1,15,user.getNumberOfPeople()));
     
 }
-private void setUpCell(VBox box,DayOfWeek day,Meal meal){
+@FXML
+private void createPlan(){
+   try{
+plan=new WeeklyPlan(dateOfPlan.getValue());
+    showAlarm("Data impostata correttamente","Complimenti",Alert.AlertType.INFORMATION);
+   }catch(InvalidInputException e){
+    showAlarm(e.getMessage(),"Data non valida",Alert.AlertType.ERROR);
+   }
+}
+@FXML
+private void showRecipeDetails(MouseEvent event){
+    Label recipeLabel=(Label)event.getSource();
+    BaseRecipe recipe = (BaseRecipe) recipeLabel.getUserData();
+    if(recipe==null) return;
+        textTitle.setText(recipe.getTitle() + ": " + recipe.getDescription());
+
+        textIngredient.clear();
+        try{
+        List<IngredientRecipe> ingredients=service.changeNumberOfPortions(recipe,numberOfPortions.getValue());
+        for(IngredientRecipe i:ingredients){
+            textIngredient.appendText(i.getIngredient().getName() + " " + i.getQuantity() + " " + i.getIngredient().getMeasure() + "\n");
+        }
+        }catch(InvalidInputException e){
+        showAlarm(e.getMessage(),"Numero non valido",Alert.AlertType.ERROR);
+        return;
+    }
+
+        textStep.clear();
+        for (PreparationStep s : recipe.getPreparationSteps()) {
+            textStep.appendText(s.getOrderNumber() +")"+ s.getDescription() + "\n");
+        }
+
+        if (recipe instanceof TraditionalRecipe t) {
+            curiosity.setText(t.getHistoryNotes());
+            wine.setText(t.getSuggestedWine());
+        } else {
+            curiosity.setText("-");
+            wine.setText("-");
+        }
+    }
     
 
 }
-    
+@FXML
+private void savePlan(){
+    if(plan==null){
+        showAlarm("Scegli la data del tuo piano","Attento",Alert.AlertType.WARNING);
+        return;
+    }
+    try {
+        for(DayOfWeek day:DayOfWeek.values()){
+            for(Meal meal:Meal.values()){
+                if(plan.getRecipes(day, meal).isEmpty()){
+                    throw new IncompletePlanException("Attenione:ogni pasto deve avere almeno una ricetta, se no che te magni?");
+                }
+
+            }
+
+        }
+        WeeklyPlanRepository.getInstance().save(plan);
+        showAlarm("Piano salvato con successo","Complimenti",Alert.AlertType.INFORMATION);
+    } catch (IncompletePlanException|SaveErrorException e) {
+        showAlarm(e.getMessage(),"Salvataggio non riuscito",Alert.AlertType.ERROR);
+    }
 }
+
+@FXML
+private void insertRecipeInPlan(MouseEvent m){
+    ListView<?> list = (ListView<?>) m.getSource();
+
+    Object title = list.getSelectionModel().getSelectedItem();
+
+    if (title == null) {
+        return;
+    }
+for (BaseRecipe recipe : repo.getAllRecipe()) {
+        if (recipe.getTitle().equals(title)) {
+            selectedRecipe = recipe;
+            return;
+        }
+    }
+
+}
+
+

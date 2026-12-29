@@ -2,9 +2,12 @@ package it.univaq.business;
 
 import java.io.File;
 import java.io.IOException;
+import java.time.LocalDate;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import it.univaq.exceptions.LoadErrorException;
 import it.univaq.exceptions.SaveErrorException;
 import it.univaq.model.WeeklyPlan;
 
@@ -36,6 +39,18 @@ public class WeeklyPlanRepository extends DataModelSalvabile<WeeklyPlan> {
         } catch (IOException e) {
             LoggerService.getInstance().error("Errore durante il salvataggio su file: " + e.getMessage());
             throw new SaveErrorException("Impossibile salvare il piano: "+e.getMessage());
+        }
+    }
+    public JsonNode load(LocalDate date) throws LoadErrorException{
+        File file=new File(date+".json");
+        if(!file.exists()){
+            throw new LoadErrorException("Non esiste un piano per questa settimana: "+date);
+
+        }
+        try {
+            return objectMapper.readTree(file).path("plan"); //restituisce solo la parte del piano perchè il resto non ci serve
+        } catch (IOException e) {
+            throw new LoadErrorException("Impossibile leggere il piano",e);
         }
     }
 }

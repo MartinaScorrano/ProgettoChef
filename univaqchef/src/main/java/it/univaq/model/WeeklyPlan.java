@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+
 import it.univaq.exceptions.InvalidInputException;
 /**
  * Classe WeeklyPlan utilizzata per la creazione di piani settimanali
@@ -73,6 +75,10 @@ public class WeeklyPlan  {
 
     public Map<DayOfWeek, Map<Meal, List<BaseRecipe>>> getPlan() {
         return this.plan;
+    }
+    @JsonSerialize
+    public LocalDate getDate(){
+        return startDate;
     }
 
 }

@@ -1,23 +1,25 @@
 package it.univaq.gui;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+
+import com.fasterxml.jackson.databind.JsonNode;
+
+import it.univaq.business.WeeklyPlanRepository;
 import it.univaq.exceptions.LoadErrorException;
 import it.univaq.model.Allergy;
 import it.univaq.model.Ingredient;
 import it.univaq.model.Meal;
 import it.univaq.model.TypeDiet;
 import it.univaq.model.UserProfile;
-import it.univaq.model.WeeklyPlan;
-import it.univaq.model.BaseRecipe;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.control.Alert;
-import javafx.scene.control.DatePicker;
-import java.time.LocalDate;
-import java.time.DayOfWeek;
-import javafx.scene.Node;
 
 
 public class ProfileController implements DataInitializable<UserProfile>,AlertInterface{
@@ -64,13 +66,13 @@ private void modifyProfile(){
     ViewDispatcher.getInstance().renderView("registration",user);
 }
 @FXML
-private void uploadPlan(WeeklyPlan plan){
+private void uploadPlan(){
     if(datePastPlan==null){
         return;
     }
     //se l'utente dovesse scegliere una data nella settimana del piano passato, dobbiamo riottenere la data
     //del lunedì,quindi:
-    LocalDate mondayOFThePastWeek=datePastPlan.getValue().with(DayOfWeek.MONDAY);
+    LocalDate mondayOfThePastWeek=datePastPlan.getValue().with(DayOfWeek.MONDAY);
     for(Node node:gridPastPlan.getChildren()){
         if(node instanceof VBox cell){
             cell.getChildren().clear();
@@ -78,12 +80,13 @@ private void uploadPlan(WeeklyPlan plan){
         }
     }
     try{
+        JsonNode plan = WeeklyPlanRepository.getInstance().load(mondayOfThePastWeek);
         for(Node n:gridPastPlan.getChildren()){
         if(n instanceof VBox cell){
             DayOfWeek day=DayOfWeek.of(GridPane.getColumnIndex(cell));
             Meal meal=Meal.values()[GridPane.getColumnIndex(cell)-1];
-            for(BaseRecipe recipe:plan.getRecipe(day,meal)){
-                Label label=new Label(recipe.getTitle());
+            for(JsonNode recipe:plan.path(day.name()).path(meal.name())){
+                Label label=new Label(recipe.path("title").asText());
                 label.setWrapText(true);//andiamo a capo per titoli lunghi se no non si capisce molto
                 cell.getChildren().add(label);
 

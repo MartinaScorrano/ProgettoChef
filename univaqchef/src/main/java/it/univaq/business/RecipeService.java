@@ -74,7 +74,7 @@ public class RecipeService {
  * @throws InvalidInputException per input invalido
  */
 public List<IngredientRecipe> changeNumberOfPortionsDefault(BaseRecipe recipe,UserProfile user) throws InvalidInputException{
-    return changeNuberOfPortions(recipe,user.getNumberOfPeople());
+    return changeNumberOfPortions(recipe,user.getNumberOfPeople());
 }
 /**
  * Metodo per restituire una lista modificata degli ingredienti
@@ -83,7 +83,7 @@ public List<IngredientRecipe> changeNumberOfPortionsDefault(BaseRecipe recipe,Us
  * @return la nuova lista degli ingredienti modificata
  * @throws InvalidInputException
  */
-public List<IngredientRecipe> changeNuberOfPortions(BaseRecipe recipe,int number) throws InvalidInputException{
+public List<IngredientRecipe> changeNumberOfPortions(BaseRecipe recipe,int number) throws InvalidInputException{
     if(number>MAX_PEOPLE){
         throw new InvalidInputException("Purtoppo non gestiamo ristoranti!Hai superato il limite di porzioni consentito!");
     }
