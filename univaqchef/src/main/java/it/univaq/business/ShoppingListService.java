@@ -133,12 +133,12 @@ private ShoppingList generateShoppingList(WeeklyPlan plan, List<BaseRecipe> reci
      * Metodo per il raggruppamento degli ingredienti da comprare per categoria
      */
 
-    public Map<IngredientCategory, List<ItemToBuy>> groupByCategory(ShoppingList lista) {
-        List<ItemToBuy> items = lista.getShoppingList();
-        Map<IngredientCategory, List<ItemToBuy>> gruppo = items.stream()
+    public Map<IngredientCategory, List<ItemToBuy>> groupByCategory(ShoppingList list) {
+        List<ItemToBuy> items = list.getShoppingList();
+        Map<IngredientCategory, List<ItemToBuy>> group = items.stream()
         .collect(Collectors.groupingBy(i -> i.getIngredient().getCategory()));
 
-        return gruppo;
+        return group;
     }
 
 

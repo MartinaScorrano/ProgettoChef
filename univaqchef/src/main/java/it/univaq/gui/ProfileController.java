@@ -67,7 +67,7 @@ private void modifyProfile(){
 }
 @FXML
 private void uploadPlan(){
-    if(datePastPlan==null){
+    if(datePastPlan.getValue()==null){
         return;
     }
     //se l'utente dovesse scegliere una data nella settimana del piano passato, dobbiamo riottenere la data
@@ -84,7 +84,7 @@ private void uploadPlan(){
         for(Node n:gridPastPlan.getChildren()){
         if(n instanceof VBox cell){
             DayOfWeek day=DayOfWeek.of(GridPane.getColumnIndex(cell));
-            Meal meal=Meal.values()[GridPane.getColumnIndex(cell)-1];
+            Meal meal=Meal.values()[GridPane.getRowIndex(cell)-1];
             for(JsonNode recipe:plan.path(day.name()).path(meal.name())){
                 Label label=new Label(recipe.path("title").asText());
                 label.setWrapText(true);//andiamo a capo per titoli lunghi se no non si capisce molto
@@ -98,6 +98,10 @@ private void uploadPlan(){
         showAlarm(e.getMessage(),"Caricamento non riuscito",Alert.AlertType.ERROR);
     }
 
+    
+}
+@FXML
+private void createShoppingListDaily(){
     
 }
 }

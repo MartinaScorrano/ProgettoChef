@@ -25,6 +25,7 @@ import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.TextArea;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 public class PlanController implements DataInitializable<UserProfile>,AlertInterface{
     @FXML private ListView<String> listAppetizers;
     @FXML private ListView<String> listFirstCourse;
@@ -115,9 +116,6 @@ private void showRecipeDetails(MouseEvent event){
             wine.setText("-");
         }
     }
-    
-
-}
 @FXML
 private void savePlan(){
     if(plan==null){
@@ -142,7 +140,7 @@ private void savePlan(){
 }
 
 @FXML
-private void insertRecipeInPlan(MouseEvent m){
+private void selectRecipe(MouseEvent m){
     ListView<?> list = (ListView<?>) m.getSource();
 
     Object title = list.getSelectionModel().getSelectedItem();
@@ -157,6 +155,39 @@ for (BaseRecipe recipe : repo.getAllRecipe()) {
         }
     }
 
+}
+@FXML
+private void insertRecipeInPlan(MouseEvent e){
+    if(plan==null){
+        showAlarm("Devi prima creare il piano scegliendo una data","Errore",Alert.AlertType.WARNING);
+        return;
+    }
+    if(selectedRecipe==null){
+        showAlarm("Devi prima scegliere una ricetta","Attenzione",Alert.AlertType.WARNING);
+        return;
+    }
+    //vedo quale cella è stata scelta
+    VBox cell=(VBox) e.getSource();
+    int column=grid.getColumnIndex(cell);
+    int row=grid.getRowIndex(cell);
+    //vediamo a quale giorno e pasto corrisponde la cella
+    DayOfWeek day=DayOfWeek.of(column);
+    Meal meal=Meal.values()[row-1];
+    try{
+        for(BaseRecipe recipe:plan.getRecipes(day,meal)){
+            if(recipe.getTitle().equals(selectedRecipe.getTitle())){
+                throw new DuplicatedElementException("Questa ricetta è già presente per questo giorno e questo pasto");
+            }
+        }
+        plan.addRecipe(day, meal, selectedRecipe);
+        Label recipeLabel=new Label(selectedRecipe.getTitle());
+        recipeLabel.setOnMouseClicked(this::showRecipeDetails);
+        cell.getChildren().add(recipeLabel);
+    }catch(DuplicatedElementException |InvalidInputException ex){
+        showAlarm(ex.getMessage(),"Inserimento non riuscito",Alert.AlertType.ERROR);
+    }
+
+}
 }
 
 
