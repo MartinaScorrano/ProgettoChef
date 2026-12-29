@@ -1,15 +1,26 @@
 package it.univaq.gui;
+import it.univaq.exceptions.LoadErrorException;
 import it.univaq.model.Allergy;
 import it.univaq.model.Ingredient;
+import it.univaq.model.Meal;
 import it.univaq.model.TypeDiet;
 import it.univaq.model.UserProfile;
+import it.univaq.model.WeeklyPlan;
+import it.univaq.model.BaseRecipe;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.control.Alert;
+import javafx.scene.control.DatePicker;
+import java.time.LocalDate;
+import java.time.DayOfWeek;
+import javafx.scene.Node;
 
 
-public class ProfileController implements DataInitializable<UserProfile>{
+public class ProfileController implements DataInitializable<UserProfile>,AlertInterface{
     @FXML private Label labelName;
     @FXML private Label labelSurname;
     @FXML private ListView<String> listTypeDiet;
@@ -18,6 +29,9 @@ public class ProfileController implements DataInitializable<UserProfile>{
     @FXML private Label labelNumberOfPeople;
     @FXML private Button buttonModifyProfile;
     @FXML private Button buttonUploadPlan;
+    @FXML private DatePicker datePastPlan;
+    @FXML private GridPane gridPastPlan;
+    private static final Meal[] ROWS={Meal.BREAKFAST,Meal.LUNCH,Meal.SNACK,Meal.DINNER};
 private UserProfile user;
 @Override
 public void initializeData(UserProfile user){
@@ -50,7 +64,37 @@ private void modifyProfile(){
     ViewDispatcher.getInstance().renderView("registration",user);
 }
 @FXML
-private void uploadPlan(){
+private void uploadPlan(WeeklyPlan plan){
+    if(datePastPlan==null){
+        return;
+    }
+    //se l'utente dovesse scegliere una data nella settimana del piano passato, dobbiamo riottenere la data
+    //del lunedì,quindi:
+    LocalDate mondayOFThePastWeek=datePastPlan.getValue().with(DayOfWeek.MONDAY);
+    for(Node node:gridPastPlan.getChildren()){
+        if(node instanceof VBox cell){
+            cell.getChildren().clear();
+
+        }
+    }
+    try{
+        for(Node n:gridPastPlan.getChildren()){
+        if(n instanceof VBox cell){
+            DayOfWeek day=DayOfWeek.of(GridPane.getColumnIndex(cell));
+            Meal meal=Meal.values()[GridPane.getColumnIndex(cell)-1];
+            for(BaseRecipe recipe:plan.getRecipe(day,meal)){
+                Label label=new Label(recipe.getTitle());
+                label.setWrapText(true);//andiamo a capo per titoli lunghi se no non si capisce molto
+                cell.getChildren().add(label);
+
+            }
+        }
+    }
+    }
+    catch(LoadErrorException e){
+        showAlarm(e.getMessage(),"Caricamento non riuscito",Alert.AlertType.ERROR);
+    }
+
     
 }
 }

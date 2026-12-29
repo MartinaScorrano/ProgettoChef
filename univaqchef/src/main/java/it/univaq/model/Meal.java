@@ -7,7 +7,7 @@ package it.univaq.model;
 public enum Meal {
     BREAKFAST,
     LUNCH,
-    DNNER,
-    SNACK;
+    SNACK,
+    DINNER;
     
 }
