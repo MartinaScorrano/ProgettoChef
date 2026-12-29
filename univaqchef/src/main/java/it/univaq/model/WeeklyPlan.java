@@ -80,5 +80,24 @@ public class WeeklyPlan  {
     public LocalDate getDate(){
         return startDate;
     }
+    public double calculateCaloriesPerMeal(DayOfWeek day, Meal meal, int numberOfPeople) {
+    double total = 0;
+
+    for (BaseRecipe recipe : getRecipes(day, meal)) {
+        total += recipe.getCalories() / numberOfPeople;
+    }
+
+    return total;
+}
+
+public double calculateCaloriesPerDay(DayOfWeek day, int numberOfPeople) {
+    double total = 0;
+
+    for (Meal meal : Meal.values()) {
+        total += calculateCaloriesPerMeal(day, meal, numberOfPeople);
+    }
+
+    return total;
+}
 
 }

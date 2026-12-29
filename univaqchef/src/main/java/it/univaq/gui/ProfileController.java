@@ -1,4 +1,6 @@
 package it.univaq.gui;
+import java.io.File;
+import java.io.IOException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 
@@ -27,6 +29,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
 import javafx.scene.control.CheckBox;
 
 public class ProfileController implements DataInitializable<UserProfile>,AlertInterface{
@@ -47,17 +50,23 @@ public class ProfileController implements DataInitializable<UserProfile>,AlertIn
 private UserProfile user;
 private JsonNode loadedPlan;
 private final ShoppingListService service=new ShoppingListService();
+private ShoppingList weeklyList;
+private ShoppingList dailyList;
 @Override
 public void initializeData(UserProfile user){
     this.user=user;
     labelName.setText(user.getName());
     labelSurname.setText(user.getSurname());
+    listAllergies.getItems().clear();
+    listSweetTreats.getItems().clear();
+    listTypeDiet.getItems().clear();
     if(user.getTypeDiet().isEmpty()){
         listTypeDiet.getItems().add("Nessun elemento");
     }
     for(TypeDiet t:user.getTypeDiet()){
         listTypeDiet.getItems().add(t.toString());
     }
+    
     if(user.getAllergies().isEmpty()){
         listAllergies.getItems().add("Nessun elemento");
     }
@@ -127,9 +136,9 @@ private void createShoppingListDaily(){
         showAlarm("Specificare almeno un giorno della settimana","Errore",Alert.AlertType.WARNING);
         return;
     }
-    ShoppingList shoppingList=service.generateShoppingListPerDays(plan,new HashSet<>(selectedDays));
+    dailyList=service.generateShoppingListPerDays(plan,new HashSet<>(selectedDays));
     checkDailyList.getChildren().clear();
-for(ItemToBuy item:shoppingList.getShoppingList()){
+for(ItemToBuy item:dailyList.getShoppingList()){
     CheckBox box=new CheckBox(item.getIngredient().getName()+" - "+item.getQuantityToPurchase()+""+item.getIngredient().getMeasure());
     box.setSelected(item.isPurchased());
         box.setOnAction(e ->item.setPurchased(box.isSelected()));
@@ -144,16 +153,59 @@ private void createShoppingListWeekly(){
         showAlarm("Non c'è ancora un piano settimanale ufficiale","Attenzione",Alert.AlertType.WARNING);
         return;
     }
-    ShoppingList shoppingList=service.generateShoppingListPerWeek(plan);
+    weeklyList=service.generateShoppingListPerWeek(plan);
     checkWeeklyList.getChildren().clear();
-    for(ItemToBuy item:shoppingList.getShoppingList()){
+    for(ItemToBuy item:weeklyList.getShoppingList()){
         CheckBox box=new CheckBox(item.getIngredient().getName()+" - "+item.getQuantityToPurchase()+""+item.getIngredient().getMeasure());
         box.setSelected(item.isPurchased());
         box.setOnAction(e ->item.setPurchased(box.isSelected()));
         checkWeeklyList.getChildren().add(box);
     }
-    
-
 
 }
+@FXML
+private void exportWeeklyList(){
+    if(weeklyList==null){
+        showAlarm("Non hai alcuna lista da esportare","Errore",Alert.AlertType.WARNING);
+        return;
+    }
+    FileChooser chooser=new FileChooser();
+    chooser.setTitle("Esporta lista settimanale");
+    chooser.setInitialFileName("lista_settimanale_" +weeklyList.getWeeklyPlan().getStartDate() + ".txt");
+    chooser.getExtensionFilters().add( new FileChooser.ExtensionFilter("File di testo", "*.txt"));
+File file = chooser.showSaveDialog(ViewDispatcher.getInstance().getStage());
+
+    if (file == null) return;
+
+    try {
+        weeklyList.export(file.getAbsolutePath());
+        showAlarm("Lista esportata correttamente", "Esportazione completata", Alert.AlertType.INFORMATION);
+    } catch (IOException e) {
+        showAlarm("Errore durante l'esportazione: " + e.getMessage(),"Errore", Alert.AlertType.ERROR);
+    }
 }
+@FXML
+private void exportDailyList(){
+    if (dailyList == null) {
+        showAlarm("Non hai alcuna lista da esportare","Errore", Alert.AlertType.WARNING);
+        return;
+    }
+
+    FileChooser chooser = new FileChooser();
+    chooser.setTitle("Esporta lista giornaliera");
+    chooser.setInitialFileName("lista_settimanale_" +weeklyList.getWeeklyPlan().getStartDate() + ".txt");
+    chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("File di testo", "*.txt"));
+
+    File file = chooser.showSaveDialog(ViewDispatcher.getInstance().getStage());
+
+    if (file == null) return;
+
+    try {
+        dailyList.export(file.getAbsolutePath());
+        showAlarm("Lista esportata correttamente","Esportazione completata", Alert.AlertType.INFORMATION);
+    } catch (IOException e) { showAlarm("Errore durante l'esportazione: " + e.getMessage(), "Errore", Alert.AlertType.ERROR);
+    }
+}
+
+}
+

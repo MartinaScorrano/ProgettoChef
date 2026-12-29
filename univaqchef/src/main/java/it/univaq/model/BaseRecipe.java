@@ -384,5 +384,13 @@ public boolean removeIngredient(Ingredient ingredient) {
         }
         return this.steps.remove(step);
     }
-
+public int countMissingIngredients(List<Ingredient> ingredientAvailable){
+    int missing=0;
+    for(IngredientRecipe ingredient:list){
+        if(!(ingredientAvailable.contains(ingredient.getIngredient()))){
+            missing++;
+        }
+    }
+    return missing;
+}
 }

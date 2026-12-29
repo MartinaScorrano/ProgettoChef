@@ -62,9 +62,8 @@ public class IngredientService {
      * @param name il nome da cercare
      */
 
-    public List<Ingredient> filtraggioPerNome(String name) {
-    FilterCriterion<Ingredient> criterio = i -> i.getName().equals(name);
-    return ingredientRepo.filterIngredient(criterio);
+    public List<Ingredient> filterByNome(String name) {
+    return ingredientRepo.filterIngredient(Filter.filterIngredientByName(name));
     }
 
     /**
@@ -73,9 +72,8 @@ public class IngredientService {
      * @param category la categoria da cercare
      */
 
-    public List<Ingredient> filtraggioPerCategoria(IngredientCategory category) {
-        FilterCriterion<Ingredient> criterio = i -> i.getCategory().equals(category);
-        return ingredientRepo.filterIngredient(criterio);
+    public List<Ingredient> filterByCategory(IngredientCategory category) {
+        return ingredientRepo.filterIngredient(Filter.filterIngredientByCategory(category));
     }
 
     /**
@@ -84,9 +82,8 @@ public class IngredientService {
      * @param allergies l'insieme di allergeni che gli ingredienti possono contenere
      */
 
-    public List<Ingredient> filtraggioPerAllergeni(Set<Allergy> allergies) {
-        FilterCriterion<Ingredient> criterio = i -> i.getAllergies().containsAll(allergies);
-        return ingredientRepo.filterIngredient(criterio);
+    public List<Ingredient> filterByAllergies(Set<Allergy> allergies) {
+        return ingredientRepo.filterIngredient(Filter.filterIngredientByAllergen(allergies));
     }
 
 

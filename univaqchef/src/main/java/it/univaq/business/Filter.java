@@ -1,10 +1,12 @@
 package it.univaq.business;
 import java.util.List;
+import java.util.Set;
 
 import it.univaq.model.Allergy;
 import it.univaq.model.BaseRecipe;
 import it.univaq.model.Difficulty;
 import it.univaq.model.Ingredient;
+import it.univaq.model.IngredientCategory;
 import it.univaq.model.PlateCategory;
 /**
  * Classe Filter che contiene tutti i filtri applicabili all'interno del programma.
@@ -78,5 +80,34 @@ public final class Filter {
     public static FilterCriterion<BaseRecipe> filterByRangeCalories(double min,double max){
         return r->r.getCalories()>=min && r.getCalories()<=max;
     }
-    
+    public static FilterCriterion<BaseRecipe> filterByIngredient(Ingredient ingredient) {
+    return recipe -> recipe.containsIngredient(ingredient);
 }
+public static FilterCriterion<BaseRecipe> filterRealizable(List<Ingredient> available) {
+    return recipe -> recipe.countMissingIngredients(available) == 0;
+}
+
+public static FilterCriterion<BaseRecipe> filterAlmostRealizable(List<Ingredient> available, int maxMissing) {
+
+    return recipe -> { int missing = recipe.countMissingIngredients(available);
+        return missing > 0 && missing <= maxMissing;
+    };
+
+}
+public static FilterCriterion<Ingredient> filterIngredientByName(String name) {
+    return ingredient ->ingredient.getName().toLowerCase().contains(name.toLowerCase());
+}
+public static FilterCriterion<Ingredient> filterIngredientByCategory(IngredientCategory category) {
+    return ingredient -> ingredient.getCategory() == category;
+}
+public static FilterCriterion<Ingredient> filterIngredientByAllergen( Set<Allergy> allergies) {
+    return ingredient -> {for (Allergy allergy : allergies) {
+            if (ingredient.getAllergies().contains(allergy)) {
+                return true;
+            }
+        }
+        return false;
+    };
+}
+}
+

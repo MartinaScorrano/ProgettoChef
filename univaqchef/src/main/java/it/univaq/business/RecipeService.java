@@ -113,9 +113,8 @@ public List<IngredientRecipe> changeNumberOfPortions(BaseRecipe recipe,int numbe
  * 
  * @param category per la ricerca della categoria della ricetta.
  */
-public List<BaseRecipe> filtraggioPerC2(PlateCategory category) {
-    FilterCriterion<BaseRecipe> criterio = r -> r.getCategory() == category;
-    return recipeRepo.filterRecipe(criterio);
+public List<BaseRecipe> filterForCategory(PlateCategory category) {
+    return recipeRepo.filterRecipe(Filter.filterByCategory(category));
 }
 
 /**
@@ -124,9 +123,8 @@ public List<BaseRecipe> filtraggioPerC2(PlateCategory category) {
  * @param difficoltà (enum) per il filtraggio per difficoltà. 
  */
 
-public List<BaseRecipe> filtraggioPerDifficulty(Difficulty difficoltà) {
-    FilterCriterion<BaseRecipe> criterio = r -> r.getDifficulty() == difficoltà;
-    return recipeRepo.filterRecipe(criterio);
+public List<BaseRecipe> filterForDifficulty(Difficulty difficulty) {
+    return recipeRepo.filterRecipe(Filter.filterByDifficulty(difficulty));
 }
 
 /**
@@ -135,9 +133,8 @@ public List<BaseRecipe> filtraggioPerDifficulty(Difficulty difficoltà) {
  * @param ingredient per la ricerca della ricetta contenente quell'ingrediente dall'archivio.
  */
 
-public List<BaseRecipe> filtraggioPerIngrediente(Ingredient ingredient) {
-    FilterCriterion<BaseRecipe> criterio = r -> r.containsIngredient(ingredient);
-    return recipeRepo.filterRecipe(criterio);
+public List<BaseRecipe> filterForIngredient(List<Ingredient> ingredient) {
+    return recipeRepo.filterRecipe(Filter.filterByIngredient(ingredient));
 }
 
 /**
@@ -146,9 +143,8 @@ public List<BaseRecipe> filtraggioPerIngrediente(Ingredient ingredient) {
  * @param allergen per la ricerca di tutte le ricette che non lo contengono, dall'archivio.
  */
 
-public List<BaseRecipe> assenzaDiAllergene(Allergy allergen) {
-    FilterCriterion<BaseRecipe> criterio = r -> !r.getAllergens().contains(allergen);
-    return recipeRepo.filterRecipe(criterio);
+public List<BaseRecipe> filterForNoAllergy(List<Allergy> allergen) {
+    return recipeRepo.filterRecipe(Filter.filterForNoAllergies(allergen));
 }
 
 /**
@@ -157,11 +153,9 @@ public List<BaseRecipe> assenzaDiAllergene(Allergy allergen) {
  * @param minCalories,maxCalories l'intervallo di ricerca della ricetta dall'archivio.
  */
 
-public List<BaseRecipe> filtraggioPerCalorie(double minCalories, double maxCalories) throws InvalidInputException {
-    if (minCalories < 0 || minCalories > maxCalories || !Double.isFinite(minCalories) || !Double.isFinite(maxCalories)) throw new InvalidInputException("input non valido!");
-    // se il minimo è non negativo e il massimo è negativo, necessariamente il minimo è maggiore del massimo.
-    FilterCriterion<BaseRecipe> criterio = r -> r.getCalories() >= minCalories && r.getCalories() <= maxCalories;
-    return recipeRepo.filterRecipe(criterio);
+public List<BaseRecipe> filterForCalories(double minCalories, double maxCalories) throws InvalidInputException {
+    return recipeRepo.filterRecipe(Filter.filterByRangeCalories(minCalories,maxCalories));
+    
 }
 
 /**
@@ -170,10 +164,17 @@ public List<BaseRecipe> filtraggioPerCalorie(double minCalories, double maxCalor
  * @param maxTemp per non eccedere il tempo massimo di preparazione.
  */
 
-public List<BaseRecipe> massimoTempoDiPrep(int maxTemp) throws InvalidInputException {
-    if (maxTemp <= 0) throw new InvalidInputException("il tempo di preparazione non può essere uguale a 0 negativo");
-    FilterCriterion<BaseRecipe> criterio = r -> r.getTimePreparation() <= maxTemp;
-    return recipeRepo.filterRecipe(criterio);
+public List<BaseRecipe> filterForTemp(int maxTemp) throws InvalidInputException {
+    return recipeRepo.filterRecipe(Filter.filterByTimeMax(maxTemp));
+}
+public List<BaseRecipe> filterForIngredient(Ingredient ingredient) {
+    return recipeRepo.filterRecipe(Filter.filterByIngredient(ingredient));
+}
+public List<BaseRecipe> filterForRealizableRecipes(List<Ingredient> available) {
+    return recipeRepo.filterRecipe(Filter.filterRealizable(available));
+}
+public List<BaseRecipe> getAlmostRealizableRecipes(List<Ingredient> available, int maxMissing) {
+return recipeRepo.filterRecipe(Filter.filterAlmostRealizable(available, maxMissing));
 }
 
 /**
@@ -213,7 +214,7 @@ private boolean isCompatible(BaseRecipe recipe, TypeDiet diet) {
  * @param profile il profilo dell'utente da cui specificare le allergie
  */
 
-public List<BaseRecipe> suggerimentoCompatibile(UserProfile profile) {
+public List<BaseRecipe> suggest(UserProfile profile) {
    FilterCriterion<BaseRecipe> criterio = r -> {
    boolean contiene1 = profile.getAllergies().stream()
    .noneMatch(a -> r.getAllergens().contains(a));

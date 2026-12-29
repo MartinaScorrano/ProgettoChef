@@ -88,6 +88,8 @@ public class ViewDispatcher implements AlertInterface{
 
 	public void logout() {
 			layout = null;
+			user = null;
+            currentPlan = null;
 		renderView("welcome", null);
 	}
 
@@ -136,6 +138,9 @@ public WeeklyPlan getCurrentPlan() {
 
 public void setCurrentPlan(WeeklyPlan currentPlan) {
     this.currentPlan = currentPlan;
+}
+public Stage getStage() {
+    return stage;
 }
 }
     
