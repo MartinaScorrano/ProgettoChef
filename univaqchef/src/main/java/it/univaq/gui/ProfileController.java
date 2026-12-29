@@ -10,7 +10,13 @@ import it.univaq.model.Allergy;
 import it.univaq.model.Ingredient;
 import it.univaq.model.Meal;
 import it.univaq.model.TypeDiet;
+import java.util.HashSet;
+import it.univaq.model.ItemToBuy;
+import it.univaq.model.WeeklyPlan;
+import it.univaq.business.ShoppingListService;
+import it.univaq.model.ShoppingList;
 import it.univaq.model.UserProfile;
+import java.util.List;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
@@ -18,9 +24,10 @@ import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.SelectionMode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
-
+import javafx.scene.control.CheckBox;
 
 public class ProfileController implements DataInitializable<UserProfile>,AlertInterface{
     @FXML private Label labelName;
@@ -32,9 +39,14 @@ public class ProfileController implements DataInitializable<UserProfile>,AlertIn
     @FXML private Button buttonModifyProfile;
     @FXML private Button buttonUploadPlan;
     @FXML private DatePicker datePastPlan;
+    @FXML private ListView<DayOfWeek> listDays;
+    @FXML private VBox checkWeeklyList;
+    @FXML private VBox checkDailyList;
     @FXML private GridPane gridPastPlan;
     private static final Meal[] ROWS={Meal.BREAKFAST,Meal.LUNCH,Meal.SNACK,Meal.DINNER};
 private UserProfile user;
+private JsonNode loadedPlan;
+private final ShoppingListService service=new ShoppingListService();
 @Override
 public void initializeData(UserProfile user){
     this.user=user;
@@ -59,6 +71,8 @@ public void initializeData(UserProfile user){
         listSweetTreats.getItems().add(i.getName());
     }
     labelNumberOfPeople.setText(String.valueOf(user.getNumberOfPeople()));
+    listDays.getItems().addAll(DayOfWeek.values());
+listDays.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 }
 @FXML
 private void modifyProfile(){
@@ -79,13 +93,14 @@ private void uploadPlan(){
 
         }
     }
+    loadedPlan=null;
     try{
-        JsonNode plan = WeeklyPlanRepository.getInstance().load(mondayOfThePastWeek);
+        loadedPlan = WeeklyPlanRepository.getInstance().load(mondayOfThePastWeek);
         for(Node n:gridPastPlan.getChildren()){
         if(n instanceof VBox cell){
             DayOfWeek day=DayOfWeek.of(GridPane.getColumnIndex(cell));
             Meal meal=Meal.values()[GridPane.getRowIndex(cell)-1];
-            for(JsonNode recipe:plan.path(day.name()).path(meal.name())){
+            for(JsonNode recipe:loadedPlan.path(day.name()).path(meal.name())){
                 Label label=new Label(recipe.path("title").asText());
                 label.setWrapText(true);//andiamo a capo per titoli lunghi se no non si capisce molto
                 cell.getChildren().add(label);
@@ -102,6 +117,43 @@ private void uploadPlan(){
 }
 @FXML
 private void createShoppingListDaily(){
+    WeeklyPlan plan=ViewDispatcher.getInstance().getCurrentPlan();
+    if(plan==null){
+        showAlarm("Non c'è ancora un piano settimanale ufficiale","Attenzione",Alert.AlertType.WARNING);
+        return;
+    }
+    List<DayOfWeek> selectedDays=listDays.getSelectionModel().getSelectedItems();
+    if(selectedDays.isEmpty()){
+        showAlarm("Specificare almeno un giorno della settimana","Errore",Alert.AlertType.WARNING);
+        return;
+    }
+    ShoppingList shoppingList=service.generateShoppingListPerDays(plan,new HashSet<>(selectedDays));
+    checkDailyList.getChildren().clear();
+for(ItemToBuy item:shoppingList.getShoppingList()){
+    CheckBox box=new CheckBox(item.getIngredient().getName()+" - "+item.getQuantityToPurchase()+""+item.getIngredient().getMeasure());
+    box.setSelected(item.isPurchased());
+        box.setOnAction(e ->item.setPurchased(box.isSelected()));
+        checkDailyList.getChildren().add(box);
+}
+
+}
+@FXML
+private void createShoppingListWeekly(){
+    WeeklyPlan plan=ViewDispatcher.getInstance().getCurrentPlan();
+    if(plan==null){
+        showAlarm("Non c'è ancora un piano settimanale ufficiale","Attenzione",Alert.AlertType.WARNING);
+        return;
+    }
+    ShoppingList shoppingList=service.generateShoppingListPerWeek(plan);
+    checkWeeklyList.getChildren().clear();
+    for(ItemToBuy item:shoppingList.getShoppingList()){
+        CheckBox box=new CheckBox(item.getIngredient().getName()+" - "+item.getQuantityToPurchase()+""+item.getIngredient().getMeasure());
+        box.setSelected(item.isPurchased());
+        box.setOnAction(e ->item.setPurchased(box.isSelected()));
+        checkWeeklyList.getChildren().add(box);
+    }
     
+
+
 }
 }

@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import it.univaq.model.WeeklyPlan;
 
 /**
  * Classe ViewDispatcher che si occupa di gestire la navigazione nel sistema
@@ -24,6 +25,7 @@ public class ViewDispatcher implements AlertInterface{
 	private Stage stage;
 	private BorderPane layout;
 	private UserProfile user;
+	private WeeklyPlan currentPlan;
 
 	private ViewDispatcher() {
 	}
@@ -68,6 +70,7 @@ public class ViewDispatcher implements AlertInterface{
 
 	public void loggedIn(UserProfile user) {
 		this.user=user;
+		currentPlan=null;
 		try {
 			View<UserProfile> layoutView=loadView("layoutPrincipale");
 			DataInitializable<UserProfile> layoutController=layoutView.getController();
@@ -126,6 +129,13 @@ public class ViewDispatcher implements AlertInterface{
 	}
 public UserProfile getUser(){
 	return user;
+}
+public WeeklyPlan getCurrentPlan() {
+    return currentPlan;
+}
+
+public void setCurrentPlan(WeeklyPlan currentPlan) {
+    this.currentPlan = currentPlan;
 }
 }
     

@@ -24,6 +24,10 @@ public class ShoppingList implements Exportable {
         this.choosenPlan = choosenPlan;
         this.shoppingList = new ArrayList<>();
     }
+    public ShoppingList(){
+        this.choosenPlan=null;
+        this.shoppingList=new ArrayList<>();
+    }
 
     /**
      * Metodo getter per la lista della spesa
@@ -63,6 +67,9 @@ public class ShoppingList implements Exportable {
 
     @Override
     public String toString() {
+        if(choosenPlan==null){
+            return "Lista: "+shoppingList;
+        }
         return "Per il piano settimanale iniziato il giorno " + choosenPlan.getStartDate() +
                 "hai bisogno dei seguenti ingredienti: " + shoppingList;
     }

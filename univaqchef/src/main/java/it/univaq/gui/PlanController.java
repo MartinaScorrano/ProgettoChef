@@ -10,6 +10,7 @@ import it.univaq.model.TraditionalRecipe;
 import it.univaq.model.UserProfile;
 import it.univaq.model.WeeklyPlan;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -74,12 +75,25 @@ public void initializeData(UserProfile user){
         }
     }
     numberOfPortions.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1,15,user.getNumberOfPeople()));
+    plan = ViewDispatcher.getInstance().getCurrentPlan();
+if (plan != null) {
+    for (Node node : grid.getChildren()) {
+        if (node instanceof VBox cell) {
+            DayOfWeek day = DayOfWeek.of(GridPane.getColumnIndex(cell));
+            Meal meal = Meal.values()[GridPane.getRowIndex(cell) - 1];
+            for (BaseRecipe r : plan.getRecipes(day, meal)) {
+                cell.getChildren().add(new Label(r.getTitle()));
     
+}
+        }
+    }
+}
 }
 @FXML
 private void createPlan(){
    try{
 plan=new WeeklyPlan(dateOfPlan.getValue());
+ViewDispatcher.getInstance().setCurrentPlan(plan);
     showAlarm("Data impostata correttamente","Complimenti",Alert.AlertType.INFORMATION);
    }catch(InvalidInputException e){
     showAlarm(e.getMessage(),"Data non valida",Alert.AlertType.ERROR);
@@ -189,5 +203,6 @@ private void insertRecipeInPlan(MouseEvent e){
 
 }
 }
+
 
 
