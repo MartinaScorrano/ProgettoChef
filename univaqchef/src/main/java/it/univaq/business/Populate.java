@@ -58,8 +58,6 @@ public class Populate {
         IngredientCategory.MEAT);
         Ingredient i7 = new Ingredient("Prosciutto crudo", Measurement.GRAMS, 650.0,
         IngredientCategory.MEAT);
-        Ingredient i8 = new Ingredient("Petto di pollo", Measurement.GRAMS, 110.20,
-        IngredientCategory.MEAT);
         Ingredient i9 = new Ingredient("Filetto di manzo", Measurement.GRAMS,
         220.6, IngredientCategory.MEAT);
         Ingredient i10 = new Ingredient("Carne macinata", Measurement.GRAMS,
@@ -216,12 +214,9 @@ public class Populate {
         Ingredient i68 = new Ingredient("Vino bianco", Measurement.MILLILITERS, 82.4,
         IngredientCategory.DRINK);
         i68.addAllergy(Allergy.SOLFITES);
-        List<Ingredient> lista = new ArrayList<>(List.of(i1, i2, i3, i4, i5, i6, i7,
-        i8, i9, i10, i11, i12, i13, i14,
+        List<Ingredient> lista = new ArrayList<>(List.of(i1, i2, i3, i4, i5, i6, i7, i9, i10, i11, i12, i13, i14,
         i15, i16, i17, i18, i19, i20, i21, i22, i23, i24, i25, i26, i27, i28, i29,
-        i30, i31, i32, i33, i34, i35,
-        i36, i37, i38, i39, i40, i41, i42, i43, i44, i45, i46, i47, i48, i49, i50,
-        i51, i52, i53, i54, i55, i56,
+        i30, i31, i32, i33, i34, i35,i36, i37, i38, i39, i40, i41, i42, i43, i44, i45, i46, i47, i48, i49, i50,i51, i52, i53, i54, i55, i56,
         i57, i58, i59, i60, i61, i62, i63, i64, i65, i66, i67, i68));
         for (Ingredient ingrediente : lista) {
                 ingredientRepo.addIngredient(ingrediente);
