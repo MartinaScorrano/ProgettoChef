@@ -14,7 +14,7 @@ public class Runner {
 		RecipeRepository rRepo = new RecipeRepository();
 		IngredientRepository iRepo = new IngredientRepository();
 		try {
-			p.popola(rRepo, iRepo);
+			p.populates(rRepo, iRepo);
 		} catch (InvalidInputException | DuplicatedElementException | SaveErrorException e) {
 			System.out.println(e.getMessage());
 		}
