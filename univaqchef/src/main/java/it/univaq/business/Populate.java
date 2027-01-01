@@ -417,7 +417,7 @@ public class Populate {
                                 5, Difficulty.EASY, PlateCategory.DESSERT);
                 addIngredientRecipe(r11, i1, 150); // farina, g
                 addIngredientRecipe(r11, i65, 2); // uova
-                addIngredientRecipe(r11, i21, 0.2); // latte, l
+                addIngredientRecipe(r11, i21, 200); // latte, ml
                 addIngredientRecipe(r11, i32, 2); // lievito per dolci, cucchiaini
                 addIngredientRecipe(r11, i36, 2); // zucchero, cucchiaini
                 addIngredientRecipe(r11, i46, 2); // sciroppo d'acero, cucchiai
