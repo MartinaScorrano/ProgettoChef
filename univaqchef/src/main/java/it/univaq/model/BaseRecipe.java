@@ -265,7 +265,7 @@ public abstract class BaseRecipe {
      * Metodo setter per il tempo necessario alla cottura del cibo.
      * 
      * @param timeToBeCooked il tempo necessario alla cottura
-     * @throws InvalidInputException se il tempo di cottura è <=0
+     * @throws InvalidInputException se il tempo di cottura è <0
      */
     public void setTimeToBeCooked(int timeToBeCooked) throws InvalidInputException {
         /**
