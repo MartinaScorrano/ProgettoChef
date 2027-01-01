@@ -1,4 +1,5 @@
 package it.univaq.model;
+
 import java.io.FileWriter;
 import java.io.IOException;
 import it.univaq.model.Exportable;
@@ -24,9 +25,10 @@ public class ShoppingList implements Exportable {
         this.choosenPlan = choosenPlan;
         this.shoppingList = new ArrayList<>();
     }
-    public ShoppingList(){
-        this.choosenPlan=null;
-        this.shoppingList=new ArrayList<>();
+
+    public ShoppingList() {
+        this.choosenPlan = null;
+        this.shoppingList = new ArrayList<>();
     }
 
     /**
@@ -37,8 +39,10 @@ public class ShoppingList implements Exportable {
     public List<ItemToBuy> getShoppingList() {
         return shoppingList;
     }
+
     /**
      * Metodo per aggiungere un Item alla lista della spesa
+     * 
      * @param itemToBuy l'item da aggiungere
      */
 
@@ -67,8 +71,8 @@ public class ShoppingList implements Exportable {
 
     @Override
     public String toString() {
-        if(choosenPlan==null){
-            return "Lista: "+shoppingList;
+        if (choosenPlan == null) {
+            return "Lista: " + shoppingList;
         }
         return "Per il piano settimanale iniziato il giorno " + choosenPlan.getStartDate() +
                 "hai bisogno dei seguenti ingredienti: " + shoppingList;
@@ -84,12 +88,12 @@ public class ShoppingList implements Exportable {
         return this.shoppingList.equals(shop.getShoppingList());
     }
 
-
     @Override
     public void export(String filePath) throws IOException {
         try (FileWriter writer = new FileWriter(filePath)) {
-            for (ItemToBuy item: shoppingList) {
-                writer.write(item.isPurchased() + " - " + item.getIngredient().getName() + " " + item.getQuantityToPurchase() + " " + item.getIngredient().getMeasure() + "\n");
+            for (ItemToBuy item : shoppingList) {
+                writer.write(item.isPurchased() + " - " + item.getIngredient().getName() + " "
+                        + item.getQuantityToPurchase() + " " + item.getIngredient().getMeasure() + "\n");
             }
 
         }

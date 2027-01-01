@@ -1,6 +1,8 @@
 package it.univaq.model;
+
 /**
- * Classe enumerativa ClassDiet utilizzata per indicare il tipo di dieta scelta dall'utente;
+ * Classe enumerativa ClassDiet utilizzata per indicare il tipo di dieta scelta
+ * dall'utente;
  * 
  */
 public enum TypeDiet {
@@ -11,5 +13,5 @@ public enum TypeDiet {
     LACTOSE_FREE,
     NO_NICKEL,
     LOW_CALORIES;
-    
+
 }

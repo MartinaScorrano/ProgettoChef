@@ -1,6 +1,8 @@
 package it.univaq.model;
+
 /**
- * Classe enumerativa utilizzata per indicare la categoria a cui appartiene un particolare ingrediente;
+ * Classe enumerativa utilizzata per indicare la categoria a cui appartiene un
+ * particolare ingrediente;
  * 
  */
 public enum IngredientCategory {
@@ -14,5 +16,5 @@ public enum IngredientCategory {
     EGGS,
     OILS_AND_FATS,
     DRINK;
-    
+
 }

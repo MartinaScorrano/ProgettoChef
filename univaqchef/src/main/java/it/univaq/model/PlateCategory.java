@@ -1,6 +1,8 @@
 package it.univaq.model;
+
 /**
- * Classe enumerativa PlateCategory utilizzata per indicare il tipo di piatto realizzata seguendo una determinata ricetta;
+ * Classe enumerativa PlateCategory utilizzata per indicare il tipo di piatto
+ * realizzata seguendo una determinata ricetta;
  * 
  */
 public enum PlateCategory {
@@ -12,5 +14,4 @@ public enum PlateCategory {
     SNACK,
     DESSERT;
 
-    
 }

@@ -27,7 +27,8 @@ public class Ingredient {
      */
     public Ingredient(String name, Measurement measure, double calories, IngredientCategory category)
             throws InvalidInputException {
-        if (measure == null) throw new InvalidInputException("Unità di misura non valida!");
+        if (measure == null)
+            throw new InvalidInputException("Unità di misura non valida!");
         this.measure = measure;
         setName(name);
         setCalories(calories);
@@ -121,18 +122,20 @@ public class Ingredient {
      * @param name il nome dell'ingrediente
      */
     public void setName(String name) throws InvalidInputException {
-        if (name == null || name.isBlank()) throw new InvalidInputException("Inserimento del nome non valido!","name");
+        if (name == null || name.isBlank())
+            throw new InvalidInputException("Inserimento del nome non valido!", "name");
         this.name = name;
     }
+
     /**
-     * Metodo setter per l'inserimento di calorie 
+     * Metodo setter per l'inserimento di calorie
      * 
      * @param calories le calorie associate all'ingrediente
      * @throws InvalidInputException se le calorie sono <0
      */
     public void setCalories(double calories) throws InvalidInputException {
         if (calories < 0 || !Double.isFinite(calories)) {
-            throw new InvalidInputException("Non è un numero valido di calorie!","calories");
+            throw new InvalidInputException("Non è un numero valido di calorie!", "calories");
         }
         this.calories = calories;
     }
@@ -145,7 +148,8 @@ public class Ingredient {
      */
 
     public void setCategory(IngredientCategory category) throws InvalidInputException {
-        if (category == null) throw new InvalidInputException("Categoria non valida!","category");
+        if (category == null)
+            throw new InvalidInputException("Categoria non valida!", "category");
         this.category = category;
     }
 
@@ -157,16 +161,18 @@ public class Ingredient {
      */
 
     public void setAllergies(Set<Allergy> allergies) throws InvalidInputException {
-        if (allergies == null || allergies.stream().anyMatch(a -> a == null)) throw new InvalidInputException("Insieme non valido!");
+        if (allergies == null || allergies.stream().anyMatch(a -> a == null))
+            throw new InvalidInputException("Insieme non valido!");
         this.allergies = new TreeSet<>(allergies);
     }
 
-    // creato un nuovo metodo per Populate visto che ho reso diversi attributi privati e inaccessibli a populate per il compile
+    // creato un nuovo metodo per Populate visto che ho reso diversi attributi
+    // privati e inaccessibli a populate per il compile
 
     public void addAllergy(Allergy newAllergen) throws InvalidInputException {
-        if(newAllergen == null) {
-            throw new InvalidInputException("Non è un allergene valido!","allergy");
-         }
+        if (newAllergen == null) {
+            throw new InvalidInputException("Non è un allergene valido!", "allergy");
+        }
         allergies.add(newAllergen);
     }
 

@@ -14,12 +14,14 @@ public class IngredientRecipe {
      * Costruttore della classe IngredientRecipe
      * 
      * @param ingredient l'ingrediente associato alla ricetta
-     * @param quantity la quantità dell'ingrediente
+     * @param quantity   la quantità dell'ingrediente
      * @throws InvalidInputException se gli input sono vuoti
      */
     public IngredientRecipe(Ingredient ingredient, double quantity) throws InvalidInputException {
-        if (ingredient == null) { throw new InvalidInputException("L'ingrediente non può essere vuoto."); }
-        this.ingredient = ingredient; 
+        if (ingredient == null) {
+            throw new InvalidInputException("L'ingrediente non può essere vuoto.");
+        }
+        this.ingredient = ingredient;
         setQuantity(quantity);
     }
 
@@ -44,12 +46,13 @@ public class IngredientRecipe {
     /**
      * Metodo setter che setta la quantità di un ingrediente nel contesto
      * di una ricetta
+     * 
      * @param quantity la quantità dell'ingrediente
      * @throws InvalidInputException se la quantità è vuota
      */
     public void setQuantity(double quantity) throws InvalidInputException {
         if (quantity <= 0) {
-            throw new InvalidInputException("Attenzione! Non puoi inserire una quantità nulla o negativa","quantity");
+            throw new InvalidInputException("Attenzione! Non puoi inserire una quantità nulla o negativa", "quantity");
         }
         this.quantity = quantity;
     }
