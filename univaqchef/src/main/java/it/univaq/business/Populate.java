@@ -258,7 +258,7 @@ public class Populate {
                 addIngredientRecipe(r2, i3, 240); // riso arborio,
                 addIngredientRecipe(r2, i23, 200); // funghi,
                 addIngredientRecipe(r2, i43, 100); // castagne,
-                addIngredientRecipe(r2, i42, 0.75); // brodo,
+                addIngredientRecipe(r2, i42, 750); // brodo, ml
                 addIngredientRecipe(r2, i68, 60); // vino bianco, ml
                 addIngredientRecipe(r2, i16, 30); // burro,
                 addIngredientRecipe(r2, i66, 1); // olio evo, cucchiai
@@ -314,7 +314,7 @@ public class Populate {
                 BaseRecipe r5 = new Recipe("Pasta al pomodoro", "Un classico della cucina italiana", 5, 10, 4, 5,
                                 Difficulty.EASY, PlateCategory.FIRST_COURSE);
                 addIngredientRecipe(r5, i2, 320); // pasta, g
-                addIngredientRecipe(r5, i22, 0.4); // passata di pomodoro, l
+                addIngredientRecipe(r5, i22, 400); // passata di pomodoro, ml
                 addIngredientRecipe(r5, i60, 50); // cipolla, g
                 addIngredientRecipe(r5, i63, 1); // basilico, q.b.
                 addIngredientRecipe(r5, i66, 2); // olio evo, cucchiai
@@ -350,8 +350,8 @@ public class Populate {
                 addIngredientRecipe(r7, i58, 500); // patate, g
                 addIngredientRecipe(r7, i57, 150); // zucchine, g
                 addIngredientRecipe(r7, i60, 80); // cipolla, g
-                addIngredientRecipe(r7, i42, 1.0); // brodo, l
-                addIngredientRecipe(r7, i30, 0.06); // pane, kg (due fette)
+                addIngredientRecipe(r7, i42, 1000); // brodo, ml
+                addIngredientRecipe(r7, i30, 60); // pane, g (due fette)
                 addIngredientRecipe(r7, i15, 40); // parmigiano, g
                 addIngredientRecipe(r7, i66, 2); // olio evo, cucchiai
                 addIngredientRecipe(r7, i61, 1); // sale, pizzico
@@ -371,7 +371,7 @@ public class Populate {
                 BaseRecipe r8 = new QuickRecipe("Toast al formaggio", "Snack caldo e filante pronto in un attimo.", 2,
                                 3, 1, 3,
                                 Difficulty.EASY, PlateCategory.SNACK, 5);
-                addIngredientRecipe(r8, i30, 0.06); // pane (in cassetta), kg
+                addIngredientRecipe(r8, i30, 60); // pane (in cassetta), g
                 addIngredientRecipe(r8, i11, 40); // prosciutto cotto, g
                 addIngredientRecipe(r8, i14, 50); // mozzarella (al posto del formaggio a fette), g
                 PreparationStep c24 = new PreparationStep(1,
@@ -438,7 +438,7 @@ public class Populate {
                                 2, 3, Difficulty.EASY, PlateCategory.APPETIZER, Region.TOSCANA,
                                 "Antico piatto povero della tradizione contadina per recuperare il pane raffermo.",
                                 "Chianti giovane");
-                addIngredientRecipe(r12, i30, 0.1); // pane, kg
+                addIngredientRecipe(r12, i30, 100); // pane, g
                 addIngredientRecipe(r12, i56, 200); // pomodori, g
                 addIngredientRecipe(r12, i28, 1); // aglio, spicchio
                 addIngredientRecipe(r12, i63, 1); // basilico, q.b.
@@ -458,7 +458,7 @@ public class Populate {
                                 Difficulty.EASY, PlateCategory.DRINK,
                                 6);
                 addIngredientRecipe(r13, i53, 120); // banana, g
-                addIngredientRecipe(r13, i21, 0.2); // latte, l
+                addIngredientRecipe(r13, i21, 200); // latte, ml
                 addIngredientRecipe(r13, i39, 10); // cacao amaro, g
                 addIngredientRecipe(r13, i40, 0.5); // cannella, cucchiaino
                 PreparationStep c36 = new PreparationStep(1,
@@ -493,7 +493,7 @@ public class Populate {
                                 4, 3,
                                 Difficulty.EASY, PlateCategory.DRINK);
                 addIngredientRecipe(r15, i55, 4); // limoni
-                addIngredientRecipe(r15, i67, 1.0); // acqua, l
+                addIngredientRecipe(r15, i67, 1000); // acqua, ml
                 addIngredientRecipe(r15, i37, 4); // zucchero di canna, cucchiaini
                 addIngredientRecipe(r15, i50, 10); // menta, g
                 PreparationStep c41 = new PreparationStep(1,
@@ -594,7 +594,7 @@ public class Populate {
                 BaseRecipe r21 = new Recipe("Filetto in crosta alla Wellington",
                                 "Pregiato filetto di manzo avvolto in prosciutto crudo, duxelles di funghi e pasta sfoglia croccante.",
                                 45, 35, 4, 5, Difficulty.HARD, PlateCategory.SECOND_COURSE);
-                addIngredientRecipe(r21, i9, 0.8); // filetto di manzo, kg
+                addIngredientRecipe(r21, i9, 800); // filetto di manzo, g
                 addIngredientRecipe(r21, i7, 100); // prosciutto crudo, g
                 addIngredientRecipe(r21, i23, 300); // funghi (duxelles), g
                 addIngredientRecipe(r21, i33, 250); // pasta sfoglia, g
@@ -620,7 +620,7 @@ public class Populate {
                                 Difficulty.HARD, PlateCategory.APPETIZER);
                 addIngredientRecipe(r22, i16, 40); // burro, g
                 addIngredientRecipe(r22, i1, 40); // farina, g
-                addIngredientRecipe(r22, i21, 0.3); // latte, l
+                addIngredientRecipe(r22, i21, 0.3); // latte, ml
                 addIngredientRecipe(r22, i65, 4); // uova (tuorli e albumi)
                 addIngredientRecipe(r22, i15, 80); // parmigiano grattugiato, g
                 addIngredientRecipe(r22, i61, 1); // sale, pizzico
@@ -631,7 +631,7 @@ public class Populate {
                                 "Monta gli albumi a neve fermissima e incorporali delicatamente dal basso verso l'alto senza smontarli.",
                                 10);
                 PreparationStep c59 = new PreparationStep(3,
-                                "Imburra e infarina gli stampini, riempirli per tre quarti e cuoci in forno statico a 190 gradi sghp_lPqXenza mai aprire lo sportello.",
+                                "Imburra e infarina gli stampini, riempirli per tre quarti e cuoci in forno statico a 190 gradi senza mai aprire lo sportello.",
                                 23);
                 PreparationStep c60 = new PreparationStep(4,
                                 "Infine estrai i soufflè dai pirottini e servi con la salsa roux.",
@@ -647,7 +647,7 @@ public class Populate {
                 addIngredientRecipe(r23, i31, 300); // semola, g
                 addIngredientRecipe(r23, i65, 3); // uova
                 addIngredientRecipe(r23, i5, 250); // carne macinata di manzo, g
-                addIngredientRecipe(r23, i22, 0.4); // passata di pomodoro, l
+                addIngredientRecipe(r23, i22, 400); // passata di pomodoro, ml
                 addIngredientRecipe(r23, i60, 60); // cipolla, g
                 addIngredientRecipe(r23, i63, 1); // basilico, q.b.
                 addIngredientRecipe(r23, i17, 40); // pecorino, g
@@ -675,7 +675,7 @@ public class Populate {
                 addIngredientRecipe(r24, i36, 40); // zucchero, cucchiaini
                 addIngredientRecipe(r24, i16, 100); // burro, g
                 addIngredientRecipe(r24, i1, 250); // farina,
-                addIngredientRecipe(r24, i21, 0.1); // latte, l
+                addIngredientRecipe(r24, i21, 100); // latte, ml
                 addIngredientRecipe(r24, i32, 3); // lievito per dolci, cucchiaini
                 addIngredientRecipe(r24, i45, 600); // mele,
                 addIngredientRecipe(r24, i37, 3); // zucchero di canna, cucchiaini
@@ -701,9 +701,10 @@ public class Populate {
                                 "Piatto simbolo della cucina campana e mediterranea, famoso in tutto il mondo per la sua ricchezza di sapori.",
                                 "Aglianico del Vulture o Chianti Classico");
                 addIngredientRecipe(r25, i26, 900); // melanzane, g
-                addIngredientRecipe(r25, i22, 0.6); // passata di pomodoro, l
+                addIngredientRecipe(r25, i22, 600); // passata di pomodoro, ml
                 addIngredientRecipe(r25, i28, 1); // aglio, spicchio
-                addIngredientRecipe(r25, i63, 1); // basilico, q.b.addIngredientRecipe(r25, i14, 250); // mozzarella, g
+                addIngredientRecipe(r25, i63, 1); // basilico, q.b
+                addIngredientRecipe(r25, i14, 250); // mozzarella, g
                 addIngredientRecipe(r25, i15, 80); // parmigiano, g
                 addIngredientRecipe(r25, i66, 4); // olio evo, cucchiai
                 addIngredientRecipe(r25, i61, 1); // sale, pizzico
