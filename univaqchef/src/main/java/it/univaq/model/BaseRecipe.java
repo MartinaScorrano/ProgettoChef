@@ -272,8 +272,8 @@ public abstract class BaseRecipe {
          * solo < 0 perchè ci sono delle preparazioni che non hanno tempo
          * di cottura quindi zero è accettato
          */
-        if (timeToBeCooked <= 0) {
-            throw new InvalidInputException("Il tempo di cottura non puo eseere uguale a zero o minore di 0",
+        if (timeToBeCooked < 0) {
+            throw new InvalidInputException("Il tempo di cottura non puo eseere minore di 0",
                     "timeToBeCooked");
         }
         this.timeToBeCooked = timeToBeCooked;
@@ -287,7 +287,7 @@ public abstract class BaseRecipe {
      * @throws InvalidInputException se il numero è <=0
      */
     public void setNumberPortions(int numberPortions) throws InvalidInputException {
-        if (numberPortions < 0) {
+        if (numberPortions <= 0) {
             throw new InvalidInputException("Il numero di porzioni deve essere maggiore di 0", "numberPortions");
         }
         this.numberPortions = numberPortions;
