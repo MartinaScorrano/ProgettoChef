@@ -43,89 +43,89 @@ public class Populate {
                 // * usare questo throws che
                 // * propaga l'eccezione
                 // */
-                Ingredient i1 = new Ingredient("Farina", Measurement.GRAMS, 364.0,
+                Ingredient i1 = new Ingredient("Farina", Measurement.GRAMS, 364.0 / 100,
                                 IngredientCategory.GRAINS_AND_CEREAL);
                 i1.addAllergy(Allergy.GLUTEN);
-                Ingredient i2 = new Ingredient("Pasta di semola", Measurement.GRAMS, 350.8,
+                Ingredient i2 = new Ingredient("Pasta di semola", Measurement.GRAMS, 350.8 / 100,
                                 IngredientCategory.GRAINS_AND_CEREAL);
                 i2.addAllergy(Allergy.GLUTEN);
                 i2.addAllergy(Allergy.EGGS);
-                Ingredient i3 = new Ingredient("Riso arborio", Measurement.GRAMS, 330.0,
+                Ingredient i3 = new Ingredient("Riso arborio", Measurement.GRAMS, 330.0 / 100,
                                 IngredientCategory.GRAINS_AND_CEREAL);
-                Ingredient i4 = new Ingredient("Petto di pollo", Measurement.GRAMS, 165.4,
+                Ingredient i4 = new Ingredient("Petto di pollo", Measurement.GRAMS, 165.4 / 100,
                                 IngredientCategory.MEAT);
                 Ingredient i5 = new Ingredient("Carne macinata di manzo", Measurement.GRAMS,
-                                250.0, IngredientCategory.MEAT);
-                Ingredient i6 = new Ingredient("Guanciale", Measurement.GRAMS, 655.0,
+                                250.0 / 100, IngredientCategory.MEAT);
+                Ingredient i6 = new Ingredient("Guanciale", Measurement.GRAMS, 655.0 / 100,
                                 IngredientCategory.MEAT);
-                Ingredient i7 = new Ingredient("Prosciutto crudo", Measurement.GRAMS, 650.0,
+                Ingredient i7 = new Ingredient("Prosciutto crudo", Measurement.GRAMS, 650.0 / 100,
                                 IngredientCategory.MEAT);
                 Ingredient i9 = new Ingredient("Filetto di manzo", Measurement.GRAMS,
-                                220.6, IngredientCategory.MEAT);
+                                220.6 / 100, IngredientCategory.MEAT);
                 Ingredient i10 = new Ingredient("Carne macinata", Measurement.GRAMS,
-                                175.6, IngredientCategory.MEAT);
-                Ingredient i11 = new Ingredient("Prosciutto cotto", Measurement.GRAMS, 123.6,
+                                175.6 / 100, IngredientCategory.MEAT);
+                Ingredient i11 = new Ingredient("Prosciutto cotto", Measurement.GRAMS, 123.6 / 100,
                                 IngredientCategory.MEAT);
-                Ingredient i12 = new Ingredient("Salmone", Measurement.GRAMS, 206.8,
+                Ingredient i12 = new Ingredient("Salmone", Measurement.GRAMS, 206.8 / 100,
                                 IngredientCategory.SEAFOOD);
                 i12.addAllergy(Allergy.FISH);
-                Ingredient i13 = new Ingredient("Tonno in scatola", Measurement.GRAMS, 190.9,
+                Ingredient i13 = new Ingredient("Tonno in scatola", Measurement.GRAMS, 190.9 / 100,
                                 IngredientCategory.SEAFOOD);
                 i13.addAllergy(Allergy.FISH);
                 Ingredient i14 = new Ingredient("Mozzarella di Bufala", Measurement.GRAMS,
-                                280.0, IngredientCategory.DAIRY);
+                                280.0 / 100, IngredientCategory.DAIRY);
                 i14.addAllergy(Allergy.DAIRY);
-                Ingredient i15 = new Ingredient("Parmigiano", Measurement.GRAMS, 431.0,
+                Ingredient i15 = new Ingredient("Parmigiano", Measurement.GRAMS, 431.0 / 100,
                                 IngredientCategory.DAIRY);
                 i15.addAllergy(Allergy.DAIRY);
-                Ingredient i16 = new Ingredient("Burro", Measurement.GRAMS, 717.8,
+                Ingredient i16 = new Ingredient("Burro", Measurement.GRAMS, 717.8 / 100,
                                 IngredientCategory.DAIRY);
                 i16.addAllergy(Allergy.DAIRY);
-                Ingredient i17 = new Ingredient("Pecorino", Measurement.GRAMS, 300.0,
+                Ingredient i17 = new Ingredient("Pecorino", Measurement.GRAMS, 300.0 / 100,
                                 IngredientCategory.DAIRY);
                 i17.addAllergy(Allergy.DAIRY);
-                Ingredient i18 = new Ingredient("Stracchino", Measurement.GRAMS, 240.0,
+                Ingredient i18 = new Ingredient("Stracchino", Measurement.GRAMS, 240.0 / 100,
                                 IngredientCategory.DAIRY);
                 i18.addAllergy(Allergy.DAIRY);
-                Ingredient i19 = new Ingredient("Squacquerone", Measurement.GRAMS, 209.0,
+                Ingredient i19 = new Ingredient("Squacquerone", Measurement.GRAMS, 209.0 / 100,
                                 IngredientCategory.DAIRY);
                 i19.addAllergy(Allergy.DAIRY);
-                Ingredient i20 = new Ingredient("Yogurt greco", Measurement.GRAMS, 97.8,
+                Ingredient i20 = new Ingredient("Yogurt greco", Measurement.GRAMS, 97.8 / 100,
                                 IngredientCategory.DAIRY);
                 i20.addAllergy(Allergy.DAIRY);
-                Ingredient i21 = new Ingredient("Latte", Measurement.MILLILITERS, 61.2,
+                Ingredient i21 = new Ingredient("Latte", Measurement.MILLILITERS, 61.2 / 100,
                                 IngredientCategory.DRINK);
                 i21.addAllergy(Allergy.DAIRY);
                 Ingredient i22 = new Ingredient("Passata di pomodoro", Measurement.MILLILITERS,
-                                100.8, IngredientCategory.VEGETABLE);
+                                100.8 / 100, IngredientCategory.VEGETABLE);
                 i22.addAllergy(Allergy.NICKEL);
-                Ingredient i23 = new Ingredient("Funghi", Measurement.GRAMS, 30.5,
+                Ingredient i23 = new Ingredient("Funghi", Measurement.GRAMS, 30.5 / 100,
                                 IngredientCategory.VEGETABLE);
-                Ingredient i24 = new Ingredient("Finocchio", Measurement.GRAMS, 25.8,
+                Ingredient i24 = new Ingredient("Finocchio", Measurement.GRAMS, 25.8 / 100,
                                 IngredientCategory.VEGETABLE);
-                Ingredient i25 = new Ingredient("Arance", Measurement.GRAMS, 35.9,
+                Ingredient i25 = new Ingredient("Arance", Measurement.GRAMS, 35.9 / 100,
                                 IngredientCategory.FRUIT);
-                Ingredient i26 = new Ingredient("Melanzana", Measurement.GRAMS, 27.9,
+                Ingredient i26 = new Ingredient("Melanzana", Measurement.GRAMS, 27.9 / 100,
                                 IngredientCategory.VEGETABLE);
-                Ingredient i27 = new Ingredient("Peperoni", Measurement.GRAMS, 37.0,
+                Ingredient i27 = new Ingredient("Peperoni", Measurement.GRAMS, 37.0 / 100,
                                 IngredientCategory.VEGETABLE);
                 Ingredient i28 = new Ingredient("Aglio", Measurement.CLOVE, 15.0,
                                 IngredientCategory.VEGETABLE);
-                Ingredient i29 = new Ingredient("Piadina", Measurement.GRAMS, 265.7,
+                Ingredient i29 = new Ingredient("Piadina", Measurement.GRAMS, 265.7 / 100,
                                 IngredientCategory.GRAINS_AND_CEREAL);
                 i29.addAllergy(Allergy.GLUTEN);
                 i29.addAllergy(Allergy.DAIRY);
-                Ingredient i30 = new Ingredient("Pane", Measurement.GRAMS, 330.0,
+                Ingredient i30 = new Ingredient("Pane", Measurement.GRAMS, 330.0 / 100,
                                 IngredientCategory.GRAINS_AND_CEREAL);
                 i30.addAllergy(Allergy.GLUTEN);
-                Ingredient i31 = new Ingredient("Semola", Measurement.GRAMS, 200.0,
+                Ingredient i31 = new Ingredient("Semola", Measurement.GRAMS, 200.0 / 100,
                                 IngredientCategory.GRAINS_AND_CEREAL);
                 i31.addAllergy(Allergy.GLUTEN);
                 Ingredient i32 = new Ingredient("Lievito per dolci", Measurement.TEASPOON,
                                 30.0,
                                 IngredientCategory.GRAINS_AND_CEREAL);
                 i32.addAllergy(Allergy.GLUTEN);
-                Ingredient i33 = new Ingredient("Pasta sfoglia", Measurement.GRAMS, 254.0,
+                Ingredient i33 = new Ingredient("Pasta sfoglia", Measurement.GRAMS, 254.0 / 100,
                                 IngredientCategory.GRAINS_AND_CEREAL);
                 i33.addAllergy(Allergy.GLUTEN);
                 i33.addAllergy(Allergy.DAIRY);
@@ -142,7 +142,7 @@ public class Populate {
                                 3.5, IngredientCategory.SEASONINGS);
                 Ingredient i38 = new Ingredient("Zucchero a velo", Measurement.TEASPOON, 2.8,
                                 IngredientCategory.SEASONINGS);
-                Ingredient i39 = new Ingredient("Cacao amaro", Measurement.GRAMS, 10.0,
+                Ingredient i39 = new Ingredient("Cacao amaro", Measurement.GRAMS, 10.0 / 100,
                                 IngredientCategory.FRUIT);
                 i39.addAllergy(Allergy.SOY);
                 i39.addAllergy(Allergy.DAIRY);
@@ -151,51 +151,51 @@ public class Populate {
                 Ingredient i41 = new Ingredient("Miele millefiori", Measurement.TABLESPOON,
                                 45.9,
                                 IngredientCategory.SEASONINGS);
-                Ingredient i42 = new Ingredient("Brodo", Measurement.MILLILITERS, 154.9,
+                Ingredient i42 = new Ingredient("Brodo", Measurement.MILLILITERS, 154.9 / 100,
                                 IngredientCategory.DRINK);
-                Ingredient i43 = new Ingredient("Castagne", Measurement.GRAMS, 234.5,
+                Ingredient i43 = new Ingredient("Castagne", Measurement.GRAMS, 234.5 / 100,
                                 IngredientCategory.VEGETABLE);
-                Ingredient i44 = new Ingredient("Frutti di bosco", Measurement.GRAMS, 145.7,
+                Ingredient i44 = new Ingredient("Frutti di bosco", Measurement.GRAMS, 145.7 / 100,
                                 IngredientCategory.FRUIT);
-                Ingredient i45 = new Ingredient("Mela", Measurement.GRAMS, 34.6,
+                Ingredient i45 = new Ingredient("Mela", Measurement.GRAMS, 34.6 / 100,
                                 IngredientCategory.FRUIT);
                 Ingredient i46 = new Ingredient("Sciroppo d'acero", Measurement.TABLESPOON,
                                 324.8,
                                 IngredientCategory.SEASONINGS);
-                Ingredient i47 = new Ingredient("Marmellata", Measurement.GRAMS, 156.9,
+                Ingredient i47 = new Ingredient("Marmellata", Measurement.GRAMS, 156.9 / 100,
                                 IngredientCategory.SEASONINGS);
-                Ingredient i48 = new Ingredient("Mandorle", Measurement.GRAMS, 21.9,
+                Ingredient i48 = new Ingredient("Mandorle", Measurement.GRAMS, 21.9 / 100,
                                 IngredientCategory.FRUIT);
                 i48.addAllergy(Allergy.NUTS);
-                Ingredient i49 = new Ingredient("Cioccolato", Measurement.GRAMS, 540.9,
+                Ingredient i49 = new Ingredient("Cioccolato", Measurement.GRAMS, 540.9 / 100,
                                 IngredientCategory.OILS_AND_FATS);
                 i49.addAllergy(Allergy.SOY);
                 i49.addAllergy(Allergy.DAIRY);
                 i49.addAllergy(Allergy.NUTS);
-                Ingredient i50 = new Ingredient("Menta", Measurement.GRAMS, 2.1,
+                Ingredient i50 = new Ingredient("Menta", Measurement.GRAMS, 2.1 / 100,
                                 IngredientCategory.SEASONINGS);
-                Ingredient i51 = new Ingredient("Gelato", Measurement.GRAMS, 300.9,
+                Ingredient i51 = new Ingredient("Gelato", Measurement.GRAMS, 300.9 / 100,
                                 IngredientCategory.DAIRY);
                 i51.addAllergy(Allergy.DAIRY);
-                Ingredient i52 = new Ingredient("Panna spray", Measurement.GRAMS, 450.0,
+                Ingredient i52 = new Ingredient("Panna spray", Measurement.GRAMS, 450.0 / 100,
                                 IngredientCategory.DAIRY);
                 i52.addAllergy(Allergy.DAIRY);
-                Ingredient i53 = new Ingredient("Banana", Measurement.GRAMS, 89.0,
+                Ingredient i53 = new Ingredient("Banana", Measurement.GRAMS, 89.0 / 100,
                                 IngredientCategory.FRUIT);
-                Ingredient i54 = new Ingredient("Fragole", Measurement.GRAMS, 32.7,
+                Ingredient i54 = new Ingredient("Fragole", Measurement.GRAMS, 32.7 / 100,
                                 IngredientCategory.FRUIT);
                 Ingredient i55 = new Ingredient("Limone", Measurement.CLOVE, 29.0,
                                 IngredientCategory.FRUIT);
-                Ingredient i56 = new Ingredient("Pomodori", Measurement.GRAMS, 32.8,
+                Ingredient i56 = new Ingredient("Pomodori", Measurement.GRAMS, 32.8 / 100,
                                 IngredientCategory.VEGETABLE);
                 i56.addAllergy(Allergy.NICKEL);
-                Ingredient i57 = new Ingredient("Zucchine", Measurement.GRAMS, 17.0,
+                Ingredient i57 = new Ingredient("Zucchine", Measurement.GRAMS, 17.0 / 100,
                                 IngredientCategory.VEGETABLE);
-                Ingredient i58 = new Ingredient("Patate", Measurement.GRAMS, 77.8,
+                Ingredient i58 = new Ingredient("Patate", Measurement.GRAMS, 77.8 / 100,
                                 IngredientCategory.VEGETABLE);
-                Ingredient i59 = new Ingredient("Insalata", Measurement.GRAMS, 15.4,
+                Ingredient i59 = new Ingredient("Insalata", Measurement.GRAMS, 15.4 / 100,
                                 IngredientCategory.VEGETABLE);
-                Ingredient i60 = new Ingredient("Cipolla", Measurement.GRAMS, 40.7,
+                Ingredient i60 = new Ingredient("Cipolla", Measurement.GRAMS, 40.7 / 100,
                                 IngredientCategory.VEGETABLE);
                 Ingredient i61 = new Ingredient("Sale fino", Measurement.PINCH, 0.0,
                                 IngredientCategory.SEASONINGS);
@@ -211,9 +211,9 @@ public class Populate {
                 Ingredient i66 = new Ingredient("Olio extravergine d'oliva",
                                 Measurement.TABLESPOON, 884.6,
                                 IngredientCategory.OILS_AND_FATS);
-                Ingredient i67 = new Ingredient("Acqua", Measurement.MILLILITERS, 0.0,
+                Ingredient i67 = new Ingredient("Acqua", Measurement.MILLILITERS, 0.0 / 100,
                                 IngredientCategory.DRINK);
-                Ingredient i68 = new Ingredient("Vino bianco", Measurement.MILLILITERS, 82.4,
+                Ingredient i68 = new Ingredient("Vino bianco", Measurement.MILLILITERS, 82.4 / 100,
                                 IngredientCategory.DRINK);
                 i68.addAllergy(Allergy.SOLFITES);
                 List<Ingredient> lista = new ArrayList<>(List.of(i1, i2, i3, i4, i5, i6, i7, i9, i10, i11, i12, i13,
