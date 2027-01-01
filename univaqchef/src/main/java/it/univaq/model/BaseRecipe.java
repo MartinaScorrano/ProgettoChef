@@ -52,7 +52,7 @@ public abstract class BaseRecipe {
         setTimeToBeCooked(timeToBeCooked);
         setNumberPortions(numberPortions);
         setValutation(valutation);
-        this.difficulty=difficulty;
+        this.difficulty = difficulty;
         this.category = category;
         this.steps = new ArrayList<>();
     }
@@ -176,10 +176,10 @@ public abstract class BaseRecipe {
      * Metodo che restituisce il conteggio totale della calorie per la ricetta
      * scelta stampandolo a schermo
      */
-    //Si è scelto di implementare anche questo metodo per evitare di inserire
-    //il log nel metodo getCalories() e quindi di stampare a schermo ogni volta
+    // Si è scelto di implementare anche questo metodo per evitare di inserire
+    // il log nel metodo getCalories() e quindi di stampare a schermo ogni volta
     // che si filtra per calorie
-    //La stampa avviene solo se espressamente voluta e richiesta
+    // La stampa avviene solo se espressamente voluta e richiesta
     public void getTotalCaloriesPrint() {
         double count = this.getCalories();
         LoggerService.getInstance().info("Questa ricetta contiene un totale di " +
@@ -210,6 +210,7 @@ public abstract class BaseRecipe {
 
     /**
      * Metodo per restituire l'insieme di allergeni legate alla ricetta
+     * 
      * @return l'insieme degli allergeni di tutti gli ingredienti
      */
     public Set<Allergy> getAllergens() {
@@ -225,11 +226,11 @@ public abstract class BaseRecipe {
      * @param title per il titolo della ricetta
      * @throws InvalidInputException se l'input immesso è vuoto
      */
-    public void setTitle(String title) throws InvalidInputException{
-        if(title==null || title.isBlank()){
-            throw new InvalidInputException("La ricetta deve contenere il relativo titolo","title");
+    public void setTitle(String title) throws InvalidInputException {
+        if (title == null || title.isBlank()) {
+            throw new InvalidInputException("La ricetta deve contenere il relativo titolo", "title");
         }
-        this.title=title;
+        this.title = title;
     }
 
     /**
@@ -238,14 +239,13 @@ public abstract class BaseRecipe {
      * @param description la descrizione della ricetta
      */
     public void setDescription(String description) {
-        if(description==null){
-            this.description="";
+        if (description == null) {
+            this.description = "";
 
+        } else {
+            this.description = description;
         }
-        else{
-            this.description=description;
     }
-}
 
     /**
      * Metodo setter per il tempo necessario alla preparazione della ricetta.
@@ -255,7 +255,8 @@ public abstract class BaseRecipe {
      */
     public void setTimePreparation(int timePreparation) throws InvalidInputException {
         if (timePreparation <= 0) {
-            throw new InvalidInputException("Il tempo di preparazione non puo essere uguale a zero o minore di 0","timePreparation");
+            throw new InvalidInputException("Il tempo di preparazione non puo essere uguale a zero o minore di 0",
+                    "timePreparation");
         }
         this.timePreparation = timePreparation;
     }
@@ -272,7 +273,8 @@ public abstract class BaseRecipe {
          * di cottura quindi zero è accettato
          */
         if (timeToBeCooked <= 0) {
-            throw new InvalidInputException("Il tempo di cottura non puo eseere uguale a zero o minore di 0","timeToBeCooked");
+            throw new InvalidInputException("Il tempo di cottura non puo eseere uguale a zero o minore di 0",
+                    "timeToBeCooked");
         }
         this.timeToBeCooked = timeToBeCooked;
     }
@@ -285,8 +287,8 @@ public abstract class BaseRecipe {
      * @throws InvalidInputException se il numero è <=0
      */
     public void setNumberPortions(int numberPortions) throws InvalidInputException {
-        if (numberPortions <= 0) {
-            throw new InvalidInputException("Il numero di porzioni deve essere maggiore di 0","numberPortions");
+        if (numberPortions < 0) {
+            throw new InvalidInputException("Il numero di porzioni deve essere maggiore di 0", "numberPortions");
         }
         this.numberPortions = numberPortions;
     }
@@ -300,39 +302,46 @@ public abstract class BaseRecipe {
      */
     public void setValutation(int valutation) throws InvalidInputException {
         if (valutation < 1 || valutation > 5) {
-            throw new InvalidInputException("La valutazione deve essere compresa tra 1 e 5 (inclusi)","valutation");
+            throw new InvalidInputException("La valutazione deve essere compresa tra 1 e 5 (inclusi)", "valutation");
         }
         this.valutation = valutation;
     }
-/**
- * Metodo per l'aggiunta di un ingrediente alla lista di una ricetta
- * @param ingredient l'ingrediente da aggiungere
- * @param quantity la quantità relativa all'ingrediente
- * @return true se è possibli aggiungere l'ingrediente,false altrimenti
- * @throws InvalidInputException per l'input non valido
- */
-    public boolean addIngredient(Ingredient ingredient, double quantity) throws InvalidInputException{
-        if (ingredient==null){
-            return false;
-         }
-        if (containsIngredient(ingredient)){
+
+    /**
+     * Metodo per l'aggiunta di un ingrediente alla lista di una ricetta
+     * 
+     * @param ingredient l'ingrediente da aggiungere
+     * @param quantity   la quantità relativa all'ingrediente
+     * @return true se è possibli aggiungere l'ingrediente,false altrimenti
+     * @throws InvalidInputException per l'input non valido
+     */
+    public boolean addIngredient(Ingredient ingredient, double quantity) throws InvalidInputException {
+        if (ingredient == null) {
             return false;
         }
-        IngredientRecipe newIngredient = new IngredientRecipe(ingredient,quantity);
+        if (containsIngredient(ingredient)) {
+            return false;
+        }
+        IngredientRecipe newIngredient = new IngredientRecipe(ingredient, quantity);
         list.add(newIngredient);
         return true;
     }
-/**
- * Metodo che permette la rimozione di un ingrediente dalla lista relativa alla ricetta
- * @param ingredient l'ingrediente da rimuovere
- * @return true se l'ingrediente viene rimosso correttamente,false altrimenti
- */
 
-public boolean removeIngredient(Ingredient ingredient) {
-    if(ingredient==null) return false;
-     return list.removeIf(item -> item.getIngredient().equals(ingredient));
-    
-}
+    /**
+     * Metodo che permette la rimozione di un ingrediente dalla lista relativa alla
+     * ricetta
+     * 
+     * @param ingredient l'ingrediente da rimuovere
+     * @return true se l'ingrediente viene rimosso correttamente,false altrimenti
+     */
+
+    public boolean removeIngredient(Ingredient ingredient) {
+        if (ingredient == null)
+            return false;
+        return list.removeIf(item -> item.getIngredient().equals(ingredient));
+
+    }
+
     public boolean containsIngredient(Ingredient ingredient) {
         if (ingredient == null) {
             return false;
@@ -384,13 +393,14 @@ public boolean removeIngredient(Ingredient ingredient) {
         }
         return this.steps.remove(step);
     }
-public int countMissingIngredients(List<Ingredient> ingredientAvailable){
-    int missing=0;
-    for(IngredientRecipe ingredient:list){
-        if(!(ingredientAvailable.contains(ingredient.getIngredient()))){
-            missing++;
+
+    public int countMissingIngredients(List<Ingredient> ingredientAvailable) {
+        int missing = 0;
+        for (IngredientRecipe ingredient : list) {
+            if (!(ingredientAvailable.contains(ingredient.getIngredient()))) {
+                missing++;
+            }
         }
+        return missing;
     }
-    return missing;
-}
 }
