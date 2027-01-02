@@ -8,9 +8,10 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.control.ListView?>
 
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.univaq.gui.Step3Controller">
    <top>
       <Label text="Creazione profilo" textFill="#c37735" BorderPane.alignment="CENTER">
          <font>
@@ -31,21 +32,25 @@
             </Label>
             <Label text="Numero di persone:" underline="true">
                <graphic>
-                  <Spinner />
+                  <Spinner fx:id="spinnerNumberOfPeople" />
                </graphic>
                <VBox.margin>
                   <Insets left="550.0" top="20.0" />
                </VBox.margin>
             </Label>
             <Label text="I tuoi preferiti:" underline="true">
+            <ListView fx:id="listSweetTreats" prefHeight="150.0" prefWidth="300.0" />     
                <VBox.margin>
                   <Insets left="550.0" top="20.0" />
                </VBox.margin>
             </Label>
+
+            <ListView fx:id="listSweetTreats" prefHeight="150.0" prefWidth="300.0" />
+            
             <ButtonBar prefHeight="40.0" prefWidth="200.0">
               <buttons>
-                <Button mnemonicParsing="false" text="Indietro" />
-                  <Button mnemonicParsing="false" text="Salva" />
+                <Button mnemonicParsing="false" text="Indietro" onAction="#goBack" />
+                  <Button mnemonicParsing="false" text="Salva" onAction="#step3" />
               </buttons>
                <padding>
                   <Insets right="50.0" />

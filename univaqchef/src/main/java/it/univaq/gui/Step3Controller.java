@@ -22,7 +22,7 @@ private final IngredientRepository repoIngredient=IngredientRepository.getInstan
 @Override
 public void initializeData(UserProfile user){
     this.user=user;
-    spinnerNumberOfPeople.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, MAX_PEOPLE));
+    spinnerNumberOfPeople.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, MAX_PEOPLE, user.getNumberOfPeople()));
     listSweetTreats.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
     for(Ingredient ingredient:repoIngredient.getAllIngredient()){
         listSweetTreats.getItems().add(ingredient.getName());

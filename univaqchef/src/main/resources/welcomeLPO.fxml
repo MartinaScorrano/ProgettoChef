@@ -41,12 +41,12 @@
             <Insets left="80.0" right="50.0" top="100.0" />
          </padding>
          <font>
-            <Font name="DIN Condensed Bold" size="48.0" />
+           <Font name="DIN Condensed Bold" size="24.0" />
          </font>
       </Label>
       <Label text="Usa il menu in alto per navigare tra le sezioni:" textAlignment="CENTER" textFill="#a41aa0">
          <font>
-            <Font name="DIN Condensed Bold" size="48.0" />
+            <Font name="DIN Condensed Bold" size="24.0" />
          </font>
          <padding>
             <Insets left="80.0" top="150.0" />
@@ -54,7 +54,7 @@
       </Label>
       <Label text="-Profilo:gestisci e modifica le tue preferenze " textFill="#a41aa0">
          <font>
-            <Font name="DIN Condensed Bold" size="48.0" />
+          <Font name="DIN Condensed Bold" size="24.0" />
          </font>
          <padding>
             <Insets left="80.0" top="210.0" />
@@ -62,7 +62,7 @@
       </Label>
       <Label text="-Ricettario:cerca,filtra e  visualizza tutte le ricette " textFill="#a41aa0">
          <font>
-            <Font name="DIN Condensed Bold" size="48.0" />
+            <Font name="DIN Condensed Bold" size="24.0" />
          </font>
          <padding>
             <Insets left="80.0" top="260.0" />
@@ -70,7 +70,7 @@
       </Label>
       <Label text="-I tuoi piani:gestisci e organizza i pasti della settimana " textFill="#a41aa0">
          <font>
-            <Font name="DIN Condensed Bold" size="48.0" />
+            <Font name="DIN Condensed Bold" size="24.0" />
          </font>
          <padding>
             <Insets left="80.0" top="310.0" />
