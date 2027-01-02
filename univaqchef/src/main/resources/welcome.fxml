@@ -6,9 +6,11 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.univaq.gui.WelcomeController">
    <children>
       <Label alignment="CENTER" contentDisplay="CENTER" text="Benvenuto! Clicca sui seguenti pulsanti per proseguire nel tuo ricettario digitale :)" textFill="#e47200">
          <font>
@@ -20,8 +22,8 @@
       </Label>
       <ButtonBar layoutX="231.0" layoutY="213.0" prefHeight="65.0" prefWidth="431.0">
         <buttons>
-          <Button mnemonicParsing="false" text="Accedi" />
-            <Button mnemonicParsing="false" text="Registrati" />
+          <Button mnemonicParsing="false" text="Accedi" onAction="#access"/>
+            <Button mnemonicParsing="false" text="Registrati" onAction="#registration"/>
         </buttons>
       </ButtonBar>
    </children>
