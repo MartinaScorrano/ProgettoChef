@@ -19,11 +19,12 @@ private void openCookBook(){
 }
 @FXML
 private void openProfile(){
-    ViewDispatcher.getInstance().renderView("profile",user);
+    System.out.println("CLICK SU APRI PROFILO");
+    ViewDispatcher.getInstance().renderView("profilo",user);
 }
 @FXML
 private void openYourPlans(){
-    ViewDispatcher.getInstance().renderView("plans",user);
+    ViewDispatcher.getInstance().renderView("iTuoiPiani",user);
 }
     
 }
