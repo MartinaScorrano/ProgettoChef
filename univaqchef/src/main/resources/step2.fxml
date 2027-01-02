@@ -8,9 +8,10 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.control.ListView?>
 
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.univaq.gui.Step2Controller">
    <top>
       <Label text="Creazione profilo" textFill="#c37735" BorderPane.alignment="CENTER">
          <font>
@@ -31,7 +32,7 @@
             </Label>
             <Label text="Tipo di dieta:" underline="true">
                <graphic>
-                  <ComboBox prefWidth="150.0" />
+                <ListView fx:id="listDiet" prefWidth="150.0" prefHeight="100.0" />
                </graphic>
                <VBox.margin>
                   <Insets left="550.0" />
@@ -39,7 +40,7 @@
             </Label>
             <Label text="Allergie:" underline="true">
                <graphic>
-                  <ComboBox prefWidth="150.0" />
+                  <ListView fx:id="listAllergy" prefWidth="150.0" prefHeight="100.0" />
                </graphic>
                <VBox.margin>
                   <Insets left="550.0" />
@@ -47,8 +48,8 @@
             </Label>
             <ButtonBar prefHeight="40.0" prefWidth="200.0">
               <buttons>
-                <Button mnemonicParsing="false" text="Indietro" />
-                  <Button mnemonicParsing="false" text="Avanti" />
+                <Button mnemonicParsing="false" text="Indietro" onAction="#goBack"/>
+                  <Button mnemonicParsing="false" text="Avanti" onAction="#step2"/>
               </buttons>
                <padding>
                   <Insets right="50.0" />
