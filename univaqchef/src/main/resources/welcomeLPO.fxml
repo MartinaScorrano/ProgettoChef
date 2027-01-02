@@ -17,7 +17,7 @@
             <Image url="@../../../../../../../../Downloads/Gemini_Generated_Image_5c4hso5c4hso5c4h.jpeg" />
          </image>
       </ImageView>
-      <MenuBar prefHeight="28.0" prefWidth="1509.0">
+     <MenuBar prefHeight="28.0" prefWidth="600.0">
         <menus>
           <Menu mnemonicParsing="false" text="Profilo">
             <items>
@@ -41,43 +41,48 @@
        text="Benvenuto nel tuo Ricettario Digitale!"
        wrapText="true"
        textFill="#a41aa0">
-      <font>
-        <Font name="DIN Condensed Bold" size="24.0" />
-       </font>
-      </Label>
-     <Label layoutX="30.0" layoutY="120.0"
+    <font>
+        <Font name="DIN Condensed Bold" size="24.0"/>
+    </font>
+</Label>
+
+<Label layoutX="30.0" layoutY="120.0"
        prefWidth="540.0"
        text="Usa il menu in alto per navigare tra le sezioni:"
        wrapText="true"
        textFill="#a41aa0">
     <font>
-        <Font name="DIN Condensed Bold" size="24.0" />
+        <Font name="DIN Condensed Bold" size="20.0"/>
     </font>
 </Label>
-      <Label layoutX="30.0" layoutY="180.0"
+
+<Label layoutX="30.0" layoutY="180.0"
        prefWidth="540.0"
        text="- Profilo: gestisci e modifica le tue preferenze."
        wrapText="true"
        textFill="#a41aa0">
     <font>
-        <Font name="DIN Condensed Bold" size="24.0" />
-    </font>
-<Label layoutX="30.0" layoutY="55.0"
-       prefWidth="540.0"
-       text="- Ricettario:cerca,filtra e visualizza tutte le ricette "
-       wrapText="true"
-       textFill="#a41aa0">
-    <font>
-        <Font name="DIN Condensed Bold" size="24.0" />
+        <Font name="DIN Condensed Bold" size="18.0"/>
     </font>
 </Label>
-     <Label layoutX="30.0" layoutY="55.0"
+
+<Label layoutX="30.0" layoutY="220.0"
        prefWidth="540.0"
-       text="- I tuoi piani:gestisci e organizza i pasti della settimana "
+       text="- Ricettario: cerca, filtra e visualizza tutte le ricette."
        wrapText="true"
        textFill="#a41aa0">
     <font>
-        <Font name="DIN Condensed Bold" size="24.0" />
+        <Font name="DIN Condensed Bold" size="18.0"/>
+    </font>
+</Label>
+
+<Label layoutX="30.0" layoutY="260.0"
+       prefWidth="540.0"
+       text="- I tuoi piani: gestisci e organizza i pasti della settimana."
+       wrapText="true"
+       textFill="#a41aa0">
+    <font>
+        <Font name="DIN Condensed Bold" size="18.0"/>
     </font>
 </Label>
    </children>
