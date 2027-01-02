@@ -4,7 +4,7 @@ import javafx.scene.Parent;
 
 public class View<T>{
     private Parent view;
-	private DataInitializable<T> controller;
+	private Object controller;
 
 	public View(Parent view, DataInitializable<T> controller) {
 		super();
@@ -16,13 +16,13 @@ public class View<T>{
 		return view;
 	}
 
-	public DataInitializable<T> getController() {
+	public Object getController() {
 		return controller;
 	}
 	public void setView(Parent view){
 		this.view=view;
 	}
-	public void setController(DataInitializable<T> controller){
+	public void setController(Object controller){
 		this.controller=controller;
 	}
 	

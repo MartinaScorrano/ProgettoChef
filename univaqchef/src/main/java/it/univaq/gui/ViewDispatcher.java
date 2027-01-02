@@ -73,8 +73,17 @@ public class ViewDispatcher implements AlertInterface{
 		currentPlan=null;
 		try {
 			View<UserProfile> layoutView=loadView("layoutPrincipale");
-			DataInitializable<UserProfile> layoutController=layoutView.getController();
-			layoutController.initializeData(user);
+
+			Object controller = layoutView.getController();
+
+			 if (controller instanceof DataInitializable<?>) {
+            ((DataInitializable<UserProfile>) controller).initializeData(user);
+        	} else {
+            throw new IllegalStateException(
+                "Il controller di layoutPrincipale non implementa DataInitializable"
+            );
+        }
+		
 			layout=(BorderPane) layoutView.getView();
 			renderView("welcomeLPO",user);
 			Scene scene=new Scene(layout);
@@ -96,16 +105,20 @@ public class ViewDispatcher implements AlertInterface{
 	public <T> void renderView(String viewName, T data) {
 		try {
 			View<T> view = loadView(viewName);
-			view.getController().initializeData(data);
+			Object controller = view.getController();
+			
+			if (controller instanceof DataInitializable<?>) {
+				((DataInitializable<T>) controller).initializeData(data);
+			}
+
 			if(layout==null){
 				stage.setScene(new Scene(view.getView()));
-			}
-			else{
+			} else {
 			layout.setCenter(view.getView());
 			}
-		} catch (ViewException e) {
+			} catch (ViewException e) {
 			renderError(e);
-		}
+			}
 	}
 
 
