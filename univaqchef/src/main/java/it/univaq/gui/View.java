@@ -6,7 +6,7 @@ public class View<T>{
     private Parent view;
 	private Object controller;
 
-	public View(Parent view, DataInitializable<T> controller) {
+	public View(Parent view, Object controller) {
 		super();
 		this.view = view;
 		this.controller = controller;
