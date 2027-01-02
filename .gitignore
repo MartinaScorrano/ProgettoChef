@@ -20,3 +20,7 @@ buildNumber.properties
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
 univaqchef/savegame.json
+
+# File generati dal programma
+*.log
+*.json
