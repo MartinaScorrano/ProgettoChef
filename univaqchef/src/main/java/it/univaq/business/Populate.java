@@ -142,7 +142,7 @@ public class Populate {
                                 3.5, IngredientCategory.SEASONINGS);
                 Ingredient i38 = new Ingredient("Zucchero a velo", Measurement.TEASPOON, 2.8,
                                 IngredientCategory.SEASONINGS);
-                Ingredient i39 = new Ingredient("Cacao amaro", Measurement.GRAMS, 230 / 100,
+                Ingredient i39 = new Ingredient("Cacao amaro", Measurement.GRAMS, 230.0 / 100,
                                 IngredientCategory.FRUIT);
                 i39.addAllergy(Allergy.SOY);
                 i39.addAllergy(Allergy.DAIRY);
